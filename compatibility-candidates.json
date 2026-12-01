@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "upstream": "stascorp/rdpwrap",
-  "updated_at": "2026-11-30T08:21:04Z",
+  "updated_at": "2026-12-01T02:00:42Z",
   "candidates": {
     "e9d90f42402be7fa57f13a51ed39025c02909bf356b58787a53f77d11cb3430a": {
       "candidate_id": "e9d90f42402be7fa",
@@ -1543,6 +1543,59 @@
     }
   },
   "issues": {
+    "4576": {
+      "number": 4576,
+      "title": "Even with Listener state is Listening & fully supported, parallel working is not possible",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4576",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-11-30T12:53:54Z",
+      "updated_at": "2026-11-30T13:39:51Z",
+      "monitor_seen_at": "2026-12-01T02:00:41Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-11-30T13:39:41Z",
+          "updated_at": "2026-11-30T13:39:41Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4576#issuecomment-7280168753",
+          "excerpt": "Not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.26100.10068"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10068",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/a8ee84bb-cb79-477c-a136-a2df2f799e7b",
+        "https://github.com/user-attachments/assets/1599a8da-365f-44e3-95f7-bb8b270c62b2"
+      ],
+      "first_seen": "2026-12-01T02:00:41Z",
+      "last_seen": "2026-12-01T02:00:41Z"
+    },
     "4575": {
       "number": 4575,
       "title": "WIndows 11  26H2  26300.10075 - Not supported",

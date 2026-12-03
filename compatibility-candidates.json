@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "upstream": "stascorp/rdpwrap",
-  "updated_at": "2026-12-02T02:26:50Z",
+  "updated_at": "2026-12-03T07:18:01Z",
   "candidates": {
     "e9d90f42402be7fa57f13a51ed39025c02909bf356b58787a53f77d11cb3430a": {
       "candidate_id": "e9d90f42402be7fa",
@@ -1543,6 +1543,54 @@
     }
   },
   "issues": {
+    "4577": {
+      "number": 4577,
+      "title": "26300.9974 not working",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4577",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-02T07:35:25Z",
+      "updated_at": "2026-12-02T10:58:52Z",
+      "monitor_seen_at": "2026-12-03T07:18:00Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-02T10:58:38Z",
+          "updated_at": "2026-12-02T10:58:38Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4577#issuecomment-7343249050",
+          "excerpt": "Not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/29a973a0-d65b-43c1-93b8-4e408b2d03d8",
+        "https://github.com/user-attachments/assets/73d01b01-e3b4-4fad-968c-59d529ba1786",
+        "https://github.com/user-attachments/assets/8160b0e1-d4a9-4593-bbf8-2cfc24d4f60f",
+        "https://github.com/user-attachments/files/35729333/termsrv.zip"
+      ],
+      "first_seen": "2026-12-03T07:18:00Z",
+      "last_seen": "2026-12-03T07:18:00Z"
+    },
     "4576": {
       "number": 4576,
       "title": "Even with Listener state is Listening & fully supported, parallel working is not possible",

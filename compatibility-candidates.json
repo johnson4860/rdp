@@ -1,8 +1,68 @@
 {
   "schema_version": 2,
   "upstream": "stascorp/rdpwrap",
-  "updated_at": "2026-12-06T07:30:39Z",
+  "updated_at": "2026-12-06T20:30:06Z",
   "candidates": {
+    "e7ba0ec6b45015c000860817de6e5072c369c3d6af85ac810bfd15a38c9a1f5a": {
+      "candidate_id": "e7ba0ec6b45015c0",
+      "sha256": "e7ba0ec6b45015c000860817de6e5072c369c3d6af85ac810bfd15a38c9a1f5a",
+      "content": "[10.0.26100.10137]\nSingleUserPatch.x64=1\nSingleUserOffset.x64=AD75B\nSingleUserCode.x64=mov_eax_1_nop_2\nDefPolicyPatch.x64=1\nDefPolicyOffset.x64=AA8FD\nDefPolicyCode.x64=CDefPolicy_Query_r9d_rdi_jmp\nLocalOnlyPatch.x64=1\nLocalOnlyOffset.x64=A0BE1\nLocalOnlyCode.x64=jmpshort\nSLInitHook.x64=1\nSLInitOffset.x64=C19E0\nSLInitFunc.x64=New_CSLQuery_Initialize\n[10.0.26100.10137-SLInit]\nbServerSku.x64=1363D4\nbRemoteConnAllowed.x64=1363EC\nbFUSEnabled.x64=1363FC\nbAppServerAllowed.x64=1363E0\nbMultimonAllowed.x64=1363F0\nlMaxUserSessions.x64=1363D8\nulMaxDebugSessions.x64=1363F8\nbInitialized.x64=1363D0",
+      "status": "unverified",
+      "review_classification": "unverified",
+      "completeness": "complete",
+      "first_seen": "2026-12-06T20:30:06Z",
+      "last_seen": "2026-12-06T20:30:06Z",
+      "ini_target_versions": [
+        "10.0.26100.10137"
+      ],
+      "main_section_versions": [
+        "10.0.26100.10137"
+      ],
+      "slinit_section_versions": [
+        "10.0.26100.10137"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "sections": [
+        "10.0.26100.10137",
+        "10.0.26100.10137-SLInit"
+      ],
+      "warnings": [],
+      "review_flags": [],
+      "sources": [
+        {
+          "issue_classification": "compatibility_request",
+          "failure_signals": [],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [
+            "Windows 11 26H2"
+          ],
+          "os_build_hints": [],
+          "os_version_hints": [
+            "10.0.26100.10137"
+          ],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "add build"
+          ],
+          "issue_state": "open",
+          "issue_number": 4578,
+          "issue_title": "Windows 11 26H2 (10.0.26100.10137) - Not Supported",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4578",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4578#issuecomment-7457826876",
+          "author": "AmirHosseinBozorgi",
+          "created_at": "2026-12-06T13:01:40Z",
+          "updated_at": "2026-12-06T13:01:40Z"
+        }
+      ],
+      "reported_failure_signals": []
+    },
     "e9d90f42402be7fa57f13a51ed39025c02909bf356b58787a53f77d11cb3430a": {
       "candidate_id": "e9d90f42402be7fa",
       "sha256": "e9d90f42402be7fa57f13a51ed39025c02909bf356b58787a53f77d11cb3430a",
@@ -1543,6 +1603,54 @@
     }
   },
   "issues": {
+    "4578": {
+      "number": 4578,
+      "title": "Windows 11 26H2 (10.0.26100.10137) - Not Supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4578",
+      "state": "open",
+      "labels": [
+        "add build"
+      ],
+      "created_at": "2026-12-06T10:43:00Z",
+      "updated_at": "2026-12-06T16:14:33Z",
+      "monitor_seen_at": "2026-12-06T20:30:06Z",
+      "issue_classification": "compatibility_request",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 26H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26100.10137"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.26100.10137"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10137",
+          "roles": [
+            "ini_section_target",
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "e7ba0ec6b45015c000860817de6e5072c369c3d6af85ac810bfd15a38c9a1f5a"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/8eaeb2c6-5ea9-4f19-99e7-a7d373565ab8",
+        "https://github.com/user-attachments/files/35935036/termsrv.zip"
+      ],
+      "first_seen": "2026-12-06T20:30:06Z",
+      "last_seen": "2026-12-06T20:30:06Z"
+    },
     "4577": {
       "number": 4577,
       "title": "26300.9974 not working",

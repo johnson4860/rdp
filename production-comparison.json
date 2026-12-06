@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-05T20:28:41Z",
+  "generated_at": "2026-12-06T07:30:39Z",
   "baseline": {
     "path": "rdpwrap.ini",
     "sha256": "105ebb9472f18615be4bf0ee6dfa2395392f2427dfbf7b1ee723fa869675d7a9",
     "main_updated": "2026-07-21",
-    "git_commit": "d4eda0a269e2fc44c26381ea97f72a54a1f84346",
+    "git_commit": "0a6df752d9d74ed1ddf4694afd74ac1521a50499",
     "section_count": 1426,
     "architecture_key_counts": {
       "x86": 3936,

@@ -1,67 +1,104 @@
-RDP Issue Monitor v1.2.2 安装说明
+RDP Monitor v1.3 — Microsoft Windows Update Monitor
+===================================================
 
-本版本新增：将 upstream 已收集的所有唯一 INI Candidate，逐一与 Repository 当前正式 rdpwrap.ini 比较。
+本版目的
+--------
+v1.3 在现有 v1.2.4 RDP Wrapper Monitor 基础上，增加微软 Windows Release History 监控。
+现有 GitHub Issue/Comment 收集、Candidate 去重、x86/x64 分组和 Production 比较功能保持不变。
 
-一、需要替换的文件（3 个）
-1. .github/workflows/rdp-monitor.yml
-2. .github/scripts/rdp_issue_monitor.py
-3. tests/test_rdp_issue_monitor.py
+监控的官方 Microsoft Learn 页面
+--------------------------------
+1. Windows 10
+   https://learn.microsoft.com/en-us/windows/release-health/release-information
+2. Windows 11
+   https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information
+3. Windows Server 2016 / 2019 / 2022 / 2025
+   https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info
 
-将 ZIP 内相同路径的文件完整替换到 johnson4860/rdp。不要只复制部分代码。
+抓取字段
+--------
+- 产品 / Windows 版本
+- Servicing Option
+- Update Type / Update Kind（来源页面提供时）
+- Availability Date
+- OS Build
+- KB 编号
+- Microsoft KB Article URL
+- 来源页面与版本标题
 
-二、必须保留的文件
-- rdpwrap.ini：正式 Production INI，绝对不要用本包中的文件覆盖它。本版本会读取当前 checkout 中的这份文件作为比较基准。
-- monitor-state.json：保留现有监控检查点。
-- compatibility-candidates.json：保留已收集的 Candidate 数据库。
+与 RDP Candidate 的关联
+----------------------
+- Exact OS Build Match：Candidate 的 os_build_hints 与 Microsoft 官方 Build 完全相同。
+- Newer Build Same Family：相同 Build 主分支，但 Microsoft Build 高于 Candidate 报告的 Build。
+- 以上只表示版本/Build 线索，不表示该 KB 一定修改 termsrv.dll，也不表示 RDP Wrapper 一定失效。
+- INI Target Version、OS Build、termsrv.dll Version 是不同字段，不会互相猜测或自动转换。
 
-三、安装步骤
-1. 打开 GitHub Repository：johnson4860/rdp。
-2. 依次打开以上三个文件，点击 Edit。
-3. 用 ZIP 中对应文件的完整内容替换。
-4. 每个文件 Commit changes（可分开提交）。
-5. 确认三个文件都已更新到 main。
-6. 打开 Actions > RDP Update Monitor > Run workflow。
+安装步骤
+--------
+在 johnson4860/rdp Repository 中：
 
-四、自动生成的新文件
-production-comparison.json
-此文件不需要手动创建。Workflow 成功执行后会自动生成并提交。
+A. 替换现有 Workflow：
+   .github/workflows/rdp-monitor.yml
 
-五、在哪里看比较结果
-打开 Actions 中最新一次 RDP Update Monitor Run，查看 Summary 的：
-Upstream INI vs Production INI comparison
+B. 新增 Python Script：
+   .github/scripts/windows_update_monitor.py
 
-结果分类：
-- exact_match：Candidate 的所有 Section 和 Key/Value 与 Production 对应内容完全相同。
-- partial_match：Candidate 的内容都能在 Production 找到，但 Production 还有额外 Key。
-- new_section：Candidate Section 在 Production 中不存在。
-- new_keys：同一 Section 内，Candidate 有 Production 没有的 Key。
-- value_difference：同一个 Section/Key 的值不同，会显示 Candidate 值和 Production 值。
-- mixed_difference：同一 Candidate 同时存在多类差异。
-- incomplete：Candidate 结构不完整；系统仍会比较其中可识别的完整 Section，并标记未分组的 Key/Value。
+C. 新增 Unit Test：
+   tests/test_windows_update_monitor.py
 
-六、比较规则
-- Section 名称和 Key 名称忽略大小写。
-- Value 去除两端空白后进行精确比较，不忽略值大小写。
-- 如果 Production 多出 Key，会标记 partial_match，不会误报 exact_match。
-- 如果 Candidate 缺主 Section Header，缺失 Header 前的 Key/Value 不会被擅自补入，也不会拿去错误比较。
-- JSON 会记录 Production rdpwrap.ini 的 SHA-256、[Main] Updated 值、Section 数量和运行时的 GITHUB_SHA。
+请保留 v1.2.4 的以下现有文件，不要用本包中同名参考副本覆盖：
+   .github/scripts/rdp_issue_monitor.py
+   tests/test_rdp_issue_monitor.py
 
-七、重要安全边界
-- Monitor 只读取公开 GitHub Issue/Comment 和 Repository 内 rdpwrap.ini。
-- 不下载、运行或安装 termsrv.zip。
-- 不修改、不覆盖、不发布正式 rdpwrap.ini。
-- exact_match 只代表配置文本与 Production 相同，不代表已在 Windows 上测试成功。
-- 所有 Candidate 仍须人工审核及隔离环境验证。
+本 ZIP 中包含这两个 v1.2.4 文件仅为方便核对和保留完整目录结构。若仓库已有 v1.2.4 版本，继续使用仓库当前版本即可。
 
-八、故障排查
-如果 Summary 显示找不到 rdpwrap.ini：
-- 检查 Repository 根目录是否存在 rdpwrap.ini。
-- 确认 Run workflow 选择 main branch。
-- 不要把 rdpwrap.ini 移到子目录。
+首次运行注意
+------------
+首次运行会建立 windows-updates.json 历史基线：
+- 导入微软页面上当前能读取到的历史 KB / Build 记录。
+- 不会把这些旧记录全部当作新更新通知。
+- 后续运行才会报告新发现的 KB，或同一 KB 记录字段发生变化。
 
-如果 API 返回 403：
-- 确认 Workflow monitor step 保留 GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}。
-- 确认 permissions 中保留 issues: read 和 contents: write。
+新增输出文件
+------------
+1. windows-updates.json
+   长期更新数据库。记录 KB、OS Build、发布日期、更新类型、链接、历史修订和 Candidate 关联线索。
 
-九、测试
-Workflow 会先运行 tests/test_rdp_issue_monitor.py，再运行监控和比较。测试失败时不会继续执行上游扫描。
+2. windows-update-report.json
+   最近一次运行报告，包括新 KB、修订记录、最新版本概览和 Candidate Build 匹配。
+
+运行后检查
+----------
+GitHub -> Actions -> RDP + Windows Update Monitor -> 最新一次 Run -> Summary。
+
+重点检查：
+- Microsoft sources fetched 应为 3。
+- Update rows observed this run 应大于 0。
+- Initial baseline run 会标明 baseline，不会产生历史 KB 的 new update alert。
+- Exact OS Build matches 会列出 Candidate ID / Issue。
+- Newer Build Same Family 是 review hint，不是故障结论。
+
+重要文件保护
+------------
+不要删除或覆盖：
+- rdpwrap.ini
+- monitor-state.json
+- compatibility-candidates.json
+- production-comparison.json
+
+v1.3 新增的 windows-updates.json 与 windows-update-report.json 也不要手动清空；它们分别保存历史基线和最近运行结果。
+
+安全边界
+--------
+- 不需要新增 PAT、Microsoft Graph Secret 或额外账号授权。
+- 只读取微软公开 Release Information 页面。
+- 不下载、不安装 Windows 更新。
+- 不读取客户电脑，也不会远程扫描客户机器。
+- 不修改、合并、发布或覆盖 rdpwrap.ini。
+- 微软页面结构如果改变，解析器会报错并保留旧 windows-updates.json，不会用空数据覆盖数据库。
+- Workflow 的最后保存步骤使用 always()，即使微软来源临时失败，也会尽量保存本次已成功完成的 RDP Monitor 数据；整个 Run 仍会显示失败，便于检查 Windows 来源错误。
+
+测试
+----
+Workflow 会运行全部现有 RDP 测试与 Windows Update Monitor 测试。
+本包本地验证：58 项 Unit Tests 全部通过。

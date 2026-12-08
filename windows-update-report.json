@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-08T02:34:17Z",
+  "initial_baseline": true,
+  "baseline_records_added": 2025,
+  "new_update_count": 0,
+  "revised_update_count": 0,
+  "updates_observed_this_run": 2025,
+  "database_update_count": 2025,
+  "new_updates": [],
+  "revised_updates": [],
+  "exact_candidate_match_count": 4,
+  "newer_same_family_candidate_match_count": 5,
+  "latest_updates_by_product_version": [
+    {
+      "product": "Windows 10",
+      "version": "20H2",
+      "version_source": "section_heading",
+      "os_base_build": "19042",
+      "build": "17763.9488",
+      "kb": "KB5136490",
+      "release_date": "2026-11-13",
+      "servicing_option": "LTSC",
+      "update_type": "2026-11 OOB",
+      "update_kind": "",
+      "kb_url": "https://support.microsoft.com/help/5136490",
+      "source_url": "https://learn.microsoft.com/en-us/windows/release-health/release-information",
+      "source_id": "windows10",
+      "source_heading": "Version 20H2 (OS build 19042)",
+      "first_seen": "2026-12-08T02:34:17Z",
+      "last_seen_change": "2026-12-08T02:34:17Z",
+      "revision_history": [],
+      "candidate_correlations": {
+        "exact_os_build_matches": [],
+        "newer_builds_same_family": []
+      }
+    },
+    {
+      "product": "Windows 10",
+      "version": "21H1",
+      "version_source": "section_heading",
+      "os_base_build": "19043",
+      "build": "19043.2364",
+      "kb": "KB5021233",
+      "release_date": "2022-12-13",
+      "servicing_option": "Semi-Annual Channel",
+      "update_type": "2022-12 B",
+      "update_kind": "",
+      "kb_url": "https://support.microsoft.com/help/5021233",
+      "source_url": "https://learn.microsoft.com/en-us/windows/release-health/release-information",
+      "source_id": "windows10",
+      "source_heading": "Version 21H1 (OS build 19043)",
+      "first_seen": "2026-12-08T02:34:17Z",
+      "last_seen_change": "2026-12-08T02:34:17Z",
+      "revision_history": [],
+      "candidate_correlations": {
+        "exact_os_build_matches": [],
+        "newer_builds_same_family": []
+      }
+    },
+    {
+      "product": "Windows 10",
+      "version": "21H2",
+      "version_source": "section_heading",
+      "os_base_build": "19044",
+      "build": "19044.7850",
+      "kb": "KB5136493",
+      "release_date": "2026-11-13",
+      "servicing_option": "LTSC",
+      "update_type": "2026-11 OOB",
+      "update_kind": "",
+      "kb_url": "https://support.microsoft.com/help/5136493",
+      "source_url": "https://learn.microsoft.com/en-us/windows/release-health/release-information",
+      "source_id": "windows10",
+      "source_heading": "version 21H2",
+      "first_seen": "2026-12-08T02:34:17Z",
+      "last_seen_change": "2026-12-08T02:34:17Z",
+      "revision_history": [],
+      "candidate_correlations": {
+        "exact_os_build_matches": [],
+        "newer_builds_same_family": []
+      }
+    },
+    {
+      "product": "Windows 10",
+      "version": "22H2",
+      "version_source": "section_heading",
+      "os_base_build": "19045",
+      "build": "19045.7850",
+      "kb": "KB5136493",
+      "release_date": "2026-11-13",
+      "servicing_option": "General Availability Channel",
+      "update_type": "2026-11 OOB",
+      "update_kind": "",
+      "kb_url": "https://support.microsoft.com/help/5136493",
+      "source_url": "https://learn.microsoft.com/en-us/windows/release-health/release-information",
+      "source_id": "windows10",
+      "source_heading": "version 22H2",
+      "first_seen": "2026-12-08T02:34:17Z",
+      "last_seen_change": "2026-12-08T02:34:17Z",
+      "revision_history": [],
+      "candidate_correlations": {
+        "exact_os_build_matches": [],
+        "newer_builds_same_family": [
+          {
+            "candidate_id": "9a5825a8120e53d5",
+            "candidate_os_build": "19045.7846",
+            "issue_numbers": [
+              4569
+            ],
+            "review_classification": "unverified",
+            "match_type": "newer_build_same_family_only"
+          }
+        ]
+      }
+    },
+    {
+      "product": "Windows 11",
+      "version": "21H2",
+      "version_source": "section_heading",
+      "os_base_build": "22000",
+      "build": "22000.3260",
+      "kb": "KB5044280",
+      "release_date": "2024-10-08",
+      "servicing_option": "General Availability Channel",
+      "update_type": "2024-10 B",
+      "update_kind": "",
+      "kb_url": "https://support.microsoft.com/help/5044280",
+      "source_url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+      "source_id": "windows11",
+      "source_heading": "Version 21H2 (OS build 22000)",
+      "first_seen": "2026-12-08T02:34:17Z",
+      "last_seen_change": "2026-12-08T02:34:17Z",
+      "revision_history": [],
+      "candidate_correlations": {
+        "exact_os_build_matches": [],
+        "newer_builds_same_family": []
+      }
+    },
+    {
+      "product": "Windows 11",
+      "version": "22H2",
+      "version_source": "section_heading",
+      "os_base_build": "22621",
+      "build": "22621.6060",
+      "kb": "KB5066793",
+      "release_date": "2025-10-14",
+      "servicing_option": "General Availability Channel",
+      "update_type": "2025-10 B",
+      "update_kind": "",
+      "kb_url": "https://support.microsoft.com/help/5066793",
+      "source_url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+      "source_id": "windows11",
+      "source_heading": "Version 22H2 (OS build 22621)",
+      "first_seen": "2026-12-08T02:34:17Z",
+      "last_seen_change": "2026-12-08T02:34:17Z",
+      "revision_history": [],
+      "candidate_correlations": {
+        "exact_os_build_matches": [],
+        "newer_builds_same_family": []
+      }
+    },
+    {
+      "product": "Windows 11",
+      "version": "23H2",
+      "version_source": "section_heading",
+      "os_base_build": "22631",
+      "build": "22631.7711",
+      "kb": "KB5131087",
+      "release_date": "2026-11-10",
+      "servicing_option": "General Availability Channel",
+      "update_type": "2026-11 B",
+      "update_kind": "",
+      "kb_url": "https://support.microsoft.com/help/5131087",
+      "source_url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+      "source_id": "windows11",
+      "source_heading": "version 23H2",
+      "first_seen": "2026-12-08T02:34:17Z",
+      "last_seen_change": "2026-12-08T02:34:17Z",
+      "revision_history": [],
+      "candidate_correlations": {
+        "exact_os_build_matches": [],
+        "newer_builds_same_family": []
+      }
+    },
+    {
+      "product": "Windows 11",
+      "version": "24H2",
+      "version_source": "section_heading",
+      "os_base_build": "26100",
+      "build": "26100.9974",
+      "kb": "KB5132061",
+      "release_date": "2026-11-10",
+      "servicing_option": "LTSC • General Availability Channel",
+      "update_type": "2026-11 B",
+      "update_kind": "",
+      "kb_url": "https://support.microsoft.com/help/5132061",
+      "source_url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+      "source_id": "windows11",
+      "source_heading": "Version 24H2 (OS build 26100)",
+      "first_seen": "2026-12-08T02:34:17Z",
+      "last_seen_change": "2026-12-08T02:34:17Z",
+      "revision_history": [],
+      "candidate_correlations": {
+        "exact_os_build_matches": [],
+        "newer_builds_same_family": []
+      }
+    },
+    {
+      "product": "Windows 11",
+      "version": "25H2",
+      "version_source": "section_heading",
+      "os_base_build": "26200",
+      "build": "26200.10075",
+      "kb": "KB5132057",
+      "release_date": "2026-11-19",
+      "servicing_option": "General Availability Channel",
+      "update_type": "2026-11 D",
+      "update_kind": "",
+      "kb_url": "https://support.microsoft.com/help/5132057",
+      "source_url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+      "source_id": "windows11",
+      "source_heading": "Version 25H2 (OS build 26200)",
+      "first_seen": "2026-12-08T02:34:17Z",
+      "last_seen_change": "2026-12-08T02:34:17Z",
+      "revision_history": [],
+      "candidate_correlations": {
+        "exact_os_build_matches": [
+          {
+            "candidate_id": "2431dba60cf09c26",
+            "candidate_os_build": "26200.10075",
+            "issue_numbers": [
+              4567
+            ],
+            "review_classification": "reported_failure",
+            "match_type": "exact_os_build"
+          }
+        ],
+        "newer_builds_same_family": [
+          {
+            "candidate_id": "058a6ee4170e997c",
+            "candidate_os_build": "26200.9818",
+            "issue_numbers": [
+              4531
+            ],
+            "review_classification": "unverified",
+            "match_type": "newer_build_same_family_only"
+          }
+        ]
+      }
+    },
+    {
+      "product": "Windows 11",
+      "version": "26H1",
+      "version_source": "section_heading",
+      "os_base_build": "28000",
+      "build": "28000.3620",
+      "kb": "KB5132265",
+      "release_date": "2026-11-19",
+      "servicing_option": "General Availability Channel",
+      "update_type": "2026-11 D",
+      "update_kind": "",
+      "kb_url": "https://support.microsoft.com/help/5132265",
+      "source_url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+      "source_id": "windows11",
+      "source_heading": "Version 26H1 (OS build 28000)",
+      "first_seen": "2026-12-08T02:34:17Z",
+      "last_seen_change": "2026-12-08T02:34:17Z",
+      "revision_history": [],
+      "candidate_correlations": {
+        "exact_os_build_matches": [],
+        "newer_builds_same_family": []
+      }
+    },
+    {
+      "product": "Windows 11",
+      "version": "26H2",
+      "version_source": "section_heading",
+      "os_base_build": "26300",
+      "build": "26300.10075",
+      "kb": "KB5132057",
+      "release_date": "2026-11-19",
+      "servicing_option": "General Availability Channel",
+      "update_type": "2026-11 D",
+      "update_kind": "",
+      "kb_url": "https://support.microsoft.com/help/5132057",
+      "source_url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+      "source_id": "windows11",
+      "source_heading": "Version 26H2 (OS build 26300)",
+      "first_seen": "2026-12-08T02:34:17Z",
+      "last_seen_change": "2026-12-08T02:34:17Z",
+      "revision_history": [],
+      "candidate_correlations": {
+        "exact_os_build_matches": [],
+        "newer_builds_same_family": [
+          {
+            "candidate_id": "264d8b8ca055f7ab",
+            "candidate_os_build": "26300.9974",
+            "issue_numbers": [
+              4547
+            ],
+            "review_classification": "unverified",
+            "match_type": "newer_build_same_family_only"
+          }
+        ]
+      }
+    },
+    {
+      "product": "Windows Server 2016",
+      "version": "2016",
+      "version_source": "section_heading",
+      "os_base_build": "14393",
+      "build": "14393.9688",
+      "kb": "KB5131291",
+      "release_date": "2026-11-10",
+      "servicing_option": "LTSB",
+      "update_type": "2026-11 B",
+      "update_kind": "",
+      "kb_url": "https://support.microsoft.com/help/5131291",
+      "source_url": "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info",
+      "source_id": "windows_server",
+      "source_heading": "Windows Server 2016 (OS build 14393)",
+      "first_seen": "2026-12-08T02:34:17Z",
+      "last_seen_change": "2026-12-08T02:34:17Z",
+      "revision_history": [],
+      "candidate_correlations": {
+        "exact_os_build_matches": [],
+        "newer_builds_same_family": []
+      }
+    },
+    {
+      "product": "Windows Server 2019",
+      "version": "2019",
+      "version_source": "section_heading",
+      "os_base_build": "17763",
+      "build": "17763.9488",
+      "kb": "KB5136490",
+      "release_date": "2026-11-13",
+      "servicing_option": "LTSC",
+      "update_type": "2026-11 OOB",
+      "update_kind": "",
+      "kb_url": "https://support.microsoft.com/help/5136490",
+      "source_url": "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info",
+      "source_id": "windows_server",
+      "source_heading": "Windows Server 2019 (OS build 17763)",
+      "first_seen": "2026-12-08T02:34:17Z",
+      "last_seen_change": "2026-12-08T02:34:17Z",
+      "revision_history": [],
+      "candidate_correlations": {
+        "exact_os_build_matches": [],
+        "newer_builds_same_family": []
+      }
+    },
+    {
+      "product": "Windows Server 2022",
+      "version": "2022",
+      "version_source": "section_heading",
+      "os_base_build": "20348",
+      "build": "20348.5873",
+      "kb": "KB5136487",
+      "release_date": "2026-11-13",
+      "servicing_option": "LTSC",
+      "update_type": "2026-11 OOB",
+      "update_kind": "",
+      "kb_url": "https://support.microsoft.com/help/5136487",
+      "source_url": "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info",
+      "source_id": "windows_server",
+      "source_heading": "Windows Server 2022 (OS build 20348)",
+      "first_seen": "2026-12-08T02:34:17Z",
+      "last_seen_change": "2026-12-08T02:34:17Z",
+      "revision_history": [],
+      "candidate_correlations": {
+        "exact_os_build_matches": [],
+        "newer_builds_same_family": []
+      }
+    },
+    {
+      "product": "Windows Server 2025",
+      "version": "2025",
+      "version_source": "section_heading",
+      "os_base_build": "26100",
+      "build": "26100.33828",
+      "kb": "KB5136489",
+      "release_date": "2026-11-13",
+      "servicing_option": "LTSC",
+      "update_type": "2026-11 OOB",
+      "update_kind": "",
+      "kb_url": "https://support.microsoft.com/help/5136489",
+      "source_url": "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info",
+      "source_id": "windows_server",
+      "source_heading": "Windows Server 2025 (OS build 26100)",
+      "first_seen": "2026-12-08T02:34:17Z",
+      "last_seen_change": "2026-12-08T02:34:17Z",
+      "revision_history": [],
+      "candidate_correlations": {
+        "exact_os_build_matches": [],
+        "newer_builds_same_family": []
+      }
+    }
+  ],
+  "status": "success",
+  "source_results": [
+    {
+      "source_id": "windows10",
+      "url": "https://learn.microsoft.com/en-us/windows/release-health/release-information",
+      "status": "success",
+      "record_count": 1137,
+      "version_fallback_count": 0
+    },
+    {
+      "source_id": "windows11",
+      "url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+      "status": "success",
+      "record_count": 351,
+      "version_fallback_count": 0
+    },
+    {
+      "source_id": "windows_server",
+      "url": "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info",
+      "status": "success",
+      "record_count": 537,
+      "version_fallback_count": 0
+    }
+  ],
+  "candidate_index_count": 4,
+  "sources": [
+    {
+      "source_id": "windows10",
+      "product_family": "Windows 10",
+      "url": "https://learn.microsoft.com/en-us/windows/release-health/release-information"
+    },
+    {
+      "source_id": "windows11",
+      "product_family": "Windows 11",
+      "url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information"
+    },
+    {
+      "source_id": "windows_server",
+      "product_family": "Windows Server",
+      "url": "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info"
+    }
+  ]
+}

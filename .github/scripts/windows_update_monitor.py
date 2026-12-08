@@ -1,0 +1,671 @@
+#!/usr/bin/env python3
+"""Microsoft Windows release-history monitor for the RDP compatibility project.
+
+Reads public Microsoft Learn release-history tables, stores KB/build history,
+and correlates official OS builds with upstream RDP Wrapper candidate metadata.
+It does not install updates, download binaries, or modify rdpwrap.ini.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import sys
+import tempfile
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+WINDOWS_UPDATES_PATH = Path("windows-updates.json")
+WINDOWS_REPORT_PATH = Path("windows-update-report.json")
+CANDIDATES_PATH = Path("compatibility-candidates.json")
+
+SOURCES = [
+    {
+        "source_id": "windows10",
+        "product_family": "Windows 10",
+        "url": "https://learn.microsoft.com/en-us/windows/release-health/release-information",
+    },
+    {
+        "source_id": "windows11",
+        "product_family": "Windows 11",
+        "url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+    },
+    {
+        "source_id": "windows_server",
+        "product_family": "Windows Server",
+        "url": "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info",
+    },
+]
+
+DATE_RE = re.compile(r"\b(20\d{2}-\d{2}-\d{2})\b")
+BUILD_RE = re.compile(r"\b(\d{4,6}\.\d{1,8})\b")
+KB_RE = re.compile(r"\bKB\s*(\d{6,8})\b", re.IGNORECASE)
+OS_BASE_RE = re.compile(r"OS\s+build\s+(\d{4,6})", re.IGNORECASE)
+VERSION_RE = re.compile(
+    r"\bVersion\s+([0-9]{2,4}H[12]|[0-9]{4})(?:\s*\(([0-9]{2,4}H[12]|[0-9]{4})\))?",
+    re.IGNORECASE,
+)
+SERVER_YEAR_RE = re.compile(r"\bWindows\s+Server\s+(20\d{2})\b", re.IGNORECASE)
+SERVER_AC_RE = re.compile(r"\bWindows\s+Server\s*,?\s*version\s*([0-9]{2,4}H[12])\b", re.IGNORECASE)
+
+
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc).replace(microsecond=0)
+
+
+def iso_utc(value: datetime) -> str:
+    return value.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def atomic_write_json(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=str(path.parent), delete=False) as handle:
+        json.dump(payload, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
+        temp_name = handle.name
+    Path(temp_name).replace(path)
+
+
+def normalize_text(value: str) -> str:
+    return " ".join((value or "").replace("\xa0", " ").split())
+
+
+class ReleaseTableParser(HTMLParser):
+    """Small stdlib-only parser for Microsoft Learn's rendered HTML tables."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.heading_buffer: list[str] | None = None
+        self.last_heading = ""
+        self.version_heading = ""
+        self.tables: list[dict] = []
+        self.table: dict | None = None
+        self.row: list[dict] | None = None
+        self.cell: dict | None = None
+        self.anchor: dict | None = None
+
+    def handle_starttag(self, tag: str, attrs):
+        attr = dict(attrs)
+        tag = tag.lower()
+        if tag in {"h1", "h2", "h3", "h4", "h5", "h6"} and self.table is None:
+            self.heading_buffer = []
+        elif tag == "table" and self.table is None:
+            self.table = {"heading": self.last_heading, "version_heading": self.version_heading, "rows": []}
+        elif tag == "tr" and self.table is not None:
+            self.row = []
+        elif tag in {"th", "td"} and self.row is not None:
+            self.cell = {"text": [], "links": []}
+        elif tag == "a" and self.cell is not None:
+            href = attr.get("href")
+            if href:
+                self.anchor = {"href": href, "text": []}
+
+    def handle_data(self, data: str):
+        if self.heading_buffer is not None:
+            self.heading_buffer.append(data)
+        if self.cell is not None:
+            self.cell["text"].append(data)
+            if self.anchor is not None:
+                self.anchor["text"].append(data)
+
+    def handle_endtag(self, tag: str):
+        tag = tag.lower()
+        if tag == "a" and self.anchor is not None:
+            self.anchor["text"] = normalize_text("".join(self.anchor["text"]))
+            self.cell["links"].append(self.anchor)
+            self.anchor = None
+        elif tag in {"th", "td"} and self.cell is not None and self.row is not None:
+            self.cell["text"] = normalize_text("".join(self.cell["text"]))
+            self.row.append(self.cell)
+            self.cell = None
+        elif tag == "tr" and self.row is not None and self.table is not None:
+            if self.row:
+                self.table["rows"].append(self.row)
+            self.row = None
+        elif tag == "table" and self.table is not None:
+            self.tables.append(self.table)
+            self.table = None
+        elif tag in {"h1", "h2", "h3", "h4", "h5", "h6"} and self.heading_buffer is not None:
+            self.last_heading = normalize_text("".join(self.heading_buffer))
+            if is_version_heading(self.last_heading):
+                self.version_heading = self.last_heading
+            self.heading_buffer = None
+
+
+def is_version_heading(heading: str) -> bool:
+    if not heading:
+        return False
+    return bool(OS_BASE_RE.search(heading) or SERVER_YEAR_RE.search(heading) or SERVER_AC_RE.search(heading) or VERSION_RE.search(heading))
+
+
+def extract_product_version(source: dict, heading: str) -> tuple[str, str, str | None]:
+    """Return product, release version label, and OS build family from a section heading."""
+    product_family = source["product_family"]
+    if product_family == "Windows Server":
+        year = SERVER_YEAR_RE.search(heading)
+        ac = SERVER_AC_RE.search(heading)
+        if year:
+            product = f"Windows Server {year.group(1)}"
+            version = year.group(1)
+        elif ac:
+            product = "Windows Server"
+            version = ac.group(1).upper()
+        else:
+            product = "Windows Server"
+            version = "unknown"
+    else:
+        product = product_family
+        version_match = VERSION_RE.search(heading)
+        version = (version_match.group(2) or version_match.group(1)).upper().replace(" ", "") if version_match else "unknown"
+
+    base_match = OS_BASE_RE.search(heading)
+    os_base_build = base_match.group(1) if base_match else None
+    return product, version, os_base_build
+
+
+def find_header_index(headers: list[str], *names: str) -> int | None:
+    lowered = [normalize_text(item).casefold() for item in headers]
+    for name in names:
+        try:
+            return lowered.index(name.casefold())
+        except ValueError:
+            continue
+    return None
+
+
+def parse_release_html(html: str, source: dict) -> list[dict]:
+    parser = ReleaseTableParser()
+    parser.feed(html)
+    records: dict[str, dict] = {}
+
+    for table in parser.tables:
+        if not table["rows"]:
+            continue
+        headers = [cell["text"] for cell in table["rows"][0]]
+        date_idx = find_header_index(headers, "Availability date")
+        build_idx = find_header_index(headers, "Build")
+        kb_idx = find_header_index(headers, "KB article")
+        if date_idx is None or build_idx is None or kb_idx is None:
+            continue
+
+        servicing_idx = find_header_index(headers, "Servicing option")
+        update_idx = find_header_index(headers, "Update type")
+        kind_idx = find_header_index(headers, "Type")
+        heading = table.get("version_heading") or table.get("heading") or ""
+        product, version, os_base_build = extract_product_version(source, heading)
+        if version == "unknown":
+            raise RuntimeError(
+                f"Could not determine the Windows release version heading for {source['url']}: {heading or '(no heading)'}. "
+                "The Microsoft page may have changed; no database files were written."
+            )
+
+        for row in table["rows"][1:]:
+            def cell_text(index: int | None) -> str:
+                if index is None or index >= len(row):
+                    return ""
+                return normalize_text(row[index]["text"])
+
+            release_date = cell_text(date_idx)
+            build_raw = cell_text(build_idx)
+            kb_raw = cell_text(kb_idx)
+            date_match = DATE_RE.search(release_date)
+            build_match = BUILD_RE.search(build_raw)
+            kb_match = KB_RE.search(kb_raw)
+            if not (date_match and build_match and kb_match):
+                continue
+
+            kb = f"KB{kb_match.group(1)}"
+            build = build_match.group(1)
+            if kb_idx >= len(row):
+                continue
+            kb_links = []
+            for link in row[kb_idx].get("links", []):
+                if KB_RE.search(link.get("text", "")):
+                    href = link.get("href", "")
+                    if href.startswith("/"):
+                        href = "https://support.microsoft.com" + href
+                    elif href.startswith("//"):
+                        href = "https:" + href
+                    if href.startswith("https://"):
+                        kb_links.append(href)
+            kb_url = kb_links[0] if kb_links else f"https://support.microsoft.com/help/{kb_match.group(1)}"
+
+            record = {
+                "product": product,
+                "version": version,
+                "os_base_build": os_base_build or build.split(".", 1)[0],
+                "build": build,
+                "kb": kb,
+                "release_date": date_match.group(1),
+                "servicing_option": cell_text(servicing_idx),
+                "update_type": cell_text(update_idx),
+                "update_kind": cell_text(kind_idx),
+                "kb_url": kb_url,
+                "source_url": source["url"],
+                "source_id": source["source_id"],
+                "source_heading": heading,
+            }
+            record_key = update_key(record)
+            previous = records.get(record_key)
+            if previous is None or (record["update_kind"] and not previous["update_kind"]):
+                records[record_key] = record
+
+    return list(records.values())
+
+
+def update_key(record: dict) -> str:
+    """Stable key: product + release version + KB. Build changes become revisions."""
+    return "|".join(part.casefold() for part in (record.get("product", ""), record.get("version", ""), record.get("kb", "")))
+
+
+def fetch_html(url: str) -> str:
+    request = Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; johnson4860-rdp-update-monitor/1.3; +https://github.com/johnson4860/rdp)",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    try:
+        with urlopen(request, timeout=45) as response:
+            content_type = (response.headers.get("Content-Type") or "").casefold()
+            if "html" not in content_type and "text" not in content_type:
+                raise RuntimeError(f"Microsoft source returned unexpected content type: {content_type or 'unknown'}")
+            body = response.read()
+            charset = response.headers.get_content_charset() or "utf-8"
+            html = body.decode(charset, errors="replace")
+            if len(html) < 1000:
+                raise RuntimeError(f"Microsoft source returned an unexpectedly short page ({len(html)} bytes): {url}")
+            return html
+    except HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:400]
+        raise RuntimeError(f"Microsoft release source HTTP {exc.code}: {url}; {detail}") from exc
+    except URLError as exc:
+        raise RuntimeError(f"Unable to reach Microsoft release source {url}: {exc}") from exc
+
+
+def load_existing_database(path: Path = WINDOWS_UPDATES_PATH) -> tuple[dict, bool]:
+    if not path.exists():
+        return {
+            "schema_version": 1,
+            "source_authority": "Microsoft Learn",
+            "initialized": False,
+            "last_checked": None,
+            "updates": {},
+        }, True
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise RuntimeError(f"Cannot read {path}: {exc}") from exc
+    if data.get("schema_version") != 1 or not isinstance(data.get("updates"), dict):
+        raise RuntimeError(f"Unsupported {path} schema; expected schema_version 1 and an updates object.")
+    data.setdefault("initialized", True)
+    data.setdefault("updates", {})
+    return data, False
+
+
+def load_candidate_database(path: Path = CANDIDATES_PATH) -> dict:
+    if not path.exists():
+        return {"candidates": {}}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise RuntimeError(f"Cannot read {path}: {exc}") from exc
+    if not isinstance(data.get("candidates", {}), dict):
+        raise RuntimeError(f"{path} does not contain a candidates object.")
+    return data
+
+
+def numeric_build(value: str) -> tuple[int, ...] | None:
+    if not re.fullmatch(r"\d+(?:\.\d+)+", value or ""):
+        return None
+    return tuple(int(part) for part in value.split("."))
+
+
+def build_candidate_index(candidate_db: dict) -> list[dict]:
+    """Index OS Build hints with the issue source that actually supplied each hint."""
+    indexed = []
+    for candidate in (candidate_db.get("candidates") or {}).values():
+        candidate_id = candidate.get("candidate_id") or (candidate.get("sha256", "")[:16])
+        evidence_by_build: dict[str, dict] = {}
+        for source in candidate.get("sources", []):
+            source_hints = [str(value).strip() for value in (source.get("os_build_hints") or [])]
+            issue_number = source.get("issue_number")
+            os_releases = [str(value).strip() for value in (source.get("os_releases") or []) if str(value).strip()]
+            for build in source_hints:
+                if numeric_build(build):
+                    evidence = evidence_by_build.setdefault(build, {"issue_numbers": set(), "os_releases": set()})
+                    if str(issue_number or "").isdigit():
+                        evidence["issue_numbers"].add(int(issue_number))
+                    evidence["os_releases"].update(os_releases)
+        # Top-level hints are supported for forward compatibility, but have no source context.
+        for value in candidate.get("os_build_hints", []) or []:
+            build = str(value).strip()
+            if numeric_build(build):
+                evidence_by_build.setdefault(build, {"issue_numbers": set(), "os_releases": set()})
+        for build, evidence in sorted(evidence_by_build.items()):
+            indexed.append({
+                "candidate_id": candidate_id,
+                "os_build_hint": build,
+                "issue_numbers": sorted(evidence["issue_numbers"]),
+                "os_releases": sorted(evidence["os_releases"]),
+                "review_classification": candidate.get("review_classification", "unverified"),
+            })
+    return indexed
+
+
+def candidate_product_matches(product: str, os_releases: list[str]) -> bool:
+    """Avoid linking known Windows 10/11/Server contexts across product families."""
+    labels = [label.casefold() for label in os_releases if label]
+    if not labels:
+        return True
+    product_lower = (product or "").casefold()
+    if product_lower.startswith("windows server"):
+        year_match = re.search(r"20\d{2}", product_lower)
+        server_labels = [label for label in labels if "windows server" in label]
+        if not server_labels:
+            return not any("windows 10" in label or "windows 11" in label for label in labels)
+        if not year_match:
+            return True
+        year = year_match.group(0)
+        return any(not re.search(r"20\d{2}", label) or year in label for label in server_labels)
+    if product_lower.startswith("windows 10"):
+        if any("windows 10" in label for label in labels):
+            return True
+        if any("windows 11" in label or "windows server" in label for label in labels):
+            return False
+    if product_lower.startswith("windows 11"):
+        if any("windows 11" in label for label in labels):
+            return True
+        if any("windows 10" in label or "windows server" in label for label in labels):
+            return False
+    return True
+
+
+def correlate_candidates(record: dict, candidate_index: list[dict]) -> dict:
+    exact_matches = []
+    newer_same_family = []
+    update_build = numeric_build(record.get("build", ""))
+    for evidence in candidate_index:
+        if not candidate_product_matches(record.get("product", ""), evidence.get("os_releases", [])):
+            continue
+        candidate_build_text = evidence["os_build_hint"]
+        candidate_build = numeric_build(candidate_build_text)
+        if not candidate_build:
+            continue
+        match = None
+        if candidate_build_text == record.get("build"):
+            match = {
+                "candidate_id": evidence["candidate_id"],
+                "candidate_os_build": candidate_build_text,
+                "issue_numbers": evidence["issue_numbers"],
+                "review_classification": evidence["review_classification"],
+                "match_type": "exact_os_build",
+            }
+            exact_matches.append(match)
+        elif (
+            update_build
+            and len(update_build) >= 2
+            and len(candidate_build) >= 2
+            and update_build[0] == candidate_build[0]
+            and update_build > candidate_build
+        ):
+            newer_same_family.append({
+                "candidate_id": evidence["candidate_id"],
+                "candidate_os_build": candidate_build_text,
+                "issue_numbers": evidence["issue_numbers"],
+                "review_classification": evidence["review_classification"],
+                "match_type": "newer_build_same_family_only",
+            })
+    sort_key = lambda item: (item["candidate_id"], item["candidate_os_build"])
+    return {
+        "exact_os_build_matches": sorted(exact_matches, key=sort_key),
+        "newer_builds_same_family": sorted(newer_same_family, key=sort_key),
+    }
+
+
+def merge_updates(existing: dict, fetched_records: list[dict], candidate_index: list[dict], checked_at: str, is_new_database: bool) -> tuple[dict, dict]:
+    updates = existing.setdefault("updates", {})
+    first_baseline = not existing.get("initialized", False) or is_new_database
+    new_events = []
+    revised_events = []
+
+    for incoming in fetched_records:
+        key = update_key(incoming)
+        current = updates.get(key)
+        if current is None:
+            stored = dict(incoming)
+            stored.update({
+                "first_seen": checked_at,
+                "last_seen_change": checked_at,
+                "revision_history": [],
+            })
+            if not first_baseline:
+                new_events.append(stored.copy())
+            updates[key] = stored
+        else:
+            changed_fields = [
+                field for field in (
+                    "build", "release_date", "update_type", "update_kind",
+                    "servicing_option", "kb_url", "source_heading",
+                )
+                if (current.get(field) or "") != (incoming.get(field) or "")
+            ]
+            if changed_fields:
+                current.setdefault("revision_history", []).append({
+                    "observed_at": checked_at,
+                    "previous": {field: current.get(field) for field in changed_fields},
+                    "updated": {field: incoming.get(field) for field in changed_fields},
+                })
+                current.update(incoming)
+                current["last_seen_change"] = checked_at
+                revised_events.append({
+                    "key": key,
+                    "kb": incoming["kb"],
+                    "product": incoming["product"],
+                    "version": incoming["version"],
+                    "changed_fields": changed_fields,
+                    "previous_build": current.get("revision_history", [{}])[-1].get("previous", {}).get("build"),
+                    "current_build": incoming.get("build"),
+                })
+
+    # Correlation metadata is derived from the current candidate DB each run.
+    for key, record in updates.items():
+        record["candidate_correlations"] = correlate_candidates(record, candidate_index)
+
+    existing["schema_version"] = 1
+    existing["source_authority"] = "Microsoft Learn"
+    existing["initialized"] = True
+    existing["last_checked"] = checked_at
+    existing["update_count"] = len(updates)
+
+    for event in new_events:
+        event["candidate_correlations"] = updates[update_key(event)].get("candidate_correlations", {})
+
+    report = {
+        "schema_version": 1,
+        "generated_at": checked_at,
+        "initial_baseline": first_baseline,
+        "baseline_records_added": len(fetched_records) if first_baseline else 0,
+        "new_update_count": len(new_events),
+        "revised_update_count": len(revised_events),
+        "updates_observed_this_run": len(fetched_records),
+        "database_update_count": len(updates),
+        "new_updates": new_events,
+        "revised_updates": revised_events,
+        "exact_candidate_match_count": sum(
+            1 for record in updates.values()
+            if record.get("candidate_correlations", {}).get("exact_os_build_matches")
+        ),
+        "newer_same_family_candidate_match_count": sum(
+            1 for record in updates.values()
+            if record.get("candidate_correlations", {}).get("newer_builds_same_family")
+        ),
+        "latest_updates_by_product_version": latest_updates_by_product_version(list(updates.values())),
+    }
+    return existing, report
+
+
+def latest_updates_by_product_version(records: list[dict]) -> list[dict]:
+    latest: dict[tuple[str, str], dict] = {}
+    for record in records:
+        key = (record.get("product", ""), record.get("version", ""))
+        current = latest.get(key)
+        if current is None or (record.get("release_date", ""), numeric_build(record.get("build", "")) or ()) > (
+            current.get("release_date", ""), numeric_build(current.get("build", "")) or ()
+        ):
+            latest[key] = record
+    return sorted(latest.values(), key=lambda item: (item.get("product", ""), item.get("version", "")))
+
+
+def build_markdown_report(report: dict, source_results: list[dict]) -> str:
+    lines = [
+        "## Microsoft Windows Update Monitor (v1.3)",
+        "",
+        f"- Microsoft sources fetched: `{len(source_results)}`",
+        f"- Update rows observed this run: `{report['updates_observed_this_run']}`",
+        f"- Historical update records stored: `{report['database_update_count']}`",
+        f"- New update records: `{report['new_update_count']}`",
+        f"- Revised existing records: `{report['revised_update_count']}`",
+        f"- Records with exact Candidate OS Build matches: `{report['exact_candidate_match_count']}`",
+        f"- Records with newer Build in same family as a Candidate: `{report['newer_same_family_candidate_match_count']}`",
+        "",
+    ]
+    if report["initial_baseline"]:
+        lines.extend([
+            "> Initial baseline run: existing Microsoft history was imported without raising historical KBs as new-update alerts. Future newly observed KB records will be reported as new.",
+            "",
+        ])
+
+    lines.extend([
+        "### Latest update by product / release version",
+        "",
+        "| Product | Version | Release date | OS Build | KB | Update type |",
+        "|---|---|---|---|---|---|",
+    ])
+    for record in report.get("latest_updates_by_product_version", []):
+        lines.append(
+            f"| {record.get('product', '')} | {record.get('version', '')} | {record.get('release_date', '')} | "
+            f"`{record.get('build', '')}` | [{record.get('kb', '')}]({record.get('kb_url', '')}) | "
+            f"{record.get('update_type') or record.get('update_kind') or '—'} |"
+        )
+
+    lines.extend(["", "### New updates detected", ""])
+    if report.get("new_updates"):
+        for record in sorted(report["new_updates"], key=lambda item: (item.get("release_date", ""), item.get("product", "")), reverse=True):
+            lines.append(
+                f"- **{record['product']} {record['version']}** — {record['release_date']} — "
+                f"Build `{record['build']}` — [{record['kb']}]({record['kb_url']})"
+            )
+            correlations = record.get("candidate_correlations", {})
+            for match in correlations.get("exact_os_build_matches", []):
+                issues = ", ".join(f"#{number}" for number in match.get("issue_numbers", [])) or "no issue number"
+                lines.append(f"  - Exact OS Build match to Candidate `{match['candidate_id']}` ({issues}); metadata match only, not compatibility verification.")
+            for match in correlations.get("newer_builds_same_family", []):
+                issues = ", ".join(f"#{number}" for number in match.get("issue_numbers", [])) or "no issue number"
+                lines.append(f"  - Newer Build in same OS build family as Candidate `{match['candidate_id']}` ({issues}); possible update relevance only.")
+    else:
+        lines.append("No newly observed KB records in this run.")
+
+    lines.extend(["", "### Revised records", ""])
+    if report.get("revised_updates"):
+        for event in report["revised_updates"]:
+            changed = ", ".join(event["changed_fields"])
+            lines.append(
+                f"- **{event['product']} {event['version']} {event['kb']}** — changed: {changed}; "
+                f"Build `{event.get('previous_build') or 'unknown'}` → `{event.get('current_build') or 'unknown'}`"
+            )
+    else:
+        lines.append("No existing KB records were revised.")
+
+    lines.extend(["", "### Source checks", ""])
+    for source in source_results:
+        lines.append(f"- [{source['source_id']}]({source['url']}) — {source['record_count']} KB/build record(s) parsed")
+    lines.extend([
+        "",
+        "### Interpretation and safety",
+        "",
+        "- Microsoft Learn OS Build is not treated as a `termsrv.dll` file version.",
+        "- Exact Build matching only means the Candidate's reported OS Build equals Microsoft's release Build.",
+        "- Same-family Build matching is a review hint only; it does not prove that the update changes `termsrv.dll` or breaks RDP Wrapper.",
+        "- This monitor only reads public release information. It does not install updates, download update packages, edit Candidate INI content, or modify `rdpwrap.ini`.",
+    ])
+    return "\n".join(lines) + "\n"
+
+
+def run_monitor(
+    fetcher=fetch_html,
+    database_path: Path = WINDOWS_UPDATES_PATH,
+    report_path: Path = WINDOWS_REPORT_PATH,
+    candidates_path: Path = CANDIDATES_PATH,
+    sources: list[dict] | None = None,
+    now: datetime | None = None,
+) -> dict:
+    now = now or utc_now()
+    checked_at = iso_utc(now)
+    sources = sources or SOURCES
+    fetched_records = []
+    source_results = []
+    for source in sources:
+        html = fetcher(source["url"])
+        records = parse_release_html(html, source)
+        if not records:
+            raise RuntimeError(
+                f"No KB/build release rows were parsed from {source['url']}. "
+                "The Microsoft page structure may have changed; existing database was not overwritten."
+            )
+        fetched_records.extend(records)
+        source_results.append({
+            "source_id": source["source_id"],
+            "url": source["url"],
+            "record_count": len(records),
+        })
+
+    # Deduplicate rows across page tables without losing a distinct release version.
+    by_key: dict[str, dict] = {}
+    for record in fetched_records:
+        key = update_key(record)
+        current = by_key.get(key)
+        if current is None or (record.get("update_kind") and not current.get("update_kind")):
+            by_key[key] = record
+    fetched_records = list(by_key.values())
+
+    existing, is_new_database = load_existing_database(database_path)
+    candidate_db = load_candidate_database(candidates_path)
+    candidate_index = build_candidate_index(candidate_db)
+    merged, report = merge_updates(existing, fetched_records, candidate_index, checked_at, is_new_database)
+    report["source_results"] = source_results
+    report["candidate_index_count"] = len(candidate_index)
+    report["sources"] = [dict(source) for source in sources]
+
+    atomic_write_json(database_path, merged)
+    atomic_write_json(report_path, report)
+
+    markdown = build_markdown_report(report, source_results)
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as summary_file:
+            summary_file.write(markdown)
+    print(markdown)
+    print(f"Saved {len(merged['updates'])} Microsoft update record(s).")
+    return report
+
+
+def main() -> int:
+    report = run_monitor()
+    print(
+        "Windows Update Monitor completed: "
+        f"{report['updates_observed_this_run']} observed, "
+        f"{report['new_update_count']} new, "
+        f"{report['revised_update_count']} revised."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(f"::error::{exc}", file=sys.stderr)
+        raise SystemExit(1)

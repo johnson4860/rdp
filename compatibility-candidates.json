@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "upstream": "stascorp/rdpwrap",
-  "updated_at": "2026-12-08T02:34:17Z",
+  "updated_at": "2026-12-08T18:24:02Z",
   "candidates": {
     "e7ba0ec6b45015c000860817de6e5072c369c3d6af85ac810bfd15a38c9a1f5a": {
       "candidate_id": "e7ba0ec6b45015c0",
@@ -1605,13 +1605,15 @@
   "issues": {
     "4579": {
       "number": 4579,
-      "title": "Windows 11 26H1 termsrv version 10.0.28000.3711 not supported",
+      "title": "Windows 11 26H1 (10.0.28000.3711) -  Not Supported",
       "url": "https://github.com/stascorp/rdpwrap/issues/4579",
       "state": "open",
-      "labels": [],
+      "labels": [
+        "add build"
+      ],
       "created_at": "2026-12-08T02:33:47Z",
-      "updated_at": "2026-12-08T02:33:47Z",
-      "monitor_seen_at": "2026-12-08T02:34:17Z",
+      "updated_at": "2026-12-08T07:47:14Z",
+      "monitor_seen_at": "2026-12-08T18:24:01Z",
       "issue_classification": "compatibility_request",
       "failure_signals": [],
       "triage_notes": [],
@@ -1625,17 +1627,14 @@
           "10.0.28000.3711"
         ]
       },
-      "termsrv_versions_explicit": [
-        "10.0.28000.3711"
-      ],
+      "termsrv_versions_explicit": [],
       "ini_target_versions": [],
       "other_version_identifiers": [],
       "version_relationships": [
         {
           "version": "10.0.28000.3711",
           "roles": [
-            "os_version_hint_from_title",
-            "termsrv_dll_explicit"
+            "os_version_hint_from_title"
           ]
         }
       ],
@@ -1644,7 +1643,7 @@
         "https://github.com/user-attachments/files/36013551/termsrv.zip"
       ],
       "first_seen": "2026-12-08T02:34:17Z",
-      "last_seen": "2026-12-08T02:34:17Z"
+      "last_seen": "2026-12-08T18:24:01Z"
     },
     "4578": {
       "number": 4578,

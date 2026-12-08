@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T02:34:17Z",
-  "initial_baseline": true,
-  "baseline_records_added": 2025,
+  "generated_at": "2026-12-08T18:24:02Z",
+  "initial_baseline": false,
+  "baseline_records_added": 0,
   "new_update_count": 0,
   "revised_update_count": 0,
   "updates_observed_this_run": 2025,

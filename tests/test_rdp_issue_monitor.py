@@ -620,7 +620,9 @@ SingleUserCode.x64=mov_eax_1_nop_2
     def test_workflow_commits_comparison_json_and_checks_out_production_ini(self):
         workflow_path = SCRIPT.parents[2] / ".github" / "workflows" / "rdp-monitor.yml"
         workflow = workflow_path.read_text(encoding="utf-8")
-        self.assertIn("git add monitor-state.json compatibility-candidates.json production-comparison.json", workflow)
+        self.assertIn("for file in monitor-state.json compatibility-candidates.json production-comparison.json windows-updates.json windows-update-report.json; do", workflow)
+        self.assertIn('git add -- "$file"', workflow)
+        self.assertIn('if [ -f "$file" ]; then', workflow)
         self.assertIn("actions/checkout", workflow)
         self.assertIn("v1.2.4", SCRIPT.read_text(encoding="utf-8"))
 

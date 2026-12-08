@@ -59,6 +59,32 @@ class HtmlParsingTests(unittest.TestCase):
         self.assertEqual(records[0]["kb"], "KB5131096")
         self.assertEqual(records[0]["kb_url"], "https://support.microsoft.com/help/5131096")
 
+    def test_version_context_in_paragraph_is_associated_with_following_table(self):
+        html = """<html><body>
+        <h2>Windows 10 release history</h2>
+        <p>Version <span>22H2</span> (OS build <strong>19045</strong>)</p>
+        <table><tr><th>Servicing option</th><th>Update type</th><th>Availability date</th><th>Build</th><th>KB article</th></tr>
+        <tr><td>GA</td><td>2026-11 B</td><td>2026-11-10</td><td>19045.7846</td><td><a href="https://support.microsoft.com/help/5131096">KB5131096</a></td></tr>
+        </table></body></html>"""
+        source = {"source_id": "windows10", "product_family": "Windows 10", "url": "https://example.invalid"}
+        records = monitor.parse_release_html(html, source)
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["version"], "22H2")
+        self.assertEqual(records[0]["os_base_build"], "19045")
+        self.assertEqual(records[0]["version_source"], "section_heading")
+
+    def test_missing_version_heading_uses_transparent_build_family_fallback(self):
+        html = """<html><body><h2>Windows 10 release history</h2>
+        <table><tr><th>Servicing option</th><th>Update type</th><th>Availability date</th><th>Build</th><th>KB article</th></tr>
+        <tr><td>GA</td><td>2026-11 B</td><td>2026-11-10</td><td>19045.7846</td><td><a href="https://support.microsoft.com/help/5131096">KB5131096</a></td></tr>
+        </table></body></html>"""
+        source = {"source_id": "windows10", "product_family": "Windows 10", "url": "https://example.invalid"}
+        records = monitor.parse_release_html(html, source)
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["version"], "Build-19045")
+        self.assertEqual(records[0]["os_base_build"], "19045")
+        self.assertEqual(records[0]["version_source"], "build_family_fallback")
+
     def test_windows11_release_version(self):
         source = {"source_id": "windows11", "product_family": "Windows 11", "url": "https://learn.microsoft.com/windows11"}
         records = monitor.parse_release_html(WIN11_HTML, source)
@@ -200,6 +226,16 @@ class DatabaseTests(unittest.TestCase):
                 sources=[source],
             )
         self.assertEqual(self.db.read_text(encoding="utf-8"), before)
+
+    def test_failure_report_is_written_without_overwriting_database(self):
+        self.db.write_text('{"schema_version":1,"initialized":true,"updates":{"keep":{}}}', encoding="utf-8")
+        before = self.db.read_text(encoding="utf-8")
+        report = monitor.write_failure_report(RuntimeError("test parse failure"), self.report)
+        self.assertEqual(report["status"], "failed")
+        self.assertFalse(report["database_written"])
+        self.assertEqual(self.db.read_text(encoding="utf-8"), before)
+        saved_report = json.loads(self.report.read_text(encoding="utf-8"))
+        self.assertEqual(saved_report["error"], "test parse failure")
 
 
 if __name__ == "__main__":

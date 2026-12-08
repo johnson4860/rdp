@@ -45,7 +45,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add monitor-state.json compatibility-candidates.json production-comparison.json windows-updates.json windows-update-report.json
+          for file in monitor-state.json compatibility-candidates.json production-comparison.json windows-updates.json windows-update-report.json; do
+            if [ -f "$file" ]; then
+              git add -- "$file"
+            else
+              echo "Skipping missing optional output: $file"
+            fi
+          done
           if git diff --cached --quiet; then
             echo "No monitoring data changes to save."
           else

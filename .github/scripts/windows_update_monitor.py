@@ -49,6 +49,16 @@ VERSION_RE = re.compile(
     r"\bVersion\s+([0-9]{2,4}H[12]|[0-9]{4})(?:\s*\(([0-9]{2,4}H[12]|[0-9]{4})\))?",
     re.IGNORECASE,
 )
+# Microsoft Learn has rendered some release labels as paragraphs/inline content
+# instead of semantic h2-h6 elements. Capture explicit version/build text outside
+# tables too, while avoiding unrelated prose such as the page title.
+VERSION_CONTEXT_RE = re.compile(
+    r"(?:\bVersion\s+[0-9]{2,4}H[12](?:\s*\([^)]*\))?"
+    r"|\bVersion\s+[0-9]{4}\s*\(\s*[0-9]{2,4}H[12]\s*\)"
+    r"|\bWindows\s+Server\s+(?:20\d{2}|,?\s*version\s*[0-9]{2,4}H[12]))"
+    r"(?:\s*\(\s*OS\s+build\s+\d{4,6}\s*\))?",
+    re.IGNORECASE,
+)
 SERVER_YEAR_RE = re.compile(r"\bWindows\s+Server\s+(20\d{2})\b", re.IGNORECASE)
 SERVER_AC_RE = re.compile(r"\bWindows\s+Server\s*,?\s*version\s*([0-9]{2,4}H[12])\b", re.IGNORECASE)
 
@@ -82,6 +92,7 @@ class ReleaseTableParser(HTMLParser):
         self.heading_buffer: list[str] | None = None
         self.last_heading = ""
         self.version_heading = ""
+        self.outside_text: list[str] = []
         self.tables: list[dict] = []
         self.table: dict | None = None
         self.row: list[dict] | None = None
@@ -107,6 +118,14 @@ class ReleaseTableParser(HTMLParser):
     def handle_data(self, data: str):
         if self.heading_buffer is not None:
             self.heading_buffer.append(data)
+        # Keep nearby text outside table cells. In the live Learn page the
+        # "Version XXHn (OS build N)" label may be a paragraph rather than h3.
+        if self.table is None and data.strip():
+            self.outside_text.append(data)
+            context = normalize_text(" ".join(self.outside_text[-120:])[-2500:])
+            matches = list(VERSION_CONTEXT_RE.finditer(context))
+            if matches:
+                self.version_heading = matches[-1].group(0)
         if self.cell is not None:
             self.cell["text"].append(data)
             if self.anchor is not None:
@@ -197,11 +216,6 @@ def parse_release_html(html: str, source: dict) -> list[dict]:
         kind_idx = find_header_index(headers, "Type")
         heading = table.get("version_heading") or table.get("heading") or ""
         product, version, os_base_build = extract_product_version(source, heading)
-        if version == "unknown":
-            raise RuntimeError(
-                f"Could not determine the Windows release version heading for {source['url']}: {heading or '(no heading)'}. "
-                "The Microsoft page may have changed; no database files were written."
-            )
 
         for row in table["rows"][1:]:
             def cell_text(index: int | None) -> str:
@@ -220,6 +234,15 @@ def parse_release_html(html: str, source: dict) -> list[dict]:
 
             kb = f"KB{kb_match.group(1)}"
             build = build_match.group(1)
+            row_base_build = build.split(".", 1)[0]
+            # The Build column is authoritative for the numeric OS build family.
+            # If the page omits an explicit version label, retain the update with
+            # a transparent fallback label instead of aborting the entire run.
+            version_source = "section_heading"
+            record_version = version
+            if record_version == "unknown":
+                record_version = f"Build-{row_base_build}"
+                version_source = "build_family_fallback"
             if kb_idx >= len(row):
                 continue
             kb_links = []
@@ -236,8 +259,9 @@ def parse_release_html(html: str, source: dict) -> list[dict]:
 
             record = {
                 "product": product,
-                "version": version,
-                "os_base_build": os_base_build or build.split(".", 1)[0],
+                "version": record_version,
+                "version_source": version_source,
+                "os_base_build": os_base_build or row_base_build,
                 "build": build,
                 "kb": kb,
                 "release_date": date_match.group(1),
@@ -264,7 +288,7 @@ def update_key(record: dict) -> str:
 
 def fetch_html(url: str) -> str:
     request = Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; johnson4860-rdp-update-monitor/1.3; +https://github.com/johnson4860/rdp)",
+        "User-Agent": "Mozilla/5.0 (compatible; johnson4860-rdp-update-monitor/1.3.1; +https://github.com/johnson4860/rdp)",
         "Accept": "text/html,application/xhtml+xml",
     })
     try:
@@ -448,7 +472,7 @@ def merge_updates(existing: dict, fetched_records: list[dict], candidate_index: 
             changed_fields = [
                 field for field in (
                     "build", "release_date", "update_type", "update_kind",
-                    "servicing_option", "kb_url", "source_heading",
+                    "servicing_option", "kb_url", "source_heading", "version_source",
                 )
                 if (current.get(field) or "") != (incoming.get(field) or "")
             ]
@@ -521,7 +545,7 @@ def latest_updates_by_product_version(records: list[dict]) -> list[dict]:
 
 def build_markdown_report(report: dict, source_results: list[dict]) -> str:
     lines = [
-        "## Microsoft Windows Update Monitor (v1.3)",
+        "## Microsoft Windows Update Monitor (v1.3.1)",
         "",
         f"- Microsoft sources fetched: `{len(source_results)}`",
         f"- Update rows observed this run: `{report['updates_observed_this_run']}`",
@@ -608,18 +632,33 @@ def run_monitor(
     fetched_records = []
     source_results = []
     for source in sources:
-        html = fetcher(source["url"])
-        records = parse_release_html(html, source)
-        if not records:
-            raise RuntimeError(
-                f"No KB/build release rows were parsed from {source['url']}. "
-                "The Microsoft page structure may have changed; existing database was not overwritten."
-            )
+        try:
+            html = fetcher(source["url"])
+            records = parse_release_html(html, source)
+            if not records:
+                raise RuntimeError(
+                    f"No KB/build release rows were parsed from {source['url']}. "
+                    "The Microsoft page structure may have changed; existing database was not overwritten."
+                )
+        except Exception as exc:
+            source_results.append({
+                "source_id": source["source_id"],
+                "url": source["url"],
+                "status": "failed",
+                "error": str(exc),
+            })
+            failure = RuntimeError(f"Microsoft source {source['source_id']} failed: {exc}")
+            failure.source_results = source_results
+            raise failure from exc
         fetched_records.extend(records)
         source_results.append({
             "source_id": source["source_id"],
             "url": source["url"],
+            "status": "success",
             "record_count": len(records),
+            "version_fallback_count": sum(
+                1 for record in records if record.get("version_source") == "build_family_fallback"
+            ),
         })
 
     # Deduplicate rows across page tables without losing a distinct release version.
@@ -635,6 +674,7 @@ def run_monitor(
     candidate_db = load_candidate_database(candidates_path)
     candidate_index = build_candidate_index(candidate_db)
     merged, report = merge_updates(existing, fetched_records, candidate_index, checked_at, is_new_database)
+    report["status"] = "success"
     report["source_results"] = source_results
     report["candidate_index_count"] = len(candidate_index)
     report["sources"] = [dict(source) for source in sources]
@@ -652,8 +692,45 @@ def run_monitor(
     return report
 
 
+def write_failure_report(error: Exception, report_path: Path = WINDOWS_REPORT_PATH) -> dict:
+    """Write diagnostics without touching the historical Windows update database."""
+    report = {
+        "schema_version": 1,
+        "status": "failed",
+        "generated_at": iso_utc(utc_now()),
+        "initial_baseline": False,
+        "database_written": False,
+        "error": str(error),
+        "source_results": getattr(error, "source_results", []),
+        "note": "No windows-updates.json changes were made because not all Microsoft sources could be parsed successfully.",
+    }
+    atomic_write_json(report_path, report)
+    markdown = [
+        "## Microsoft Windows Update Monitor (v1.3.1)",
+        "",
+        "- Status: **FAILED**",
+        f"- Error: `{str(error)}`",
+        "- Historical database was not overwritten.",
+        "",
+        "### Source checks",
+        "",
+    ]
+    for source in report["source_results"]:
+        markdown.append(f"- `{source.get('source_id', 'unknown')}` — {source.get('status', 'unknown')}: {source.get('error', source.get('record_count', ''))}")
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as summary_file:
+            summary_file.write("\n".join(markdown) + "\n")
+    return report
+
+
 def main() -> int:
-    report = run_monitor()
+    try:
+        report = run_monitor()
+    except Exception as exc:
+        write_failure_report(exc)
+        print(f"::error::{exc}", file=sys.stderr)
+        return 1
     print(
         "Windows Update Monitor completed: "
         f"{report['updates_observed_this_run']} observed, "
@@ -664,8 +741,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    try:
-        raise SystemExit(main())
-    except Exception as exc:
-        print(f"::error::{exc}", file=sys.stderr)
-        raise SystemExit(1)
+    raise SystemExit(main())

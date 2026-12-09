@@ -8,6 +8,7 @@ It does not install updates, download binaries, or modify rdpwrap.ini.
 from __future__ import annotations
 
 import hashlib
+from collections import Counter, defaultdict
 import json
 import os
 import re
@@ -53,8 +54,7 @@ VERSION_RE = re.compile(
 # instead of semantic h2-h6 elements. Capture explicit version/build text outside
 # tables too, while avoiding unrelated prose such as the page title.
 VERSION_CONTEXT_RE = re.compile(
-    r"(?:\bVersion\s+[0-9]{2,4}H[12](?:\s*\([^)]*\))?"
-    r"|\bVersion\s+[0-9]{4}\s*\(\s*[0-9]{2,4}H[12]\s*\)"
+    r"(?:\bVersion\s+(?:[0-9]{2,4}H[12]|[0-9]{4})(?:\s*\([^)]*\))?"
     r"|\bWindows\s+Server\s+(?:20\d{2}|,?\s*version\s*[0-9]{2,4}H[12]))"
     r"(?:\s*\(\s*OS\s+build\s+\d{4,6}\s*\))?",
     re.IGNORECASE,
@@ -281,6 +281,37 @@ def parse_release_html(html: str, source: dict) -> list[dict]:
     return list(records.values())
 
 
+def validate_source_records(source: dict, records: list[dict]) -> dict:
+    """Reject obviously mis-grouped page data before it can pollute the history DB."""
+    if not records:
+        raise RuntimeError(f"No KB/build release rows were parsed from {source['url']}.")
+
+    version_counts = Counter(record.get("version", "unknown") for record in records)
+    if source.get("source_id") == "windows10" and len(records) >= 100:
+        dominant_version, dominant_count = version_counts.most_common(1)[0]
+        dominant_records = [record for record in records if record.get("version") == dominant_version]
+        build_families = {
+            (record.get("build", "").split(".", 1)[0])
+            for record in dominant_records
+            if record.get("build")
+        }
+        # In the December 2026 Learn layout the old parser assigned all headings
+        # after 20H2 (1607, 1809, 1903, etc.) to 20H2. A single section owning
+        # most rows across many unrelated build families is a strong drift signal.
+        if dominant_count >= len(records) * 0.70 and len(build_families) >= 3:
+            raise RuntimeError(
+                "Windows 10 release rows appear to be assigned to one version heading: "
+                f"{dominant_version} contains {dominant_count}/{len(records)} rows across "
+                f"{len(build_families)} OS build families. The page heading association may have changed; "
+                "the existing database was not overwritten."
+            )
+
+    return {
+        "version_counts": dict(sorted(version_counts.items())),
+        "version_count": len(version_counts),
+    }
+
+
 def update_key(record: dict) -> str:
     """Stable key: product + release version + KB. Build changes become revisions."""
     return "|".join(part.casefold() for part in (record.get("product", ""), record.get("version", ""), record.get("kb", "")))
@@ -288,7 +319,7 @@ def update_key(record: dict) -> str:
 
 def fetch_html(url: str) -> str:
     request = Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; johnson4860-rdp-update-monitor/1.3.1; +https://github.com/johnson4860/rdp)",
+        "User-Agent": "Mozilla/5.0 (compatible; johnson4860-rdp-update-monitor/1.3.2; +https://github.com/johnson4860/rdp)",
         "Accept": "text/html,application/xhtml+xml",
     })
     try:
@@ -312,7 +343,8 @@ def fetch_html(url: str) -> str:
 def load_existing_database(path: Path = WINDOWS_UPDATES_PATH) -> tuple[dict, bool]:
     if not path.exists():
         return {
-            "schema_version": 1,
+            "schema_version": 2,
+            "parser_revision": 2,
             "source_authority": "Microsoft Learn",
             "initialized": False,
             "last_checked": None,
@@ -322,10 +354,11 @@ def load_existing_database(path: Path = WINDOWS_UPDATES_PATH) -> tuple[dict, boo
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise RuntimeError(f"Cannot read {path}: {exc}") from exc
-    if data.get("schema_version") != 1 or not isinstance(data.get("updates"), dict):
-        raise RuntimeError(f"Unsupported {path} schema; expected schema_version 1 and an updates object.")
+    if data.get("schema_version") not in (1, 2) or not isinstance(data.get("updates"), dict):
+        raise RuntimeError(f"Unsupported {path} schema; expected schema_version 1 or 2 and an updates object.")
     data.setdefault("initialized", True)
     data.setdefault("updates", {})
+    data.setdefault("parser_revision", 1)
     return data, False
 
 
@@ -449,13 +482,157 @@ def correlate_candidates(record: dict, candidate_index: list[dict]) -> dict:
     }
 
 
-def merge_updates(existing: dict, fetched_records: list[dict], candidate_index: list[dict], checked_at: str, is_new_database: bool) -> tuple[dict, dict]:
+def merge_updates(
+    existing: dict,
+    fetched_records: list[dict],
+    candidate_index: list[dict],
+    checked_at: str,
+    is_new_database: bool,
+) -> tuple[dict, dict]:
     updates = existing.setdefault("updates", {})
     first_baseline = not existing.get("initialized", False) or is_new_database
-    new_events = []
-    revised_events = []
+    previous_checked = existing.get("last_checked") or ""
+    previous_checked_date = previous_checked[:10]
+    old_parser_revision = int(existing.get("parser_revision", 1) or 1)
+    parser_migration = (not first_baseline and old_parser_revision < 2 and any(
+        item.get("source_id") == "windows10" for item in fetched_records
+    ))
 
-    for incoming in fetched_records:
+    new_events: list[dict] = []
+    revised_events: list[dict] = []
+    reclassified_events: list[dict] = []
+    retired_legacy_count = 0
+
+    def apply_existing(incoming: dict, current: dict) -> dict:
+        changed_fields = [
+            field for field in (
+                "build", "release_date", "update_type", "update_kind",
+                "servicing_option", "kb_url", "source_heading", "version_source",
+            )
+            if (current.get(field) or "") != (incoming.get(field) or "")
+        ]
+        stored = dict(current)
+        stored.update(incoming)
+        stored["first_seen"] = current.get("first_seen", checked_at)
+        stored["revision_history"] = list(current.get("revision_history") or [])
+        if changed_fields:
+            stored["revision_history"].append({
+                "observed_at": checked_at,
+                "previous": {field: current.get(field) for field in changed_fields},
+                "updated": {field: incoming.get(field) for field in changed_fields},
+            })
+            stored["last_seen_change"] = checked_at
+            revised_events.append({
+                "key": update_key(incoming),
+                "kb": incoming["kb"],
+                "product": incoming["product"],
+                "version": incoming["version"],
+                "changed_fields": changed_fields,
+                "previous_build": current.get("build"),
+                "current_build": incoming.get("build"),
+            })
+        else:
+            stored["last_seen_change"] = current.get("last_seen_change", checked_at)
+        return stored
+
+    if parser_migration:
+        # v1.3.1 used a paragraph-heading pattern that missed numeric Windows 10
+        # release headings (1607/1809/1903...). Rebuild only the Windows 10 slice
+        # from the now-correct authoritative scrape, while preserving timestamps
+        # wherever the old KB/build can be mapped unambiguously.
+        old_windows10 = {
+            key: record for key, record in updates.items()
+            if record.get("source_id") == "windows10"
+        }
+        old_by_signature: dict[tuple[str, str, str], list[tuple[str, dict]]] = defaultdict(list)
+        for old_key, old_record in old_windows10.items():
+            signature = (
+                old_record.get("product", ""),
+                old_record.get("kb", ""),
+                old_record.get("build", ""),
+            )
+            old_by_signature[signature].append((old_key, old_record))
+
+        rebuilt_windows10: dict[str, dict] = {}
+        consumed_old_keys: set[str] = set()
+        migrated_signatures: dict[tuple[str, str, str], dict] = {}
+        windows10_records = [item for item in fetched_records if item.get("source_id") == "windows10"]
+
+        for incoming in windows10_records:
+            key = update_key(incoming)
+            current = old_windows10.get(key)
+            if current is not None:
+                rebuilt_windows10[key] = apply_existing(incoming, current)
+                consumed_old_keys.add(key)
+                continue
+
+            signature = (incoming.get("product", ""), incoming.get("kb", ""), incoming.get("build", ""))
+            prior_candidates = [
+                (old_key, old_record)
+                for old_key, old_record in old_by_signature.get(signature, [])
+                if old_key not in consumed_old_keys
+            ]
+            prior = prior_candidates[0][1] if len(prior_candidates) == 1 else migrated_signatures.get(signature)
+            stored = dict(incoming)
+            stored["first_seen"] = (prior or {}).get("first_seen", checked_at)
+            stored["last_seen_change"] = (prior or {}).get("last_seen_change", checked_at)
+            stored["revision_history"] = list((prior or {}).get("revision_history") or [])
+            rebuilt_windows10[key] = stored
+
+            if prior_candidates and len(prior_candidates) == 1:
+                old_key, old_record = prior_candidates[0]
+                consumed_old_keys.add(old_key)
+                migrated_signatures[signature] = old_record
+                reclassified_events.append({
+                    "from_key": old_key,
+                    "to_key": key,
+                    "from_version": old_record.get("version"),
+                    "to_version": incoming.get("version"),
+                    "kb": incoming.get("kb"),
+                    "build": incoming.get("build"),
+                    "release_date": incoming.get("release_date"),
+                    "reason": "release_version_heading_reclassified",
+                })
+            elif signature in migrated_signatures:
+                reclassified_events.append({
+                    "from_key": "legacy_windows10_group",
+                    "to_key": key,
+                    "from_version": "20H2_or_previous_parser_group",
+                    "to_version": incoming.get("version"),
+                    "kb": incoming.get("kb"),
+                    "build": incoming.get("build"),
+                    "release_date": incoming.get("release_date"),
+                    "reason": "duplicate_release_row_reclassified",
+                })
+            elif previous_checked_date and incoming.get("release_date", "") <= previous_checked_date:
+                # Older rows that v1.3.1 collapsed or overwrote are part of the
+                # existing history, not newly released updates.
+                reclassified_events.append({
+                    "from_key": "legacy_windows10_group",
+                    "to_key": key,
+                    "from_version": "20H2_or_previous_parser_group",
+                    "to_version": incoming.get("version"),
+                    "kb": incoming.get("kb"),
+                    "build": incoming.get("build"),
+                    "release_date": incoming.get("release_date"),
+                    "reason": "historical_row_recovered_during_parser_migration",
+                })
+            else:
+                new_events.append(stored.copy())
+
+        retired_legacy_count = len(set(old_windows10) - consumed_old_keys)
+        for old_key in list(updates):
+            if updates[old_key].get("source_id") == "windows10":
+                del updates[old_key]
+        updates.update(rebuilt_windows10)
+
+        # The Windows 11 and Windows Server parsers did not require the Windows 10
+        # numeric-heading migration; merge their records by the existing stable key.
+        remaining_records = [item for item in fetched_records if item.get("source_id") != "windows10"]
+    else:
+        remaining_records = fetched_records
+
+    for incoming in remaining_records:
         key = update_key(incoming)
         current = updates.get(key)
         if current is None:
@@ -469,36 +646,14 @@ def merge_updates(existing: dict, fetched_records: list[dict], candidate_index: 
                 new_events.append(stored.copy())
             updates[key] = stored
         else:
-            changed_fields = [
-                field for field in (
-                    "build", "release_date", "update_type", "update_kind",
-                    "servicing_option", "kb_url", "source_heading", "version_source",
-                )
-                if (current.get(field) or "") != (incoming.get(field) or "")
-            ]
-            if changed_fields:
-                current.setdefault("revision_history", []).append({
-                    "observed_at": checked_at,
-                    "previous": {field: current.get(field) for field in changed_fields},
-                    "updated": {field: incoming.get(field) for field in changed_fields},
-                })
-                current.update(incoming)
-                current["last_seen_change"] = checked_at
-                revised_events.append({
-                    "key": key,
-                    "kb": incoming["kb"],
-                    "product": incoming["product"],
-                    "version": incoming["version"],
-                    "changed_fields": changed_fields,
-                    "previous_build": current.get("revision_history", [{}])[-1].get("previous", {}).get("build"),
-                    "current_build": incoming.get("build"),
-                })
+            updates[key] = apply_existing(incoming, current)
 
     # Correlation metadata is derived from the current candidate DB each run.
     for key, record in updates.items():
         record["candidate_correlations"] = correlate_candidates(record, candidate_index)
 
-    existing["schema_version"] = 1
+    existing["schema_version"] = 2
+    existing["parser_revision"] = 2
     existing["source_authority"] = "Microsoft Learn"
     existing["initialized"] = True
     existing["last_checked"] = checked_at
@@ -508,9 +663,13 @@ def merge_updates(existing: dict, fetched_records: list[dict], candidate_index: 
         event["candidate_correlations"] = updates[update_key(event)].get("candidate_correlations", {})
 
     report = {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at": checked_at,
         "initial_baseline": first_baseline,
+        "parser_migration": parser_migration,
+        "reclassified_update_count": len(reclassified_events),
+        "reclassified_updates": reclassified_events,
+        "retired_legacy_record_count": retired_legacy_count,
         "baseline_records_added": len(fetched_records) if first_baseline else 0,
         "new_update_count": len(new_events),
         "revised_update_count": len(revised_events),
@@ -545,11 +704,12 @@ def latest_updates_by_product_version(records: list[dict]) -> list[dict]:
 
 def build_markdown_report(report: dict, source_results: list[dict]) -> str:
     lines = [
-        "## Microsoft Windows Update Monitor (v1.3.1)",
+        "## Microsoft Windows Update Monitor (v1.3.2)",
         "",
         f"- Microsoft sources fetched: `{len(source_results)}`",
         f"- Update rows observed this run: `{report['updates_observed_this_run']}`",
         f"- Historical update records stored: `{report['database_update_count']}`",
+        f"- Parser revision: `{2}`",
         f"- New update records: `{report['new_update_count']}`",
         f"- Revised existing records: `{report['revised_update_count']}`",
         f"- Records with exact Candidate OS Build matches: `{report['exact_candidate_match_count']}`",
@@ -559,6 +719,11 @@ def build_markdown_report(report: dict, source_results: list[dict]) -> str:
     if report["initial_baseline"]:
         lines.extend([
             "> Initial baseline run: existing Microsoft history was imported without raising historical KBs as new-update alerts. Future newly observed KB records will be reported as new.",
+            "",
+        ])
+    if report.get("parser_migration"):
+        lines.extend([
+            "> Parser migration: historical Windows 10 rows were reclassified using the corrected numeric release headings. These recovered historical rows were not raised as new KB alerts.",
             "",
         ])
 
@@ -605,7 +770,10 @@ def build_markdown_report(report: dict, source_results: list[dict]) -> str:
 
     lines.extend(["", "### Source checks", ""])
     for source in source_results:
-        lines.append(f"- [{source['source_id']}]({source['url']}) — {source['record_count']} KB/build record(s) parsed")
+        lines.append(
+            f"- [{source['source_id']}]({source['url']}) — {source['record_count']} KB/build record(s), "
+            f"{source.get('version_count', 0)} release version group(s) parsed"
+        )
     lines.extend([
         "",
         "### Interpretation and safety",
@@ -640,6 +808,7 @@ def run_monitor(
                     f"No KB/build release rows were parsed from {source['url']}. "
                     "The Microsoft page structure may have changed; existing database was not overwritten."
                 )
+            source_integrity = validate_source_records(source, records)
         except Exception as exc:
             source_results.append({
                 "source_id": source["source_id"],
@@ -656,6 +825,8 @@ def run_monitor(
             "url": source["url"],
             "status": "success",
             "record_count": len(records),
+            "version_count": source_integrity["version_count"],
+            "version_counts": source_integrity["version_counts"],
             "version_fallback_count": sum(
                 1 for record in records if record.get("version_source") == "build_family_fallback"
             ),
@@ -695,7 +866,7 @@ def run_monitor(
 def write_failure_report(error: Exception, report_path: Path = WINDOWS_REPORT_PATH) -> dict:
     """Write diagnostics without touching the historical Windows update database."""
     report = {
-        "schema_version": 1,
+        "schema_version": 2,
         "status": "failed",
         "generated_at": iso_utc(utc_now()),
         "initial_baseline": False,
@@ -706,7 +877,7 @@ def write_failure_report(error: Exception, report_path: Path = WINDOWS_REPORT_PA
     }
     atomic_write_json(report_path, report)
     markdown = [
-        "## Microsoft Windows Update Monitor (v1.3.1)",
+        "## Microsoft Windows Update Monitor (v1.3.2)",
         "",
         "- Status: **FAILED**",
         f"- Error: `{str(error)}`",

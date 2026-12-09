@@ -1,104 +1,74 @@
-RDP Monitor v1.3 — Microsoft Windows Update Monitor
+RDP Monitor v1.3.2 — Windows Update Monitor 修正版
 ===================================================
 
-本版目的
+本次更新
 --------
-v1.3 在现有 v1.2.4 RDP Wrapper Monitor 基础上，增加微软 Windows Release History 监控。
-现有 GitHub Issue/Comment 收集、Candidate 去重、x86/x64 分组和 Production 比较功能保持不变。
+v1.3.2 修复 v1.3.1 的 Windows 10 Release Version 标题识别问题。
 
-监控的官方 Microsoft Learn 页面
---------------------------------
-1. Windows 10
-   https://learn.microsoft.com/en-us/windows/release-health/release-information
-2. Windows 11
-   https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information
-3. Windows Server 2016 / 2019 / 2022 / 2025
-   https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info
+微软 Windows 10 Release Information 不只有 20H2 / 21H2 这样的版本标题，
+还包含 Version 1809、Version 1607、Version 1909 等纯数字版本标题。
+v1.3.1 的段落识别规则未覆盖这类标题，导致 20H2 后面的多个历史版本表格
+被错误归入 20H2。
 
-抓取字段
+本次修复：
+- 识别 H1/H2 版本标题以及 4 位数字版本标题（例如 1809、1607、1909）。
+- 新增 Windows 10 结果完整性检查。如果大量记录被塞进同一版本、且跨多个 Build Family，
+  会中止该次更新，不覆盖现有 Windows Update 数据库。
+- 对现有 v1.3.1 数据库执行一次 Windows 10 版本重分类。
+- 重新分类的历史记录不会被当成新 KB 警报。
+- 保留能匹配的旧记录 first_seen 与 revision_history。
+- Windows 11 / Windows Server 记录继续按原有 KB key 更新。
+- 新报告会包含 parser_migration、reclassified_update_count、retired_legacy_record_count，
+  以及各微软来源解析到的版本分组数量。
+
+安装文件
 --------
-- 产品 / Windows 版本
-- Servicing Option
-- Update Type / Update Kind（来源页面提供时）
-- Availability Date
-- OS Build
-- KB 编号
-- Microsoft KB Article URL
-- 来源页面与版本标题
+在 johnson4860/rdp Repository：
 
-与 RDP Candidate 的关联
-----------------------
-- Exact OS Build Match：Candidate 的 os_build_hints 与 Microsoft 官方 Build 完全相同。
-- Newer Build Same Family：相同 Build 主分支，但 Microsoft Build 高于 Candidate 报告的 Build。
-- 以上只表示版本/Build 线索，不表示该 KB 一定修改 termsrv.dll，也不表示 RDP Wrapper 一定失效。
-- INI Target Version、OS Build、termsrv.dll Version 是不同字段，不会互相猜测或自动转换。
+替换：
+1. .github/workflows/rdp-monitor.yml
+2. .github/scripts/windows_update_monitor.py
+3. tests/test_windows_update_monitor.py
 
-安装步骤
---------
-在 johnson4860/rdp Repository 中：
+不要覆盖现有 v1.2.4：
+- .github/scripts/rdp_issue_monitor.py
+- tests/test_rdp_issue_monitor.py
 
-A. 替换现有 Workflow：
-   .github/workflows/rdp-monitor.yml
+本包不包含或替换正式 rdpwrap.ini，也不要求删除任何现有 JSON。
 
-B. 新增 Python Script：
-   .github/scripts/windows_update_monitor.py
+重要：请保留 windows-updates.json
+---------------------------------
+v1.3.2 会自动识别旧数据库 parser_revision=1，并进行一次 Windows 10 历史重分类。
+无需手动删除 windows-updates.json，也不要清空数据库。
 
-C. 新增 Unit Test：
-   tests/test_windows_update_monitor.py
+第一次 v1.3.2 运行后，请检查 windows-update-report.json：
+- status 应为 success。
+- parser_migration 应为 true（旧 v1.3.1 数据库升级时）。
+- reclassified_update_count 应大于 0。
+- Windows 10 的 version_counts 应分别列出 20H2、1809、1607 等适用版本，而不是大部分记录集中在 20H2。
+- new_update_count 不应因历史重分类而暴增；旧发布日期的记录会归为历史重分类。
 
-请保留 v1.2.4 的以下现有文件，不要用本包中同名参考副本覆盖：
-   .github/scripts/rdp_issue_monitor.py
-   tests/test_rdp_issue_monitor.py
+如果页面结构再次改变，Windows 10 完整性保护会让步骤失败，并保留原有 windows-updates.json。
+检查 windows-update-report.json 的错误与 source_results，不要手动删除历史数据库。
 
-本 ZIP 中包含这两个 v1.2.4 文件仅为方便核对和保留完整目录结构。若仓库已有 v1.2.4 版本，继续使用仓库当前版本即可。
-
-首次运行注意
-------------
-首次运行会建立 windows-updates.json 历史基线：
-- 导入微软页面上当前能读取到的历史 KB / Build 记录。
-- 不会把这些旧记录全部当作新更新通知。
-- 后续运行才会报告新发现的 KB，或同一 KB 记录字段发生变化。
-
-新增输出文件
-------------
-1. windows-updates.json
-   长期更新数据库。记录 KB、OS Build、发布日期、更新类型、链接、历史修订和 Candidate 关联线索。
-
-2. windows-update-report.json
-   最近一次运行报告，包括新 KB、修订记录、最新版本概览和 Candidate Build 匹配。
-
-运行后检查
-----------
-GitHub -> Actions -> RDP + Windows Update Monitor -> 最新一次 Run -> Summary。
-
-重点检查：
-- Microsoft sources fetched 应为 3。
-- Update rows observed this run 应大于 0。
-- Initial baseline run 会标明 baseline，不会产生历史 KB 的 new update alert。
-- Exact OS Build matches 会列出 Candidate ID / Issue。
-- Newer Build Same Family 是 review hint，不是故障结论。
-
-重要文件保护
-------------
-不要删除或覆盖：
-- rdpwrap.ini
-- monitor-state.json
-- compatibility-candidates.json
-- production-comparison.json
-
-v1.3 新增的 windows-updates.json 与 windows-update-report.json 也不要手动清空；它们分别保存历史基线和最近运行结果。
+保持不变的功能
+--------------
+- RDP Wrapper Issues / Comments 监控。
+- Candidate SHA256 去重、x86/x64 架构分类、Production 比较。
+- Windows 10 / Windows 11 / Windows Server 官方 Release History 抓取。
+- Exact OS Build / Newer Build Same Family 关联提示。
+- 每 6 小时运行一次，仍使用 GITHUB_TOKEN，不需要新 Secret。
 
 安全边界
 --------
-- 不需要新增 PAT、Microsoft Graph Secret 或额外账号授权。
-- 只读取微软公开 Release Information 页面。
-- 不下载、不安装 Windows 更新。
-- 不读取客户电脑，也不会远程扫描客户机器。
+- 不安装或下载 Windows Update。
+- 不扫描客户电脑。
+- 不把 OS Build 推断成 termsrv.dll File Version。
+- 不自动验证 Candidate。
 - 不修改、合并、发布或覆盖 rdpwrap.ini。
-- 微软页面结构如果改变，解析器会报错并保留旧 windows-updates.json，不会用空数据覆盖数据库。
-- Workflow 的最后保存步骤使用 always()，即使微软来源临时失败，也会尽量保存本次已成功完成的 RDP Monitor 数据；整个 Run 仍会显示失败，便于检查 Windows 来源错误。
 
-测试
-----
-Workflow 会运行全部现有 RDP 测试与 Windows Update Monitor 测试。
-本包本地验证：58 项 Unit Tests 全部通过。
+本地验证
+--------
+Windows Update Monitor 单元测试：17 项通过。
+与现有 v1.2.4 RDP Monitor 的 47 项测试合并验证：64/64 通过。
+GitHub Actions 会同时运行仓库现有 RDP Monitor 测试；请保留 tests/test_rdp_issue_monitor.py。

@@ -622,10 +622,141 @@ SingleUserCode.x64=mov_eax_1_nop_2
         workflow = workflow_path.read_text(encoding="utf-8")
         self.assertIn("for file in monitor-state.json compatibility-candidates.json production-comparison.json windows-updates.json windows-update-report.json; do", workflow)
         self.assertIn('git add -- "$file"', workflow)
-        self.assertIn('if [ -f "$file" ]; then', workflow)
         self.assertIn("actions/checkout", workflow)
-        self.assertIn("v1.2.4", SCRIPT.read_text(encoding="utf-8"))
+        self.assertIn("Test RDP monitoring and Windows Update parser (v1.3.3)", workflow)
+        self.assertIn("v1.3.3", SCRIPT.read_text(encoding="utf-8"))
 
+
+
+class NormalizedCandidateHashTests(unittest.TestCase):
+    def test_whitespace_around_ini_delimiter_does_not_change_normalized_hash(self):
+        compact = INI_19041_X64
+        spaced = compact.replace(
+            "bFUSEnabled.x64=E59B8",
+            "bFUSEnabled.x64  \t = \tE59B8",
+        ).replace("\n", "\r\n")
+        self.assertNotEqual(monitor.candidate_hash(compact), monitor.candidate_hash(spaced))
+        self.assertEqual(
+            monitor.normalized_candidate_hash(compact),
+            monitor.normalized_candidate_hash(spaced),
+        )
+
+    def test_normalized_hash_uses_case_insensitive_section_and_key_names(self):
+        mixed_case = INI_19041_X64.replace("[10.0.19041.7811]", "[10.0.19041.7811] ")
+        mixed_case = mixed_case.replace("SingleUserPatch.x64", "singleuserpatch.X64")
+        self.assertEqual(
+            monitor.normalized_candidate_hash(INI_19041_X64),
+            monitor.normalized_candidate_hash(mixed_case),
+        )
+
+    def test_normalized_hash_preserves_actual_value_version_and_architecture_differences(self):
+        value_change = INI_19041_X64.replace("SingleUserOffset.x64=45E27", "SingleUserOffset.x64=45E28")
+        version_change = INI_19041_X64.replace("19041.7811", "19041.7812")
+        architecture_change = INI_19041_X64.replace(".x64", ".x86")
+        baseline_hash = monitor.normalized_candidate_hash(INI_19041_X64)
+        self.assertNotEqual(baseline_hash, monitor.normalized_candidate_hash(value_change))
+        self.assertNotEqual(baseline_hash, monitor.normalized_candidate_hash(version_change))
+        self.assertNotEqual(baseline_hash, monitor.normalized_candidate_hash(architecture_change))
+
+    def test_candidate_database_stores_original_and_normalized_hashes(self):
+        compact = monitor.extract_ini_candidates(INI_19041_X64)[0]
+        spaced_text = INI_19041_X64.replace(
+            "bFUSEnabled.x64=E59B8", "bFUSEnabled.x64   =   E59B8"
+        )
+        spaced = monitor.extract_ini_candidates(spaced_text)[0]
+        database = {"schema_version": 2, "candidates": {}, "issues": {}}
+        source = {
+            "source_type": "issue_body",
+            "source_url": "https://github.com/stascorp/rdpwrap/issues/4569",
+            "issue_number": 4569,
+            "failure_signals": [],
+        }
+        monitor.add_candidate_to_database(database, compact, source, "2026-12-21T00:00:00Z")
+        monitor.add_candidate_to_database(database, spaced, source, "2026-12-21T00:01:00Z")
+        self.assertEqual(len(database["candidates"]), 2)
+        stored = list(database["candidates"].values())
+        self.assertNotEqual(stored[0]["sha256"], stored[1]["sha256"])
+        self.assertEqual(stored[0]["normalized_sha256"], stored[1]["normalized_sha256"])
+        self.assertEqual(stored[0]["normalization_version"], 1)
+
+    def test_legacy_candidate_metadata_backfill_preserves_original_record(self):
+        candidate = monitor.extract_ini_candidates(INI_19041_X64)[0]
+        old_record = {
+            "candidate_id": candidate["sha256"][:16],
+            "sha256": candidate["sha256"],
+            "content": candidate["content"],
+            "first_seen": "2026-11-24T07:16:20Z",
+            "sources": [{"issue_number": 4569, "source_url": "https://example.invalid/4569"}],
+        }
+        database = {"candidates": {candidate["sha256"]: old_record}}
+        monitor.enrich_architecture_metadata(database)
+        migrated = database["candidates"][candidate["sha256"]]
+        self.assertEqual(migrated["sha256"], candidate["sha256"])
+        self.assertEqual(migrated["first_seen"], "2026-11-24T07:16:20Z")
+        self.assertEqual(migrated["sources"], old_record["sources"])
+        self.assertEqual(migrated["normalized_sha256"], monitor.normalized_candidate_hash(candidate["content"]))
+        self.assertEqual(migrated["normalized_candidate_id"], migrated["normalized_sha256"][:16])
+
+    def test_normalized_duplicate_reporting_keeps_original_candidates_separate(self):
+        compact = INI_19041_X64
+        spaced = compact.replace(
+            "bFUSEnabled.x64=E59B8", "bFUSEnabled.x64  \t = \tE59B8"
+        )
+        def make(content, cid, issue):
+            digest = monitor.candidate_hash(content)
+            return {
+                "candidate_id": cid,
+                "sha256": digest,
+                "content": content,
+                "review_classification": "unverified",
+                "sources": [{
+                    "source_type": "comment",
+                    "issue_number": issue,
+                    "source_url": f"https://github.com/stascorp/rdpwrap/issues/{issue}#comment",
+                }],
+            }
+        first = make(compact, "compact-variant", 4569)
+        second = make(spaced, "spaced-variant", 4570)
+        self.assertNotEqual(first["sha256"], second["sha256"])
+        production = compact
+        result = monitor.build_production_comparison(
+            {"candidates": {first["sha256"]: first, second["sha256"]: second}},
+            production,
+        )
+        self.assertEqual(result["candidate_count"], 2)
+        self.assertEqual(result["normalized_unique_candidate_count"], 1)
+        self.assertEqual(result["normalized_duplicate_group_count"], 1)
+        self.assertEqual(result["normalized_duplicate_candidate_count"], 2)
+        self.assertEqual(len(result["comparisons"]), 2)
+        self.assertEqual({item["comparison_status"] for item in result["comparisons"]}, {"exact_match"})
+        group = result["normalized_duplicate_groups"][0]
+        self.assertEqual(group["variant_count"], 2)
+        self.assertEqual(set(group["candidate_ids"]), {"compact-variant", "spaced-variant"})
+        self.assertFalse(group["merge_performed"])
+        self.assertEqual(result["version_groups"][0]["candidate_count"], 2)
+
+    def test_comparison_report_explains_normalized_duplicate_policy(self):
+        compact = INI_19041_X64
+        spaced = compact.replace("bFUSEnabled.x64=E59B8", "bFUSEnabled.x64 = E59B8")
+        def make(content, cid):
+            digest = monitor.candidate_hash(content)
+            return {
+                "candidate_id": cid,
+                "sha256": digest,
+                "content": content,
+                "review_classification": "unverified",
+                "sources": [],
+            }
+        first, second = make(compact, "candidate-a"), make(spaced, "candidate-b")
+        result = monitor.build_production_comparison(
+            {"candidates": {first["sha256"]: first, second["sha256"]: second}}, compact
+        )
+        report = monitor.build_comparison_report(result)
+        self.assertIn("Normalized INI fingerprints", report)
+        self.assertIn("Formatting-equivalent duplicate groups", report)
+        self.assertIn("No Candidate records are merged or removed", report)
+        self.assertIn("candidate-a", report)
+        self.assertIn("candidate-b", report)
 
 
 if __name__ == "__main__":

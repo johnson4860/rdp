@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "upstream": "stascorp/rdpwrap",
-  "updated_at": "2026-12-21T05:39:36Z",
+  "updated_at": "2026-12-21T05:56:54Z",
   "candidates": {
     "012b22f3850c8e7e01be731dddcafd056730118c99114bc00fb350674424d39c": {
       "candidate_id": "012b22f3850c8e7e",
@@ -61,7 +61,10 @@
           "updated_at": "2026-12-19T16:47:19Z"
         }
       ],
-      "reported_failure_signals": []
+      "reported_failure_signals": [],
+      "normalized_sha256": "ac39b18bc2b5f42a2f578d87b9400f454be1335391fbf248b821a6192d8b3a40",
+      "normalized_candidate_id": "ac39b18bc2b5f42a",
+      "normalization_version": 1
     },
     "04967032114f0293b3ed5c1c19727c2b18a3c12535331aeec9faabe48d3a836a": {
       "candidate_id": "04967032114f0293",
@@ -117,7 +120,10 @@
           "updated_at": "2026-12-15T11:27:35Z"
         }
       ],
-      "reported_failure_signals": []
+      "reported_failure_signals": [],
+      "normalized_sha256": "a4048f09d135c2c417d9a68b50a73db2fb608b9684eadf7d6af659bc45884d6a",
+      "normalized_candidate_id": "a4048f09d135c2c4",
+      "normalization_version": 1
     },
     "f9af5f8bb6dc5f37f517161d8913e19c1d713683615227ae95a39618f7405a88": {
       "candidate_id": "f9af5f8bb6dc5f37",
@@ -376,7 +382,10 @@
       ],
       "reported_failure_signals": [
         "not_working_report"
-      ]
+      ],
+      "normalized_sha256": "b138bc1572b696e9bb79e8c7c34efa3e7ed0df79a57d6039af3ff4bbbccb10c9",
+      "normalized_candidate_id": "b138bc1572b696e9",
+      "normalization_version": 1
     },
     "2bc4dafb1a5693f1e3674fe823e61fb4b34fd79c411fe2cdbe1f524f956c639b": {
       "candidate_id": "2bc4dafb1a5693f1",
@@ -432,7 +441,10 @@
           "updated_at": "2026-12-14T05:57:33Z"
         }
       ],
-      "reported_failure_signals": []
+      "reported_failure_signals": [],
+      "normalized_sha256": "17470908759722d75001d8ba70cf485992ffda8f26936afbad1b1722a60d8134",
+      "normalized_candidate_id": "17470908759722d7",
+      "normalization_version": 1
     },
     "b8fa7ccde9c7f1047846d2213d4bb109929abfaee236ad1efe0a5ee28f60e711": {
       "candidate_id": "b8fa7ccde9c7f104",
@@ -488,7 +500,10 @@
           "updated_at": "2026-12-13T15:46:44Z"
         }
       ],
-      "reported_failure_signals": []
+      "reported_failure_signals": [],
+      "normalized_sha256": "7a25c2a8edb8b0d6e8e5d122eb55066caf8e1158c3ef56fdf4dd631438cd2a3c",
+      "normalized_candidate_id": "7a25c2a8edb8b0d6",
+      "normalization_version": 1
     },
     "5e1bd696966feb6ebae5a7f071ba802582be8fe44cd03e32f80dc376fd9bddc5": {
       "candidate_id": "5e1bd696966feb6e",
@@ -563,7 +578,10 @@
           "updated_at": "2026-12-11T10:19:46Z"
         }
       ],
-      "reported_failure_signals": []
+      "reported_failure_signals": [],
+      "normalized_sha256": "b9e70805f3342a73003dbee87059d6013d57e6f9d7761d4b8eda3b4f21f156b9",
+      "normalized_candidate_id": "b9e70805f3342a73",
+      "normalization_version": 1
     },
     "670fa7c8ac14e45762db4c6da390b9c153346e8da0d0f97c61179102902b4971": {
       "candidate_id": "670fa7c8ac14e457",
@@ -660,7 +678,10 @@
           "updated_at": "2026-12-09T07:51:59Z"
         }
       ],
-      "reported_failure_signals": []
+      "reported_failure_signals": [],
+      "normalized_sha256": "b9e70805f3342a73003dbee87059d6013d57e6f9d7761d4b8eda3b4f21f156b9",
+      "normalized_candidate_id": "b9e70805f3342a73",
+      "normalization_version": 1
     },
     "a4fe76659f269a227d6c87af36f19e0c4e2147aac115effbdfd3a5f2f690c21b": {
       "candidate_id": "a4fe76659f269a22",
@@ -716,7 +737,10 @@
           "updated_at": "2026-12-10T04:05:25Z"
         }
       ],
-      "reported_failure_signals": []
+      "reported_failure_signals": [],
+      "normalized_sha256": "47477bb625b7c622530f66393812ce522360c86528187500d47f225e144921a2",
+      "normalized_candidate_id": "47477bb625b7c622",
+      "normalization_version": 1
     },
     "7fbb2974a3e739ee3f7c6be7bf815f867931f384a5c16eee0df4eff1189a2998": {
       "candidate_id": "7fbb2974a3e739ee",
@@ -772,7 +796,10 @@
           "updated_at": "2026-12-09T14:45:40Z"
         }
       ],
-      "reported_failure_signals": []
+      "reported_failure_signals": [],
+      "normalized_sha256": "1ad4eca637de942030daaa9e31228031c8dfa01e01f26e78de8db0cb22745041",
+      "normalized_candidate_id": "1ad4eca637de9420",
+      "normalization_version": 1
     },
     "d1a6d396e006ac49bbc76b886d2090630340a44c9fcc06610babf66bc2932355": {
       "candidate_id": "d1a6d396e006ac49",
@@ -832,7 +859,10 @@
           "updated_at": "2026-12-09T02:07:33Z"
         }
       ],
-      "reported_failure_signals": []
+      "reported_failure_signals": [],
+      "normalized_sha256": "3ab67e128b349ef4098cd16c614f5ad9c5bd360d3aaf3de4e5d07219739905e5",
+      "normalized_candidate_id": "3ab67e128b349ef4",
+      "normalization_version": 1
     },
     "fe31f9fd434510a2bdcad09c2ac6b0208b8b7c076e27005bfc103dbb7d0c58f5": {
       "candidate_id": "fe31f9fd434510a2",
@@ -888,7 +918,10 @@
           "updated_at": "2026-12-09T02:54:53Z"
         }
       ],
-      "reported_failure_signals": []
+      "reported_failure_signals": [],
+      "normalized_sha256": "7b9464fdffae6f9d447330aa72d5e998e6fa72d7bd58bd4ce150e05f1c99412a",
+      "normalized_candidate_id": "7b9464fdffae6f9d",
+      "normalization_version": 1
     },
     "e7ba0ec6b45015c000860817de6e5072c369c3d6af85ac810bfd15a38c9a1f5a": {
       "candidate_id": "e7ba0ec6b45015c0",
@@ -948,7 +981,10 @@
           "updated_at": "2026-12-06T13:01:40Z"
         }
       ],
-      "reported_failure_signals": []
+      "reported_failure_signals": [],
+      "normalized_sha256": "465fc7841945a5d973ffdb6f1d5a646652b6083fdfe2f9f6b5f7b45f4f26c0dc",
+      "normalized_candidate_id": "465fc7841945a5d9",
+      "normalization_version": 1
     },
     "e9d90f42402be7fa57f13a51ed39025c02909bf356b58787a53f77d11cb3430a": {
       "candidate_id": "e9d90f42402be7fa",
@@ -1008,7 +1044,10 @@
           "updated_at": "2026-11-25T17:34:23Z"
         }
       ],
-      "reported_failure_signals": []
+      "reported_failure_signals": [],
+      "normalized_sha256": "e83e8d506c90a0a5541c48911c2de99c636ef1d9116352dc2f9ceaffa14835be",
+      "normalized_candidate_id": "e83e8d506c90a0a5",
+      "normalization_version": 1
     },
     "8341be74980828a27ed2e8f4dea9b11bdf287e4d3c43edd6327732caed9af926": {
       "candidate_id": "8341be74980828a2",
@@ -1068,7 +1107,10 @@
           "updated_at": "2026-11-24T08:07:52Z"
         }
       ],
-      "reported_failure_signals": []
+      "reported_failure_signals": [],
+      "normalized_sha256": "4519b6c405d3242e2bc831be156de547dd112c0f47b6159b3a04f57d5d884773",
+      "normalized_candidate_id": "4519b6c405d3242e",
+      "normalization_version": 1
     },
     "9a5825a8120e53d5dfa7e2c0619287315b7fe416f9129e905eaca81a6130ffd9": {
       "candidate_id": "9a5825a8120e53d5",
@@ -1126,7 +1168,10 @@
         "x86": 20,
         "x64": 0
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "65bd7c9fdf34ce033d42ea82948a95003b733bc422aa3b95f6e83a83b9326fd4",
+      "normalized_candidate_id": "65bd7c9fdf34ce03",
+      "normalization_version": 1
     },
     "2431dba60cf09c2659b3a3abe0f90158b19cb56068138ee12536714aa58fd680": {
       "candidate_id": "2431dba60cf09c26",
@@ -1192,7 +1237,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "86f837d001ac587bc9dc0c7943ff2b423039a10521c61bf29805db50fd8809f6",
+      "normalized_candidate_id": "86f837d001ac587b",
+      "normalization_version": 1
     },
     "fa699b64efdd5027517b85ad37675c4217f31ae3244130dff24e6ddda168d72a": {
       "candidate_id": "fa699b64efdd5027",
@@ -1252,7 +1300,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "32d72549c05b7b54346dafa4e61a8f896b4d0c095bd74f918b3e140edf59b03a",
+      "normalized_candidate_id": "32d72549c05b7b54",
+      "normalization_version": 1
     },
     "610ed31fc1c1da9e08156c7aee8907ea1a6ced651e1b9929190ddc67369af5d7": {
       "candidate_id": "610ed31fc1c1da9e",
@@ -1440,7 +1491,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "1143f90a5b408d6c8e8cb5acf00db2335086c15c6b4c0a6ee42207701addccea",
+      "normalized_candidate_id": "1143f90a5b408d6c",
+      "normalization_version": 1
     },
     "a5bbfc377dc0a7d4147b00a2c0536dc349701e8c736bde73338f04fb7b0291db": {
       "candidate_id": "a5bbfc377dc0a7d4",
@@ -1496,7 +1550,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "2aba4617ec6ebf55611bce8d4524c633d8fdd6034a199a0fe227d9c0620a6d04",
+      "normalized_candidate_id": "2aba4617ec6ebf55",
+      "normalization_version": 1
     },
     "2122254dd40e65a21b73a2f329cb8f45531d720fd97a2ab04263a5b482dd5bad": {
       "candidate_id": "2122254dd40e65a2",
@@ -1556,7 +1613,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "f384be01014daf5fbdcace0bd799d2f4d1507c4b86284cc440640b0122f27962",
+      "normalized_candidate_id": "f384be01014daf5f",
+      "normalization_version": 1
     },
     "d6e72c38052be093af12c5777f4eb0cd6950a72f94f926c6ab85fb3291bfa345": {
       "candidate_id": "d6e72c38052be093",
@@ -1625,7 +1685,10 @@
         "x86": 0,
         "x64": 3
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "c155a7595a7fdd24a623b42f990316a438f138c910e9cc8e3dbe96f0e0769145",
+      "normalized_candidate_id": "c155a7595a7fdd24",
+      "normalization_version": 1
     },
     "eefad50a2fe920b27b638cbc55f90e99b22b2fac05d5fc87c896a6c1f477085a": {
       "candidate_id": "eefad50a2fe920b2",
@@ -1717,7 +1780,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "5f0522eb01c9ee08803aac732bbc17c9fb873b9d66f103b4f02befe1303b247f",
+      "normalized_candidate_id": "5f0522eb01c9ee08",
+      "normalization_version": 1
     },
     "e03bf2c2eaed8de6463b5cb5e46513591639c659af18419994d82c2b79a84b46": {
       "candidate_id": "e03bf2c2eaed8de6",
@@ -1792,7 +1858,10 @@
         "x86": 0,
         "x64": 10
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "fb52f40aaa7ae1284712c21bcc047c5d64b8bc592f3f1e2128ac6d14005ee5f6",
+      "normalized_candidate_id": "fb52f40aaa7ae128",
+      "normalization_version": 1
     },
     "4827a1244d9b4ca0897dcb68373707fa2b6405cc3b668fe12e9949e85a44fe67": {
       "candidate_id": "4827a1244d9b4ca0",
@@ -1896,7 +1965,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "a06600dc5b12533c4a2b34ac430269c581e352eea66c73864ea1d56820687ca9",
+      "normalized_candidate_id": "a06600dc5b12533c",
+      "normalization_version": 1
     },
     "c4d78b9869743791b1c0e700d5f8d55a4c3b4df2db014b1ac8d4cb2823a64b90": {
       "candidate_id": "c4d78b9869743791",
@@ -1958,7 +2030,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "dace0c2f0361870de9f9478f6903a6345d839b8a92d4e2140078f6b1efdb90cb",
+      "normalized_candidate_id": "dace0c2f0361870d",
+      "normalization_version": 1
     },
     "d770f3499df85ab83160d12f3ded033e52ec2a4a72282f694172fb56a206efe8": {
       "candidate_id": "d770f3499df85ab8",
@@ -2018,7 +2093,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "5e4e84a5c8be4af040c3cd2e53fe8c7e87946ae1f308841547099f509f5788fd",
+      "normalized_candidate_id": "5e4e84a5c8be4af0",
+      "normalization_version": 1
     },
     "264d8b8ca055f7abdb32feb5e2448edb54bbba2f859994cf5b28eb6e975e237e": {
       "candidate_id": "264d8b8ca055f7ab",
@@ -2080,7 +2158,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "eb1ad08fe7b910157e9d8805efdcbbe96e8022cb10e26a154a143d9b0fe203f7",
+      "normalized_candidate_id": "eb1ad08fe7b91015",
+      "normalization_version": 1
     },
     "47a2b48d62842022e3328085f2cc794274cdcb326a20c0fb9740397494278d50": {
       "candidate_id": "47a2b48d62842022",
@@ -2170,7 +2251,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "d377052e538a4d496e73a0fca0f6bd327717032ec228659c3b83ed49723a8422",
+      "normalized_candidate_id": "d377052e538a4d49",
+      "normalization_version": 1
     },
     "0bbbdf9b46ffc85619738fbf310911ca773e468bdd1d9740ac821b14a04801bd": {
       "candidate_id": "0bbbdf9b46ffc856",
@@ -2232,7 +2316,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "741f423fb69258380d75e0d3eb757a6ed5c2949ef4385b2373cfd74024667287",
+      "normalized_candidate_id": "741f423fb6925838",
+      "normalization_version": 1
     },
     "76885a3c6da62afb059929543297408d30fb23848f20d2f86f5469245c67b981": {
       "candidate_id": "76885a3c6da62afb",
@@ -2292,7 +2379,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "379afaf679a8bea0c9680da9f146d9bfe7a04e4b9cfffd429b85127a3d320201",
+      "normalized_candidate_id": "379afaf679a8bea0",
+      "normalization_version": 1
     },
     "058a6ee4170e997cff525d5483c2c6b216112492a30b4174ba78d209759c686d": {
       "candidate_id": "058a6ee4170e997c",
@@ -2356,7 +2446,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "17ad275b6629f77e5d3ac4debc8c99a56b6ccc127e6ec530f7aba1fe2bbf4a66",
+      "normalized_candidate_id": "17ad275b6629f77e",
+      "normalization_version": 1
     },
     "cd9cda194131ab34480f75a18e9df2eefaf35fc810abbdfb7bc639ca604035d1": {
       "candidate_id": "cd9cda194131ab34",
@@ -2422,7 +2515,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "a8d01a0bf7181506da4850eba6b8aa0e00aeb64c501b46246d827662789b63a3",
+      "normalized_candidate_id": "a8d01a0bf7181506",
+      "normalization_version": 1
     },
     "7b618e283c8df05e09aad60f560e355371e908a960a5777ec70964294befa84b": {
       "candidate_id": "7b618e283c8df05e",
@@ -2482,7 +2578,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "bd8ff9d45f51d37a7808f290053db3736473fcce97cc4ab123e8564ccef954d0",
+      "normalized_candidate_id": "bd8ff9d45f51d37a",
+      "normalization_version": 1
     },
     "bfd4c8204a3a20b329de9606b465034f2d49a52ce1747c3c68d1deb8497d0f13": {
       "candidate_id": "bfd4c8204a3a20b3",
@@ -2544,7 +2643,10 @@
         "x86": 0,
         "x64": 20
       },
-      "architecture_detection": "explicit_ini_key_suffix"
+      "architecture_detection": "explicit_ini_key_suffix",
+      "normalized_sha256": "eb1ad08fe7b910157e9d8805efdcbbe96e8022cb10e26a154a143d9b0fe203f7",
+      "normalized_candidate_id": "eb1ad08fe7b91015",
+      "normalization_version": 1
     }
   },
   "issues": {

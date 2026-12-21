@@ -1,8 +1,895 @@
 {
   "schema_version": 2,
   "upstream": "stascorp/rdpwrap",
-  "updated_at": "2026-12-08T18:24:02Z",
+  "updated_at": "2026-12-21T05:31:53Z",
   "candidates": {
+    "012b22f3850c8e7e01be731dddcafd056730118c99114bc00fb350674424d39c": {
+      "candidate_id": "012b22f3850c8e7e",
+      "sha256": "012b22f3850c8e7e01be731dddcafd056730118c99114bc00fb350674424d39c",
+      "content": "[10.0.26100.10270]\nSingleUserPatch.x64=1\nSingleUserOffset.x64=ADEBB\nSingleUserCode.x64=mov_eax_1_nop_2\nDefPolicyPatch.x64=1\nDefPolicyOffset.x64=AB05D\nDefPolicyCode.x64=CDefPolicy_Query_r9d_rdi_jmp\nLocalOnlyPatch.x64=1\nLocalOnlyOffset.x64=A1341\nLocalOnlyCode.x64=jmpshort\nSLInitHook.x64=1\nSLInitOffset.x64=C2140\nSLInitFunc.x64=New_CSLQuery_Initialize\n[10.0.26100.10270-SLInit]\nbServerSku.x64=136404\nbRemoteConnAllowed.x64=13641C\nbFUSEnabled.x64=13642C\nbAppServerAllowed.x64=136410\nbMultimonAllowed.x64=136420\nlMaxUserSessions.x64=136408\nulMaxDebugSessions.x64=136428\nbInitialized.x64=136400",
+      "status": "unverified",
+      "review_classification": "unverified",
+      "completeness": "complete",
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z",
+      "ini_target_versions": [
+        "10.0.26100.10270"
+      ],
+      "main_section_versions": [
+        "10.0.26100.10270"
+      ],
+      "slinit_section_versions": [
+        "10.0.26100.10270"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "sections": [
+        "10.0.26100.10270",
+        "10.0.26100.10270-SLInit"
+      ],
+      "warnings": [],
+      "review_flags": [],
+      "sources": [
+        {
+          "issue_classification": "compatibility_request",
+          "failure_signals": [],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [
+            "Windows 11 26H2"
+          ],
+          "os_build_hints": [],
+          "os_version_hints": [
+            "10.0.26100.10270"
+          ],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "add build"
+          ],
+          "issue_state": "open",
+          "issue_number": 4634,
+          "issue_title": "Windows 11 26H2 (10.0.26100.10270) - Not Supported",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4634",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4634#issuecomment-7870851624",
+          "author": "AmirHosseinBozorgi",
+          "created_at": "2026-12-19T16:47:19Z",
+          "updated_at": "2026-12-19T16:47:19Z"
+        }
+      ],
+      "reported_failure_signals": []
+    },
+    "04967032114f0293b3ed5c1c19727c2b18a3c12535331aeec9faabe48d3a836a": {
+      "candidate_id": "04967032114f0293",
+      "sha256": "04967032114f0293b3ed5c1c19727c2b18a3c12535331aeec9faabe48d3a836a",
+      "content": "[10.0.17763.1971]\nLocalOnlyPatch.x86=1\nLocalOnlyOffset.x86=AED84\nLocalOnlyCode.x86=jmpshort\nSingleUserPatch.x86=1\nSingleUserOffset.x86=4E837\nSingleUserCode.x86=Zero\nDefPolicyPatch.x86=1\nDefPolicyOffset.x86=4CDF9\nDefPolicyCode.x86=CDefPolicy_Query_eax_ecx\nSLInitHook.x86=1\nSLInitOffset.x86=5C1DA\nSLInitFunc.x86=New_CSLQuery_Initialize\nLocalOnlyPatch.x64=1\nLocalOnlyOffset.x64=77B51\nLocalOnlyCode.x64=jmpshort\nSingleUserPatch.x64=1\nSingleUserOffset.x64=134B9\nSingleUserCode.x64=Zero\nDefPolicyPatch.x64=1\nDefPolicyOffset.x64=18075\nDefPolicyCode.x64=CDefPolicy_Query_eax_rcx\nSLInitHook.x64=1\nSLInitOffset.x64=1AD9C\nSLInitFunc.x64=New_CSLQuery_Initialize\n[10.0.17763.1971-SLInit]\nbInitialized.x86      =CC79C\nbServerSku.x86        =CC7A0\nlMaxUserSessions.x86  =CC7A4\nbAppServerAllowed.x86 =CC7AC\nbRemoteConnAllowed.x86=CC7B0\nbMultimonAllowed.x86  =CC7B4\nulMaxDebugSessions.x86=CC7B8\nbFUSEnabled.x86       =CC7BC\nbInitialized.x64      =ECAB4\nbServerSku.x64        =ECAB8\nlMaxUserSessions.x64  =ECABC\nbAppServerAllowed.x64 =ECAC4\nbRemoteConnAllowed.x64=ECAC8\nbMultimonAllowed.x64  =ECACC\nulMaxDebugSessions.x64=ECAD0\nbFUSEnabled.x64       =ECAD4",
+      "status": "unverified",
+      "review_classification": "unverified",
+      "completeness": "complete",
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z",
+      "ini_target_versions": [
+        "10.0.17763.1971"
+      ],
+      "main_section_versions": [
+        "10.0.17763.1971"
+      ],
+      "slinit_section_versions": [
+        "10.0.17763.1971"
+      ],
+      "architecture": "mixed",
+      "architecture_key_counts": {
+        "x86": 20,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "sections": [
+        "10.0.17763.1971",
+        "10.0.17763.1971-SLInit"
+      ],
+      "warnings": [],
+      "review_flags": [],
+      "sources": [
+        {
+          "issue_classification": "compatibility_request",
+          "failure_signals": [],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [],
+          "os_build_hints": [],
+          "os_version_hints": [],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "add build"
+          ],
+          "issue_state": "open",
+          "issue_number": 1415,
+          "issue_title": "Win 10 10.0.17763.1971 not supported",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/1415",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/1415#issuecomment-850869544",
+          "author": "sashaqwert",
+          "created_at": "2021-05-29T17:31:08Z",
+          "updated_at": "2026-12-15T11:27:35Z"
+        }
+      ],
+      "reported_failure_signals": []
+    },
+    "f9af5f8bb6dc5f37f517161d8913e19c1d713683615227ae95a39618f7405a88": {
+      "candidate_id": "f9af5f8bb6dc5f37",
+      "sha256": "f9af5f8bb6dc5f37f517161d8913e19c1d713683615227ae95a39618f7405a88",
+      "content": "[10.0.26100.10248]\nSingleUserPatch.x64=1\nSingleUserOffset.x64=AC92B\nSingleUserCode.x64=mov_eax_1_nop_2\nDefPolicyPatch.x64=1\nDefPolicyOffset.x64=A9ACD\nDefPolicyCode.x64=CDefPolicy_Query_r9d_rdi_jmp\nLocalOnlyPatch.x64=1\nLocalOnlyOffset.x64=9FDB1\nLocalOnlyCode.x64=jmpshort\nSLInitHook.x64=1\nSLInitOffset.x64=C0AE8\nSLInitFunc.x64=New_CSLQuery_Initialize\n[10.0.26100.10248-SLInit]\nbServerSku.x64=135354\nbRemoteConnAllowed.x64=13536C\nbFUSEnabled.x64=13537C\nbAppServerAllowed.x64=135360\nbMultimonAllowed.x64=135370\nlMaxUserSessions.x64=135358\nulMaxDebugSessions.x64=135378\nbInitialized.x64=135350",
+      "status": "unverified",
+      "review_classification": "reported_failure",
+      "completeness": "complete",
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z",
+      "ini_target_versions": [
+        "10.0.26100.10248"
+      ],
+      "main_section_versions": [
+        "10.0.26100.10248"
+      ],
+      "slinit_section_versions": [
+        "10.0.26100.10248"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "sections": [
+        "10.0.26100.10248",
+        "10.0.26100.10248-SLInit"
+      ],
+      "warnings": [],
+      "review_flags": [
+        "maintainer_or_triage_note_present",
+        "reported_failure_context",
+        "source_issue_labeled_invalid",
+        "source_issue_marked_duplicate"
+      ],
+      "sources": [
+        {
+          "issue_classification": "reported_failure",
+          "failure_signals": [
+            "not_working_report"
+          ],
+          "triage_notes": [
+            {
+              "signals": [
+                "not_rdp_wrapper_bug",
+                "direct_to_support"
+              ],
+              "author": "binarymaster",
+              "created_at": "2026-12-14T10:53:45Z",
+              "updated_at": "2026-12-14T10:53:45Z",
+              "url": "https://github.com/stascorp/rdpwrap/issues/4625#issuecomment-7696172137",
+              "excerpt": "Not RDP Wrapper bug, it's user not understanding what they are doing. Please contact Telegram support chat for help (badge in readme)."
+            }
+          ],
+          "duplicate_issue_refs": [],
+          "os_releases": [],
+          "os_build_hints": [],
+          "os_version_hints": [],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "invalid"
+          ],
+          "issue_state": "closed",
+          "issue_number": 4625,
+          "issue_title": "win11 26H2 rdp wrap dosnt work on 26100.10248",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4625",
+          "source_type": "issue_body",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4625",
+          "author": "MVLukov",
+          "created_at": "2026-12-14T08:07:32Z",
+          "updated_at": "2026-12-14T10:54:01Z"
+        },
+        {
+          "issue_classification": "maintainer_labeled_invalid",
+          "failure_signals": [],
+          "triage_notes": [
+            {
+              "signals": [
+                "not_rdp_wrapper_bug",
+                "direct_to_support"
+              ],
+              "author": "binarymaster",
+              "created_at": "2026-12-10T18:01:27Z",
+              "updated_at": "2026-12-10T18:01:27Z",
+              "url": "https://github.com/stascorp/rdpwrap/issues/4606#issuecomment-7595496508",
+              "excerpt": "Not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+            }
+          ],
+          "duplicate_issue_refs": [],
+          "os_releases": [
+            "Windows 11 26H2"
+          ],
+          "os_build_hints": [],
+          "os_version_hints": [
+            "10.0.26100.10248"
+          ],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "invalid"
+          ],
+          "issue_state": "closed",
+          "issue_number": 4606,
+          "issue_title": "Windows 11 26H2 (10.0.26100.10248) - Not Supported",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4606",
+          "source_type": "issue_body",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4606",
+          "author": "judigael",
+          "created_at": "2026-12-10T17:59:19Z",
+          "updated_at": "2026-12-10T18:01:39Z"
+        },
+        {
+          "issue_classification": "duplicate_issue",
+          "failure_signals": [],
+          "triage_notes": [
+            {
+              "signals": [
+                "not_rdp_wrapper_bug",
+                "direct_to_support"
+              ],
+              "author": "binarymaster",
+              "created_at": "2026-12-10T10:55:54Z",
+              "updated_at": "2026-12-10T10:55:54Z",
+              "url": "https://github.com/stascorp/rdpwrap/issues/4599#issuecomment-7583646478",
+              "excerpt": "Not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+            }
+          ],
+          "duplicate_issue_refs": [
+            4594
+          ],
+          "os_releases": [],
+          "os_build_hints": [],
+          "os_version_hints": [],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "invalid"
+          ],
+          "issue_state": "closed",
+          "issue_number": 4599,
+          "issue_title": "Remote Desktop service is getting auto stopped when i add this code",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4599",
+          "source_type": "issue_body",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4599",
+          "author": "sushilsaturn",
+          "created_at": "2026-12-10T10:51:37Z",
+          "updated_at": "2026-12-10T10:56:07Z"
+        },
+        {
+          "issue_classification": "reported_failure",
+          "failure_signals": [
+            "not_working_report"
+          ],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [
+            "Windows 11"
+          ],
+          "os_build_hints": [],
+          "os_version_hints": [
+            "10.0.26300.10248"
+          ],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "duplicate"
+          ],
+          "issue_state": "closed",
+          "issue_number": 4594,
+          "issue_title": "windows 11 version 26H2 10.0.26300.10248 not supported",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4594",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4594#issuecomment-7581622210",
+          "author": "khalidbashirbhatt",
+          "created_at": "2026-12-10T09:36:00Z",
+          "updated_at": "2026-12-10T09:36:00Z"
+        },
+        {
+          "issue_classification": "reported_failure",
+          "failure_signals": [
+            "not_working_report"
+          ],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [],
+          "os_build_hints": [],
+          "os_version_hints": [],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "duplicate"
+          ],
+          "issue_state": "closed",
+          "issue_number": 4587,
+          "issue_title": "10.0.26100.10248",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4587",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4587#issuecomment-7548849337",
+          "author": "xlnn",
+          "created_at": "2026-12-09T11:01:43Z",
+          "updated_at": "2026-12-09T11:32:05Z"
+        },
+        {
+          "issue_classification": "reported_failure",
+          "failure_signals": [
+            "not_working_report"
+          ],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [
+            "Windows 11 25H2"
+          ],
+          "os_build_hints": [],
+          "os_version_hints": [
+            "10.0.26100.10248"
+          ],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "add build"
+          ],
+          "issue_state": "open",
+          "issue_number": 4581,
+          "issue_title": "Windows 11 25H2 (10.0.26100.10248) - Not Supported",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4581",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4581#issuecomment-7530856047",
+          "author": "sammer003",
+          "created_at": "2026-12-08T20:50:30Z",
+          "updated_at": "2026-12-08T20:50:30Z"
+        },
+        {
+          "issue_classification": "reported_failure",
+          "failure_signals": [
+            "not_working_report"
+          ],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [
+            "Windows 11 25H2"
+          ],
+          "os_build_hints": [],
+          "os_version_hints": [
+            "10.0.26100.10248"
+          ],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "add build"
+          ],
+          "issue_state": "open",
+          "issue_number": 4581,
+          "issue_title": "Windows 11 25H2 (10.0.26100.10248) - Not Supported",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4581",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4581#issuecomment-7542666985",
+          "author": "tmsx16-alt",
+          "created_at": "2026-12-09T06:35:53Z",
+          "updated_at": "2026-12-09T11:12:59Z"
+        }
+      ],
+      "reported_failure_signals": [
+        "not_working_report"
+      ]
+    },
+    "2bc4dafb1a5693f1e3674fe823e61fb4b34fd79c411fe2cdbe1f524f956c639b": {
+      "candidate_id": "2bc4dafb1a5693f1",
+      "sha256": "2bc4dafb1a5693f1e3674fe823e61fb4b34fd79c411fe2cdbe1f524f956c639b",
+      "content": "[10.0.26100.34029]\nSingleUserPatch.x64\t\t=1\nSingleUserOffset.x64\t=9F21B\nSingleUserCode.x64\t\t=mov_eax_1_nop_2\nDefPolicyPatch.x64\t\t=1\nDefPolicyOffset.x64\t\t=9C63F\nDefPolicyCode.x64\t\t=CDefPolicy_Query_eax_rcx_jmp\nLocalOnlyPatch.x64\t\t=1\nLocalOnlyOffset.x64\t\t=925B1\nLocalOnlyCode.x64\t\t=jmpshort\nSLInitHook.x64\t\t\t=1\nSLInitOffset.x64\t\t=B2F68\nSLInitFunc.x64\t\t\t=New_CSLQuery_Initialize\n[10.0.26100.34029-SLInit]\nbServerSku.x64\t\t\t=125F74\nbRemoteConnAllowed.x64\t=125F88\nbFUSEnabled.x64\t\t\t=125F98\nbAppServerAllowed.x64\t=125F80\nbMultimonAllowed.x64\t=125F8C\nlMaxUserSessions.x64\t=125F78\nulMaxDebugSessions.x64\t=125F94\nbInitialized.x64\t\t=125F70",
+      "status": "unverified",
+      "review_classification": "unverified",
+      "completeness": "complete",
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z",
+      "ini_target_versions": [
+        "10.0.26100.34029"
+      ],
+      "main_section_versions": [
+        "10.0.26100.34029"
+      ],
+      "slinit_section_versions": [
+        "10.0.26100.34029"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "sections": [
+        "10.0.26100.34029",
+        "10.0.26100.34029-SLInit"
+      ],
+      "warnings": [],
+      "review_flags": [],
+      "sources": [
+        {
+          "issue_classification": "compatibility_request",
+          "failure_signals": [],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [],
+          "os_build_hints": [],
+          "os_version_hints": [],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "add build"
+          ],
+          "issue_state": "open",
+          "issue_number": 4597,
+          "issue_title": "Windows Server 2025 24H2 RDP Wrapper 10.0.26100.34029",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4597",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4597#issuecomment-7689183076",
+          "author": "saurav-biswas",
+          "created_at": "2026-12-14T05:57:33Z",
+          "updated_at": "2026-12-14T05:57:33Z"
+        }
+      ],
+      "reported_failure_signals": []
+    },
+    "b8fa7ccde9c7f1047846d2213d4bb109929abfaee236ad1efe0a5ee28f60e711": {
+      "candidate_id": "b8fa7ccde9c7f104",
+      "sha256": "b8fa7ccde9c7f1047846d2213d4bb109929abfaee236ad1efe0a5ee28f60e711",
+      "content": "[10.0.14393.9782]\nSingleUserPatch.x64=1\nSingleUserOffset.x64=25FC3\nSingleUserCode.x64=nop_3\nDefPolicyPatch.x64=1\nDefPolicyOffset.x64=296B5\nDefPolicyCode.x64=CDefPolicy_Query_eax_rcx\nLocalOnlyPatch.x64=1\nLocalOnlyOffset.x64=8D171\nLocalOnlyCode.x64=jmpshort\nSLInitHook.x64=1\nSLInitOffset.x64=CA40\nSLInitFunc.x64=New_CSLQuery_Initialize\n[10.0.14393.9782-SLInit]\nbServerSku.x64=E63D0\nbRemoteConnAllowed.x64=E7474\nbFUSEnabled.x64=E7480\nbAppServerAllowed.x64=E63D8\nbMultimonAllowed.x64=E7478\nlMaxUserSessions.x64=E63D4\nulMaxDebugSessions.x64=E747C\nbInitialized.x64=E7470",
+      "status": "unverified",
+      "review_classification": "unverified",
+      "completeness": "complete",
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z",
+      "ini_target_versions": [
+        "10.0.14393.9782"
+      ],
+      "main_section_versions": [
+        "10.0.14393.9782"
+      ],
+      "slinit_section_versions": [
+        "10.0.14393.9782"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "sections": [
+        "10.0.14393.9782",
+        "10.0.14393.9782-SLInit"
+      ],
+      "warnings": [],
+      "review_flags": [],
+      "sources": [
+        {
+          "issue_classification": "compatibility_request",
+          "failure_signals": [],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [],
+          "os_build_hints": [],
+          "os_version_hints": [],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "add build"
+          ],
+          "issue_state": "open",
+          "issue_number": 4608,
+          "issue_title": "Windows Server 2016 rdp wrapper 10.0.14393.9782 not supported",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4608",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4608#issuecomment-7675300208",
+          "author": "saurav-biswas",
+          "created_at": "2026-12-13T15:46:44Z",
+          "updated_at": "2026-12-13T15:46:44Z"
+        }
+      ],
+      "reported_failure_signals": []
+    },
+    "5e1bd696966feb6ebae5a7f071ba802582be8fe44cd03e32f80dc376fd9bddc5": {
+      "candidate_id": "5e1bd696966feb6e",
+      "sha256": "5e1bd696966feb6ebae5a7f071ba802582be8fe44cd03e32f80dc376fd9bddc5",
+      "content": "[10.0.19041.7940]\nLocalOnlyPatch.x64=1\nLocalOnlyOffset.x64=93051\nLocalOnlyCode.x64=jmpshort\nSingleUserPatch.x64=1\nSingleUserOffset.x64=1846B\nSingleUserCode.x64=mov_eax_1_nop_2\nDefPolicyPatch.x64=1\nDefPolicyOffset.x64=1F455\nDefPolicyCode.x64=CDefPolicy_Query_eax_rcx\nSLInitHook.x64=1\nSLInitOffset.x64=29F1C\nSLInitFunc.x64=New_CSLQuery_Initialize\n[10.0.19041.7940-SLInit]\nbServerSku.x64=1260A8\nbRemoteConnAllowed.x64=1260BC\nbFUSEnabled.x64\t=1260C8\nbAppServerAllowed.x64=1260B4\nbMultimonAllowed.x64=1260C0\nlMaxUserSessions.x64=1260AC\nulMaxDebugSessions.x64=1260C4\nbInitialized.x64=1260A4",
+      "status": "unverified",
+      "review_classification": "unverified",
+      "completeness": "complete",
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z",
+      "ini_target_versions": [
+        "10.0.19041.7940"
+      ],
+      "main_section_versions": [
+        "10.0.19041.7940"
+      ],
+      "slinit_section_versions": [
+        "10.0.19041.7940"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "sections": [
+        "10.0.19041.7940",
+        "10.0.19041.7940-SLInit"
+      ],
+      "warnings": [],
+      "review_flags": [
+        "maintainer_or_triage_note_present",
+        "source_issue_labeled_invalid"
+      ],
+      "sources": [
+        {
+          "issue_classification": "maintainer_labeled_invalid",
+          "failure_signals": [],
+          "triage_notes": [
+            {
+              "signals": [
+                "not_rdp_wrapper_bug",
+                "direct_to_support"
+              ],
+              "author": "binarymaster",
+              "created_at": "2026-12-11T10:19:53Z",
+              "updated_at": "2026-12-11T10:19:53Z",
+              "url": "https://github.com/stascorp/rdpwrap/issues/4609#issuecomment-7617230892",
+              "excerpt": "\"not listening and fully supported\" is not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+            }
+          ],
+          "duplicate_issue_refs": [],
+          "os_releases": [
+            "Windows 10"
+          ],
+          "os_build_hints": [],
+          "os_version_hints": [
+            "10.0.19041.7940"
+          ],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "invalid"
+          ],
+          "issue_state": "closed",
+          "issue_number": 4609,
+          "issue_title": "Windows 10 Home Edition 22H2 [10.0.19041.7940] Not Listening",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4609",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4609#issuecomment-7616366348",
+          "author": "twodogs2025",
+          "created_at": "2026-12-11T09:42:22Z",
+          "updated_at": "2026-12-11T10:19:46Z"
+        }
+      ],
+      "reported_failure_signals": []
+    },
+    "670fa7c8ac14e45762db4c6da390b9c153346e8da0d0f97c61179102902b4971": {
+      "candidate_id": "670fa7c8ac14e457",
+      "sha256": "670fa7c8ac14e45762db4c6da390b9c153346e8da0d0f97c61179102902b4971",
+      "content": "[10.0.19041.7940]\nLocalOnlyPatch.x64=1\nLocalOnlyOffset.x64=93051\nLocalOnlyCode.x64=jmpshort\nSingleUserPatch.x64=1\nSingleUserOffset.x64=1846B\nSingleUserCode.x64=mov_eax_1_nop_2\nDefPolicyPatch.x64=1\nDefPolicyOffset.x64=1F455\nDefPolicyCode.x64=CDefPolicy_Query_eax_rcx\nSLInitHook.x64=1\nSLInitOffset.x64=29F1C\nSLInitFunc.x64=New_CSLQuery_Initialize\n[10.0.19041.7940-SLInit]\nbServerSku.x64=1260A8\nbRemoteConnAllowed.x64=1260BC\nbFUSEnabled.x64=1260C8\nbAppServerAllowed.x64=1260B4\nbMultimonAllowed.x64=1260C0\nlMaxUserSessions.x64=1260AC\nulMaxDebugSessions.x64=1260C4\nbInitialized.x64=1260A4",
+      "status": "unverified",
+      "review_classification": "unverified",
+      "completeness": "complete",
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z",
+      "ini_target_versions": [
+        "10.0.19041.7940"
+      ],
+      "main_section_versions": [
+        "10.0.19041.7940"
+      ],
+      "slinit_section_versions": [
+        "10.0.19041.7940"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "sections": [
+        "10.0.19041.7940",
+        "10.0.19041.7940-SLInit"
+      ],
+      "warnings": [],
+      "review_flags": [
+        "maintainer_or_triage_note_present",
+        "source_issue_labeled_invalid"
+      ],
+      "sources": [
+        {
+          "issue_classification": "maintainer_labeled_invalid",
+          "failure_signals": [],
+          "triage_notes": [
+            {
+              "signals": [
+                "not_rdp_wrapper_bug",
+                "direct_to_support"
+              ],
+              "author": "binarymaster",
+              "created_at": "2026-12-10T10:52:57Z",
+              "updated_at": "2026-12-10T10:52:57Z",
+              "url": "https://github.com/stascorp/rdpwrap/issues/4596#issuecomment-7583571963",
+              "excerpt": "Not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+            }
+          ],
+          "duplicate_issue_refs": [],
+          "os_releases": [],
+          "os_build_hints": [],
+          "os_version_hints": [],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "invalid"
+          ],
+          "issue_state": "closed",
+          "issue_number": 4596,
+          "issue_title": "RDP WRAP ( 10.0.19041.7940 ) - Fully supported but Listener State Not Listening - after update #4584",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4596",
+          "source_type": "issue_body",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4596",
+          "author": "BMSystems1",
+          "created_at": "2026-12-10T06:53:56Z",
+          "updated_at": "2026-12-10T10:53:06Z"
+        },
+        {
+          "issue_classification": "compatibility_request",
+          "failure_signals": [],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [
+            "Windows 10"
+          ],
+          "os_build_hints": [],
+          "os_version_hints": [
+            "10.0.19041.7940"
+          ],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "add build"
+          ],
+          "issue_state": "open",
+          "issue_number": 4584,
+          "issue_title": "Windows 10 iot ent ltsc 21h2 ( 10.0.19041.7940 ) - Not Supported",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4584",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4584#issuecomment-7544242892",
+          "author": "jacobwiesyk",
+          "created_at": "2026-12-09T07:49:57Z",
+          "updated_at": "2026-12-09T07:51:59Z"
+        }
+      ],
+      "reported_failure_signals": []
+    },
+    "a4fe76659f269a227d6c87af36f19e0c4e2147aac115effbdfd3a5f2f690c21b": {
+      "candidate_id": "a4fe76659f269a22",
+      "sha256": "a4fe76659f269a227d6c87af36f19e0c4e2147aac115effbdfd3a5f2f690c21b",
+      "content": "[10.0.28000.3779]\nSingleUserPatch.x64=1\nSingleUserOffset.x64=2CD81\nSingleUserCode.x64=mov_eax_1_nop_2\nDefPolicyPatch.x64=1\nDefPolicyOffset.x64=AD50D\nDefPolicyCode.x64=CDefPolicy_Query_r9d_rdi_jmp\nLocalOnlyPatch.x64=1\nLocalOnlyOffset.x64=A5547\nLocalOnlyCode.x64=jmpshort\nSLInitHook.x64=1\nSLInitOffset.x64=C0CC8\nSLInitFunc.x64=New_CSLQuery_Initialize\n[10.0.28000.3779-SLInit]\nbServerSku.x64=13BE2C\nbRemoteConnAllowed.x64=13BE44\nbFUSEnabled.x64=13BE54\nbAppServerAllowed.x64=13BE38\nbMultimonAllowed.x64=13BE48\nlMaxUserSessions.x64=13BE30\nulMaxDebugSessions.x64=13BE50\nbInitialized.x64=13BE28",
+      "status": "unverified",
+      "review_classification": "unverified",
+      "completeness": "complete",
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z",
+      "ini_target_versions": [
+        "10.0.28000.3779"
+      ],
+      "main_section_versions": [
+        "10.0.28000.3779"
+      ],
+      "slinit_section_versions": [
+        "10.0.28000.3779"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "sections": [
+        "10.0.28000.3779",
+        "10.0.28000.3779-SLInit"
+      ],
+      "warnings": [],
+      "review_flags": [],
+      "sources": [
+        {
+          "issue_classification": "compatibility_request",
+          "failure_signals": [],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [],
+          "os_build_hints": [],
+          "os_version_hints": [],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "add build"
+          ],
+          "issue_state": "open",
+          "issue_number": 4590,
+          "issue_title": "ver.10.0.28000.3779 [not supported]",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4590",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4590#issuecomment-7574624290",
+          "author": "saurav-biswas",
+          "created_at": "2026-12-10T04:05:25Z",
+          "updated_at": "2026-12-10T04:05:25Z"
+        }
+      ],
+      "reported_failure_signals": []
+    },
+    "7fbb2974a3e739ee3f7c6be7bf815f867931f384a5c16eee0df4eff1189a2998": {
+      "candidate_id": "7fbb2974a3e739ee",
+      "sha256": "7fbb2974a3e739ee3f7c6be7bf815f867931f384a5c16eee0df4eff1189a2998",
+      "content": "[10.0.20348.6016]\nSingleUserPatch.x64=1\nSingleUserOffset.x64=167AF\nSingleUserCode.x64=mov_eax_1_nop_2\nDefPolicyPatch.x64=1\nDefPolicyOffset.x64=1C925\nDefPolicyCode.x64=CDefPolicy_Query_eax_rcx\nLocalOnlyPatch.x64=1\nLocalOnlyOffset.x64=9A371\nLocalOnlyCode.x64=jmpshort\nSLInitHook.x64=1\nSLInitOffset.x64=27FC0\nSLInitFunc.x64=New_CSLQuery_Initialize\n[10.0.20348.6016-SLInit]\nbServerSku.x64=123EF0\nbRemoteConnAllowed.x64=123F04\nbFUSEnabled.x64=123F14\nbAppServerAllowed.x64=123EFC\nbMultimonAllowed.x64=123F08\nlMaxUserSessions.x64=123EF4\nulMaxDebugSessions.x64=123F10\nbInitialized.x64=123EEC",
+      "status": "unverified",
+      "review_classification": "unverified",
+      "completeness": "complete",
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z",
+      "ini_target_versions": [
+        "10.0.20348.6016"
+      ],
+      "main_section_versions": [
+        "10.0.20348.6016"
+      ],
+      "slinit_section_versions": [
+        "10.0.20348.6016"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "sections": [
+        "10.0.20348.6016",
+        "10.0.20348.6016-SLInit"
+      ],
+      "warnings": [],
+      "review_flags": [],
+      "sources": [
+        {
+          "issue_classification": "compatibility_request",
+          "failure_signals": [],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [],
+          "os_build_hints": [],
+          "os_version_hints": [],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "add build"
+          ],
+          "issue_state": "open",
+          "issue_number": 4585,
+          "issue_title": "Windows Server 2022 (10.0.20348.6016) - Not Supported",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4585",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4585#issuecomment-7554783087",
+          "author": "TheCodingCarson",
+          "created_at": "2026-12-09T14:45:40Z",
+          "updated_at": "2026-12-09T14:45:40Z"
+        }
+      ],
+      "reported_failure_signals": []
+    },
+    "d1a6d396e006ac49bbc76b886d2090630340a44c9fcc06610babf66bc2932355": {
+      "candidate_id": "d1a6d396e006ac49",
+      "sha256": "d1a6d396e006ac49bbc76b886d2090630340a44c9fcc06610babf66bc2932355",
+      "content": "[10.0.28000.3711]\nSingleUserPatch.x64=1\nSingleUserOffset.x64=2CE31\nSingleUserCode.x64=mov_eax_1_nop_2\nDefPolicyPatch.x64=1\nDefPolicyOffset.x64=AE3ED\nDefPolicyCode.x64=CDefPolicy_Query_r9d_rdi_jmp\nLocalOnlyPatch.x64=1\nLocalOnlyOffset.x64=A6427\nLocalOnlyCode.x64=jmpshort\nSLInitHook.x64=1\nSLInitOffset.x64=C1C70\nSLInitFunc.x64=New_CSLQuery_Initialize\n[10.0.28000.3711-SLInit]\nbServerSku.x64=13CEAC\nbRemoteConnAllowed.x64=13CEC4\nbFUSEnabled.x64=13CED4\nbAppServerAllowed.x64=13CEB8\nbMultimonAllowed.x64=13CEC8\nlMaxUserSessions.x64=13CEB0\nulMaxDebugSessions.x64=13CED0\nbInitialized.x64=13CEA8",
+      "status": "unverified",
+      "review_classification": "unverified",
+      "completeness": "complete",
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z",
+      "ini_target_versions": [
+        "10.0.28000.3711"
+      ],
+      "main_section_versions": [
+        "10.0.28000.3711"
+      ],
+      "slinit_section_versions": [
+        "10.0.28000.3711"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "sections": [
+        "10.0.28000.3711",
+        "10.0.28000.3711-SLInit"
+      ],
+      "warnings": [],
+      "review_flags": [],
+      "sources": [
+        {
+          "issue_classification": "compatibility_request",
+          "failure_signals": [],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [
+            "Windows 11"
+          ],
+          "os_build_hints": [],
+          "os_version_hints": [
+            "10.0.28000.3711"
+          ],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "add build"
+          ],
+          "issue_state": "open",
+          "issue_number": 4579,
+          "issue_title": "Windows 11 26H1 (10.0.28000.3711) -  Not Supported",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4579",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4579#issuecomment-7537809618",
+          "author": "Gamur123",
+          "created_at": "2026-12-09T02:07:33Z",
+          "updated_at": "2026-12-09T02:07:33Z"
+        }
+      ],
+      "reported_failure_signals": []
+    },
+    "fe31f9fd434510a2bdcad09c2ac6b0208b8b7c076e27005bfc103dbb7d0c58f5": {
+      "candidate_id": "fe31f9fd434510a2",
+      "sha256": "fe31f9fd434510a2bdcad09c2ac6b0208b8b7c076e27005bfc103dbb7d0c58f5",
+      "content": "[10.0.17763.9623]\nSingleUserPatch.x64=1\nSingleUserOffset.x64=16F62\nSingleUserCode.x64=mov_eax_1_nop_1\nDefPolicyPatch.x64=1\nDefPolicyOffset.x64=20435\nDefPolicyCode.x64=CDefPolicy_Query_eax_rcx\nLocalOnlyPatch.x64=1\nLocalOnlyOffset.x64=8E411\nLocalOnlyCode.x64=jmpshort\nSLInitHook.x64=1\nSLInitOffset.x64=301EC\nSLInitFunc.x64=New_CSLQuery_Initialize\n[10.0.17763.9623-SLInit]\nbServerSku.x64=11C280\nbRemoteConnAllowed.x64=11C28C\nbFUSEnabled.x64=11C298\nbAppServerAllowed.x64=11C288\nbMultimonAllowed.x64=11C290\nlMaxUserSessions.x64=11C27C\nulMaxDebugSessions.x64=11C294\nbInitialized.x64=11C278",
+      "status": "unverified",
+      "review_classification": "unverified",
+      "completeness": "complete",
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z",
+      "ini_target_versions": [
+        "10.0.17763.9623"
+      ],
+      "main_section_versions": [
+        "10.0.17763.9623"
+      ],
+      "slinit_section_versions": [
+        "10.0.17763.9623"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "sections": [
+        "10.0.17763.9623",
+        "10.0.17763.9623-SLInit"
+      ],
+      "warnings": [],
+      "review_flags": [],
+      "sources": [
+        {
+          "issue_classification": "compatibility_request",
+          "failure_signals": [],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [],
+          "os_build_hints": [],
+          "os_version_hints": [],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "add build"
+          ],
+          "issue_state": "open",
+          "issue_number": 4580,
+          "issue_title": "10.0.17763.9623 not supported",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4580",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4580#issuecomment-7538682540",
+          "author": "saurav-biswas",
+          "created_at": "2026-12-09T02:54:53Z",
+          "updated_at": "2026-12-09T02:54:53Z"
+        }
+      ],
+      "reported_failure_signals": []
+    },
     "e7ba0ec6b45015c000860817de6e5072c369c3d6af85ac810bfd15a38c9a1f5a": {
       "candidate_id": "e7ba0ec6b45015c0",
       "sha256": "e7ba0ec6b45015c000860817de6e5072c369c3d6af85ac810bfd15a38c9a1f5a",
@@ -375,7 +1262,7 @@
       "review_classification": "reported_failure",
       "completeness": "complete",
       "first_seen": "2026-11-24T02:18:30Z",
-      "last_seen": "2026-11-24T02:18:30Z",
+      "last_seen": "2026-12-21T05:31:32Z",
       "ini_target_versions": [
         "10.0.26100.10068"
       ],
@@ -513,6 +1400,34 @@
           "author": "patrusov-it",
           "created_at": "2026-11-20T17:13:07Z",
           "updated_at": "2026-11-20T17:15:58Z"
+        },
+        {
+          "issue_classification": "reported_failure",
+          "failure_signals": [
+            "not_working_report"
+          ],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [
+            "Windows 11"
+          ],
+          "os_build_hints": [],
+          "os_version_hints": [
+            "10.0.26100.10068"
+          ],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "invalid"
+          ],
+          "issue_state": "closed",
+          "issue_number": 4586,
+          "issue_title": "Windows 11 RDP Wrapper 10.0.26100.10068 Not working-2.",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4586",
+          "source_type": "issue_body",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4586",
+          "author": "deepskysbapp-ops",
+          "created_at": "2026-12-09T09:12:41Z",
+          "updated_at": "2026-12-09T11:31:06Z"
         }
       ],
       "reported_failure_signals": [
@@ -1172,10 +2087,10 @@
       "sha256": "47a2b48d62842022e3328085f2cc794274cdcb326a20c0fb9740397494278d50",
       "content": "[10.0.19041.7811]\nSingleUserPatch.x64=1\nSingleUserOffset.x64=1846B\nSingleUserCode.x64=mov_eax_1_nop_2\nDefPolicyPatch.x64=1\nDefPolicyOffset.x64=1F455\nDefPolicyCode.x64=CDefPolicy_Query_eax_rcx\nLocalOnlyPatch.x64=1\nLocalOnlyOffset.x64=93051\nLocalOnlyCode.x64=jmpshort\nSLInitHook.x64=1\nSLInitOffset.x64=29F1C\nSLInitFunc.x64=New_CSLQuery_Initialize\n[10.0.19041.7811-SLInit]\nbServerSku.x64=1260A8\nbRemoteConnAllowed.x64=1260BC\nbFUSEnabled.x64=1260C8\nbAppServerAllowed.x64=1260B0\nbMultimonAllowed.x64=1260C0\nlMaxUserSessions.x64=1260AC\nulMaxDebugSessions.x64=1260C4\nbInitialized.x64=1260A4",
       "status": "unverified",
-      "review_classification": "unverified",
+      "review_classification": "reported_failure",
       "completeness": "complete",
       "first_seen": "2026-11-24T02:18:30Z",
-      "last_seen": "2026-11-24T02:18:30Z",
+      "last_seen": "2026-12-21T05:31:32Z",
       "ini_target_versions": [
         "10.0.19041.7811"
       ],
@@ -1190,7 +2105,9 @@
         "10.0.19041.7811-SLInit"
       ],
       "warnings": [],
-      "review_flags": [],
+      "review_flags": [
+        "reported_failure_context"
+      ],
       "sources": [
         {
           "issue_classification": "compatibility_request",
@@ -1217,9 +2134,37 @@
           "author": "frankenzipfel",
           "created_at": "2026-11-11T10:10:41Z",
           "updated_at": "2026-11-11T10:10:41Z"
+        },
+        {
+          "issue_classification": "reported_failure",
+          "failure_signals": [
+            "not_working_report"
+          ],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [],
+          "os_build_hints": [],
+          "os_version_hints": [],
+          "termsrv_versions_explicit": [
+            "10.0.19041.7940"
+          ],
+          "labels": [
+            "duplicate"
+          ],
+          "issue_state": "closed",
+          "issue_number": 4602,
+          "issue_title": "termsrv 10.0.19041.7940 | works with  [10.0.19041.7811] settings | tested with 3 local users",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4602",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4602#issuecomment-7588946453",
+          "author": "alainvtr",
+          "created_at": "2026-12-10T14:18:01Z",
+          "updated_at": "2026-12-10T14:47:05Z"
         }
       ],
-      "reported_failure_signals": [],
+      "reported_failure_signals": [
+        "not_working_report"
+      ],
       "architecture": "x64",
       "architecture_key_counts": {
         "x86": 0,
@@ -1603,6 +2548,2766 @@
     }
   },
   "issues": {
+    "4640": {
+      "number": 4640,
+      "title": "OS build mismatch",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4640",
+      "state": "open",
+      "labels": [],
+      "created_at": "2026-12-21T05:18:32Z",
+      "updated_at": "2026-12-21T05:18:32Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "general_activity",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/d0fd6058-b1a0-485d-bd81-ae1b3ca75bb7"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4639": {
+      "number": 4639,
+      "title": "Windows 11 23H2 (10.0.22631.6199) - Not Supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4639",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-20T17:54:36Z",
+      "updated_at": "2026-12-20T18:05:05Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [
+        3280,
+        3281
+      ],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 23H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.22631.6199"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.22621.4249"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.22621.4249",
+          "roles": [
+            "other_version_identifier"
+          ]
+        },
+        {
+          "version": "10.0.22631.6199",
+          "roles": [
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4638": {
+      "number": 4638,
+      "title": "Windows 10 26H2 RDP Wrapper (10.0.26100.10248) - Not Work",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4638",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-19T09:24:32Z",
+      "updated_at": "2026-12-19T09:54:08Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-19T09:53:57Z",
+          "updated_at": "2026-12-19T09:53:57Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4638#issuecomment-7864962071",
+          "excerpt": "Not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 10 26H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26100.10248"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/f6636b75-82df-4401-ac47-fff82612b8af",
+        "https://github.com/user-attachments/assets/7e29f065-cd46-4adc-8cbe-c207e646e2bf",
+        "https://github.com/user-attachments/files/36583834/rdpwrap.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4637": {
+      "number": 4637,
+      "title": "Windows 11 26H2 (10.0.26100.10248) - NOT SUPPORTED",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4637",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-17T14:45:05Z",
+      "updated_at": "2026-12-17T14:49:39Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 26H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26100.10248"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/06775292-e7f4-40c5-8a0f-97cdad580255",
+        "https://github.com/user-attachments/files/36505268/termsrv.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4636": {
+      "number": 4636,
+      "title": "Windows 11 VERSION 25H2 OS BUILD 26200. 10253",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4636",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-17T10:59:20Z",
+      "updated_at": "2026-12-17T11:16:40Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/8f5daf33-79fa-4772-b161-2a01885e549a"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4635": {
+      "number": 4635,
+      "title": "Version 10.0.26100.10248 Not Supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4635",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-17T00:41:22Z",
+      "updated_at": "2026-12-17T11:15:01Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.26100.10248"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/34fd3b3c-6df8-452a-8565-fff97fc22517",
+        "https://github.com/user-attachments/files/36473852/termsrv.dll.txt"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4634": {
+      "number": 4634,
+      "title": "Windows 11 26H2 (10.0.26100.10270) - Not Supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4634",
+      "state": "open",
+      "labels": [
+        "add build"
+      ],
+      "created_at": "2026-12-16T14:37:47Z",
+      "updated_at": "2026-12-19T19:12:17Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "compatibility_request",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 26H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26100.10270"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.26100.10270"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10270",
+          "roles": [
+            "ini_section_target",
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "012b22f3850c8e7e01be731dddcafd056730118c99114bc00fb350674424d39c"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/5db0e73d-7dbb-43b0-96d5-33690955b683",
+        "https://github.com/user-attachments/files/36446689/termsrv.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4633": {
+      "number": 4633,
+      "title": "Windows 11 25H2 (10.0.26100.10248) - Not Supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4633",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-16T14:29:19Z",
+      "updated_at": "2026-12-16T14:32:20Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-16T14:32:09Z",
+          "updated_at": "2026-12-16T14:32:09Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4633#issuecomment-7774266536",
+          "excerpt": "Not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 25H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26100.10248"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/7960a651-eae6-4978-ba94-e7b0725da651"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4632": {
+      "number": 4632,
+      "title": "rdpwrapper windows 11 pro 25H2 26300.10251 not supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4632",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-16T12:23:34Z",
+      "updated_at": "2026-12-16T14:28:19Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 25H2"
+        ],
+        "os_build_hints": [
+          "26300.10251"
+        ],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "26300.10251",
+          "roles": [
+            "os_build_hint"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4631": {
+      "number": 4631,
+      "title": "Code for 10.0.26100.10248 not work",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4631",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-16T12:19:04Z",
+      "updated_at": "2026-12-16T14:26:41Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-16T14:26:29Z",
+          "updated_at": "2026-12-16T14:26:29Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4631#issuecomment-7774098837",
+          "excerpt": "Not RDP Wrapper bug, it's user misconfiguration. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.26100.10248"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/23aeda70-da1a-4098-a377-2b955f5d42d6",
+        "https://github.com/user-attachments/assets/eca66728-46be-4054-8e4a-17fa88ce53f2"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4630": {
+      "number": 4630,
+      "title": "10.0.26100.10147 [not supported]",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4630",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-15T12:14:54Z",
+      "updated_at": "2026-12-15T12:22:10Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.26100.10147"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10147",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/59b0ed76-c22b-41bd-bc0f-1f033e8620ed",
+        "https://github.com/user-attachments/files/36380777/termsrv.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4629": {
+      "number": 4629,
+      "title": "LATEST RDPWRAP .INI FILE NEED",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4629",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-15T09:16:07Z",
+      "updated_at": "2026-12-15T11:07:00Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [],
+      "candidate_sha256s": [],
+      "attachment_links": [],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4628": {
+      "number": 4628,
+      "title": "termsrv ver. 10.0.26100.10248 Fully Supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4628",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-14T21:10:56Z",
+      "updated_at": "2026-12-14T21:29:30Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-14T21:29:21Z",
+          "updated_at": "2026-12-14T21:29:21Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4628#issuecomment-7714504572",
+          "excerpt": "Not RDP Wrapper bug, it's user misconfiguration. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [
+        "10.0.26100.10248"
+      ],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "termsrv_dll_explicit"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/1b334b8e-105d-4a40-a826-94d5443235e9"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4627": {
+      "number": 4627,
+      "title": "Windows 11 26H2 (10.0.26100.10248)",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4627",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-14T15:52:54Z",
+      "updated_at": "2026-12-14T15:59:29Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-14T15:59:20Z",
+          "updated_at": "2026-12-14T15:59:20Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4627#issuecomment-7705141335",
+          "excerpt": "Not RDP Wrapper bug, it's user misconfiguration. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 26H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26100.10248"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.26100.1024"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.1024",
+          "roles": [
+            "other_version_identifier"
+          ]
+        },
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/dd1a0ddf-5002-4384-8d83-ec5c7216df22",
+        "https://github.com/user-attachments/assets/187ae1d8-a569-4b14-8cad-1008d2e710ad"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4625": {
+      "number": 4625,
+      "title": "win11 26H2 rdp wrap dosnt work on 26100.10248",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4625",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-14T08:07:32Z",
+      "updated_at": "2026-12-14T10:54:01Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-14T10:53:45Z",
+          "updated_at": "2026-12-14T10:53:45Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4625#issuecomment-7696172137",
+          "excerpt": "Not RDP Wrapper bug, it's user not understanding what they are doing. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.26100.10248"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "ini_section_target"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "f9af5f8bb6dc5f37f517161d8913e19c1d713683615227ae95a39618f7405a88"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/files/36310724/termsrv.zip",
+        "https://github.com/user-attachments/assets/22a2c821-c858-4719-92c5-74dc659f7261"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4624": {
+      "number": 4624,
+      "title": "Remote Desktop Connection Limit Error rdp Version: 10.0.26100.9818",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4624",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-14T07:17:31Z",
+      "updated_at": "2026-12-14T10:52:46Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-14T10:52:34Z",
+          "updated_at": "2026-12-14T10:52:34Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4624#issuecomment-7696142451",
+          "excerpt": "Not RDP Wrapper bug, it's user misconfiguration. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.26100.9818"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.9818",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/773868be-963a-470c-9d5d-e22e2b0a6905",
+        "https://github.com/user-attachments/assets/c6c4fee4-9ca4-4db4-aee2-550ef49a6755"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4623": {
+      "number": 4623,
+      "title": "RDP Wrapper compatibility with Windows 11 build 26300.10251",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4623",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-13T20:02:27Z",
+      "updated_at": "2026-12-13T20:20:32Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "service_crash_report",
+        "not_working_report"
+      ],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-13T20:20:12Z",
+          "updated_at": "2026-12-13T20:20:12Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4623#issuecomment-7679659160",
+          "excerpt": "Not RDP Wrapper bug, this is a misconfiguration. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11"
+        ],
+        "os_build_hints": [
+          "26300.10251"
+        ],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [
+        "10.0.26100.9949"
+      ],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.9949",
+          "roles": [
+            "termsrv_dll_explicit"
+          ]
+        },
+        {
+          "version": "26300.10251",
+          "roles": [
+            "os_build_hint"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4622": {
+      "number": 4622,
+      "title": "Windows 11 26H2 (10.0.26100.10248) - Supported but not login simultaneously",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4622",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-13T14:28:57Z",
+      "updated_at": "2026-12-13T16:04:03Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-13T16:03:53Z",
+          "updated_at": "2026-12-13T16:03:53Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4622#issuecomment-7675564991",
+          "excerpt": "Not RDP Wrapper bug, solution applied incorrectly. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 26H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26100.10248"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/c6813d3c-da3a-4d1b-93b3-f13474bfaae4",
+        "https://github.com/user-attachments/assets/19f0d17a-af0f-4256-bfc4-c666b55c8a25"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4621": {
+      "number": 4621,
+      "title": "10.0.19041.7940 Not listening, fully supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4621",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-13T11:38:19Z",
+      "updated_at": "2026-12-13T11:46:24Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-13T11:46:13Z",
+          "updated_at": "2026-12-13T11:46:13Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4621#issuecomment-7671602666",
+          "excerpt": "\"not listening and fully supported\" is not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.19041.7940"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.19041.7940",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/5969de5f-7f16-4737-ba35-43828cec5253"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4620": {
+      "number": 4620,
+      "title": "Windows 11 26H2 26300.10248 Not Supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4620",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-13T04:33:02Z",
+      "updated_at": "2026-12-13T07:53:22Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [
+        4581
+      ],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 26H2"
+        ],
+        "os_build_hints": [
+          "26300.10248"
+        ],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "26300.10248",
+          "roles": [
+            "os_build_hint"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4619": {
+      "number": 4619,
+      "title": "RDP WRAP 10.0.19041.7940 Fully supported / Listener Not Listening",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4619",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-12T23:09:03Z",
+      "updated_at": "2026-12-12T23:23:38Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-12T23:23:28Z",
+          "updated_at": "2026-12-12T23:23:28Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4619#issuecomment-7661926880",
+          "excerpt": "\"not listening and fully supported\" is not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.19041.7940"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.19041.7940",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4618": {
+      "number": 4618,
+      "title": "Windows 11 25H2 (10.0.26100.10248)",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4618",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-12T17:16:32Z",
+      "updated_at": "2026-12-12T17:17:39Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-12T17:17:20Z",
+          "updated_at": "2026-12-12T17:17:20Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4618#issuecomment-7656315770",
+          "excerpt": "Not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 25H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26100.10248"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4617": {
+      "number": 4617,
+      "title": "please provide support",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4617",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-12T13:57:45Z",
+      "updated_at": "2026-12-12T14:49:42Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-12T14:49:30Z",
+          "updated_at": "2026-12-12T14:49:30Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4617#issuecomment-7653594098",
+          "excerpt": "Not RDP Wrapper bug report."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [],
+      "candidate_sha256s": [],
+      "attachment_links": [],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4616": {
+      "number": 4616,
+      "title": "RDP WRAPER TOOL NEEDED WITHJ WINDOWS 11 UPDATE VERSION OS BUILD-26300.10251 AND Windows Feature Experience Pack 1000.26100.506.0",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4616",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-12T12:27:17Z",
+      "updated_at": "2026-12-12T12:45:39Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-12T12:45:22Z",
+          "updated_at": "2026-12-12T12:45:22Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4616#issuecomment-7651813757",
+          "excerpt": "Not RDP Wrapper bug."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11"
+        ],
+        "os_build_hints": [
+          "26300.10251"
+        ],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "26300.10251",
+          "roles": [
+            "os_build_hint"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4615": {
+      "number": 4615,
+      "title": "Windows 11 26H1 build 28000.3782- version 10.0.28000.3779 -  not supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4615",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-12T10:51:34Z",
+      "updated_at": "2026-12-12T11:10:56Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11"
+        ],
+        "os_build_hints": [
+          "28000.3782"
+        ],
+        "os_version_hints": [
+          "10.0.28000.3779"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.28000.3779",
+          "roles": [
+            "os_version_hint_from_title"
+          ]
+        },
+        {
+          "version": "28000.3782",
+          "roles": [
+            "os_build_hint"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/08d4a0f6-cc89-465d-bc72-7ec85d072169"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4614": {
+      "number": 4614,
+      "title": "Windows 11 25H2 (10.0.26100.10248) -Not Listening",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4614",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-12T09:53:20Z",
+      "updated_at": "2026-12-12T11:09:43Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-12T11:09:35Z",
+          "updated_at": "2026-12-12T11:09:35Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4614#issuecomment-7650491927",
+          "excerpt": "Not RDP Wrapper bug, settings applied incorrectly. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [
+        4581
+      ],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 25H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26100.10248"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/f15d8cab-323d-40ab-9333-60d2013370c0"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4612": {
+      "number": 4612,
+      "title": "Ver 10.0.26100.10248 shows not supported on windows 11 26h2",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4612",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-12T03:59:34Z",
+      "updated_at": "2026-12-12T07:53:52Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 26H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.26100.10248"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/e6dd96ac-4615-47e3-85d5-a23ad2f5f1c0"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4611": {
+      "number": 4611,
+      "title": "Windows 11 22H2 Build 26300.10251 Not Supported Error",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4611",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-11T10:25:36Z",
+      "updated_at": "2026-12-11T10:31:11Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 22H2"
+        ],
+        "os_build_hints": [
+          "26300.10251"
+        ],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.26100.10248"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "other_version_identifier"
+          ]
+        },
+        {
+          "version": "26300.10251",
+          "roles": [
+            "os_build_hint"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/4792a74b-0fdd-4148-a83b-cbf5dc77112b"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4610": {
+      "number": 4610,
+      "title": "Windows 11 26H2 (10.0.26100.9949 ) - Not Supported add build",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4610",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-11T09:44:59Z",
+      "updated_at": "2026-12-11T10:22:44Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 26H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26100.9949"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.9949",
+          "roles": [
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/5c29ee67-32f1-401d-9e43-5ad7c668f042",
+        "https://github.com/user-attachments/assets/d6aa12f3-3ae5-44e7-aeb9-946665729667",
+        "https://github.com/user-attachments/files/36208484/termsrv.zip",
+        "https://github.com/user-attachments/assets/bc5edbad-9877-467e-8421-6ba9ffa835b4"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4609": {
+      "number": 4609,
+      "title": "Windows 10 Home Edition 22H2 [10.0.19041.7940] Not Listening",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4609",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-11T09:38:57Z",
+      "updated_at": "2026-12-11T10:20:05Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-11T10:19:53Z",
+          "updated_at": "2026-12-11T10:19:53Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4609#issuecomment-7617230892",
+          "excerpt": "\"not listening and fully supported\" is not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 10"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.19041.7940"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.19041.7940"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.19041.7940",
+          "roles": [
+            "ini_section_target",
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "5e1bd696966feb6ebae5a7f071ba802582be8fe44cd03e32f80dc376fd9bddc5"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/e0e5fd1c-c623-4b5e-9759-8f1e785c3f96",
+        "https://github.com/user-attachments/assets/553b5eed-4cd0-4a8d-8fb7-f777446efa3a"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4608": {
+      "number": 4608,
+      "title": "Windows Server 2016 rdp wrapper 10.0.14393.9782 not supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4608",
+      "state": "open",
+      "labels": [
+        "add build"
+      ],
+      "created_at": "2026-12-11T08:02:05Z",
+      "updated_at": "2026-12-13T16:05:01Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "compatibility_request",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.14393.9782"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.14393.9782",
+          "roles": [
+            "ini_section_target"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "b8fa7ccde9c7f1047846d2213d4bb109929abfaee236ad1efe0a5ee28f60e711"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/8abdff66-0e10-428f-8e66-ab27576da62b",
+        "https://github.com/user-attachments/files/36260034/termsrv.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4607": {
+      "number": 4607,
+      "title": "10.0.26100.10147 not supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4607",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-11T03:55:13Z",
+      "updated_at": "2026-12-11T10:17:06Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.26100.10147"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10147",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/7ade112e-72ca-44f8-8c29-eb437ea5cc15",
+        "https://github.com/user-attachments/files/36195526/termsrv.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4606": {
+      "number": 4606,
+      "title": "Windows 11 26H2 (10.0.26100.10248) - Not Supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4606",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-10T17:59:19Z",
+      "updated_at": "2026-12-10T18:01:39Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-10T18:01:27Z",
+          "updated_at": "2026-12-10T18:01:27Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4606#issuecomment-7595496508",
+          "excerpt": "Not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 26H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26100.10248"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.26100.10248"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "ini_section_target",
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "f9af5f8bb6dc5f37f517161d8913e19c1d713683615227ae95a39618f7405a88"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/95138755-bf56-439e-9cd3-3b0550c805d0"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4605": {
+      "number": 4605,
+      "title": "windows 10.0.26100.10248 not supported add build",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4605",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-10T17:35:34Z",
+      "updated_at": "2026-12-10T17:37:50Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 10"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.26100.10248"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/3f6648eb-1838-4970-bcb2-656cef8b64de",
+        "https://github.com/user-attachments/files/36177088/termsrv_backup.dll.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4604": {
+      "number": 4604,
+      "title": "VER 10.0.26100.10248 not supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4604",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-10T16:40:31Z",
+      "updated_at": "2026-12-10T16:42:02Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.26100.10248"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/55832cbb-ca70-4e9a-bc61-6806a274738b",
+        "https://github.com/user-attachments/files/36175113/termsrv.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4603": {
+      "number": 4603,
+      "title": "Windows 11 (10.0.26100.10248) - Concurrent sessions not working",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4603",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-10T15:15:18Z",
+      "updated_at": "2026-12-10T15:58:10Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-10T15:57:59Z",
+          "updated_at": "2026-12-10T15:57:59Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4603#issuecomment-7591948826",
+          "excerpt": "Not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26100.10248"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/d060b215-6195-46da-8b2f-07d2619681d0",
+        "https://github.com/user-attachments/assets/13133286-ee79-4f49-82c0-fa47970d6951",
+        "https://github.com/user-attachments/files/36170122/termsrv.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4602": {
+      "number": 4602,
+      "title": "termsrv 10.0.19041.7940 | works with  [10.0.19041.7811] settings | tested with 3 local users",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4602",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-10T13:08:47Z",
+      "updated_at": "2026-12-10T14:47:10Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [
+        "10.0.19041.7940"
+      ],
+      "ini_target_versions": [
+        "10.0.19041.7811"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.19041.7811",
+          "roles": [
+            "ini_section_target"
+          ]
+        },
+        {
+          "version": "10.0.19041.7940",
+          "roles": [
+            "termsrv_dll_explicit"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "47a2b48d62842022e3328085f2cc794274cdcb326a20c0fb9740397494278d50"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/files/36164384/rdpwrap.neu.ini.txt",
+        "https://github.com/user-attachments/assets/1f295f92-c19b-4b86-8145-1b372d6beac8"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4601": {
+      "number": 4601,
+      "title": "windows 11 version 26H2 10.0.26300.10248 supported after adding some shared line below, but Multi RDP is still not working and Remote Desktop Services stopping automatically",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4601",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-10T12:02:38Z",
+      "updated_at": "2026-12-10T12:57:58Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-10T12:57:41Z",
+          "updated_at": "2026-12-10T12:57:41Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4601#issuecomment-7586776272",
+          "excerpt": "Not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26300.10248"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26300.10248",
+          "roles": [
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4600": {
+      "number": 4600,
+      "title": "10.0.19041.7940 [not suported]",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4600",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-10T11:56:07Z",
+      "updated_at": "2026-12-16T12:25:07Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.19041.7940"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.19041.7940",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/files/36437741/termsrv.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4599": {
+      "number": 4599,
+      "title": "Remote Desktop service is getting auto stopped when i add this code",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4599",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-10T10:51:37Z",
+      "updated_at": "2026-12-10T10:56:07Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-10T10:55:54Z",
+          "updated_at": "2026-12-10T10:55:54Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4599#issuecomment-7583646478",
+          "excerpt": "Not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [
+        4594
+      ],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.26100.10248"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "ini_section_target"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "f9af5f8bb6dc5f37f517161d8913e19c1d713683615227ae95a39618f7405a88"
+      ],
+      "attachment_links": [],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4598": {
+      "number": 4598,
+      "title": "10.0.26100.10147 not supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4598",
+      "state": "open",
+      "labels": [
+        "add build"
+      ],
+      "created_at": "2026-12-10T10:17:28Z",
+      "updated_at": "2026-12-15T22:27:06Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "compatibility_request",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.26100.10147"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10147",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/36bb9b1c-5eaf-4f57-a235-28bc71805413",
+        "https://github.com/user-attachments/files/36156040/termsrv.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4597": {
+      "number": 4597,
+      "title": "Windows Server 2025 24H2 RDP Wrapper 10.0.26100.34029",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4597",
+      "state": "open",
+      "labels": [
+        "add build"
+      ],
+      "created_at": "2026-12-10T08:03:01Z",
+      "updated_at": "2026-12-14T10:51:36Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "compatibility_request",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.26100.34029"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.34029",
+          "roles": [
+            "ini_section_target"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "2bc4dafb1a5693f1e3674fe823e61fb4b34fd79c411fe2cdbe1f524f956c639b"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/d6b8c766-1a00-4b01-8946-0ca7a6646097",
+        "https://github.com/user-attachments/files/36149870/termsrv.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4596": {
+      "number": 4596,
+      "title": "RDP WRAP ( 10.0.19041.7940 ) - Fully supported but Listener State Not Listening - after update #4584",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4596",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-10T06:53:56Z",
+      "updated_at": "2026-12-10T10:53:06Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-10T10:52:57Z",
+          "updated_at": "2026-12-10T10:52:57Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4596#issuecomment-7583571963",
+          "excerpt": "Not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.19041.7940"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.19041.7940",
+          "roles": [
+            "ini_section_target"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "670fa7c8ac14e45762db4c6da390b9c153346e8da0d0f97c61179102902b4971"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/6137963d-56cb-453a-9622-be42719e4a25"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4594": {
+      "number": 4594,
+      "title": "windows 11 version 26H2 10.0.26300.10248 not supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4594",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-10T03:04:57Z",
+      "updated_at": "2026-12-10T10:48:06Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26300.10248"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.26100.10248"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "ini_section_target"
+          ]
+        },
+        {
+          "version": "10.0.26300.10248",
+          "roles": [
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "f9af5f8bb6dc5f37f517161d8913e19c1d713683615227ae95a39618f7405a88"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/f2885cfe-a603-4440-ad51-d473573b3050"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4593": {
+      "number": 4593,
+      "title": "Windows 10  22h2 ( 10.0.19045.7940 ) - Not Supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4593",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-09T19:14:30Z",
+      "updated_at": "2026-12-10T13:00:01Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 10 22H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.19045.7940"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.19041.7940"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.19041.7940",
+          "roles": [
+            "other_version_identifier"
+          ]
+        },
+        {
+          "version": "10.0.19045.7940",
+          "roles": [
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/89428022-6e44-4821-947c-8097a121482b"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4592": {
+      "number": 4592,
+      "title": "Windows server 2025 rdp wrapper 10.0.26100.34029",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4592",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-09T18:17:46Z",
+      "updated_at": "2026-12-09T18:21:25Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.26100.34029"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.34029",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4591": {
+      "number": 4591,
+      "title": "Windows 10 22h2 ( 10.0.19045.7940",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4591",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-09T17:58:44Z",
+      "updated_at": "2026-12-09T18:20:13Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 10 22H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.19045.7940"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.19045.7940",
+          "roles": [
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4590": {
+      "number": 4590,
+      "title": "ver.10.0.28000.3779 [not supported]",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4590",
+      "state": "open",
+      "labels": [
+        "add build"
+      ],
+      "created_at": "2026-12-09T13:50:58Z",
+      "updated_at": "2026-12-10T10:48:41Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "compatibility_request",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.28000.3779"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.28000.3779",
+          "roles": [
+            "ini_section_target"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "a4fe76659f269a227d6c87af36f19e0c4e2147aac115effbdfd3a5f2f690c21b"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/09b60b46-aa0e-42a8-b07e-bc1227a572f2",
+        "https://github.com/user-attachments/files/36099030/termsrv.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4589": {
+      "number": 4589,
+      "title": "Windows 10 21h2 19044.7940 LTSC",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4589",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-09T13:08:57Z",
+      "updated_at": "2026-12-09T16:58:22Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 10"
+        ],
+        "os_build_hints": [
+          "19044.7940"
+        ],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "19044.7940",
+          "roles": [
+            "os_build_hint"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/sebaxakerhtc/rdpwrap.ini/blob/master/rdpwrap.ini"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4588": {
+      "number": 4588,
+      "title": "10.0.19041.7940",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4588",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-09T11:29:11Z",
+      "updated_at": "2026-12-09T11:33:05Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.19041.7940"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.19041.7940",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4587": {
+      "number": 4587,
+      "title": "10.0.26100.10248",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4587",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-09T10:34:26Z",
+      "updated_at": "2026-12-09T11:32:13Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.26100.10248"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "ini_section_target"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "f9af5f8bb6dc5f37f517161d8913e19c1d713683615227ae95a39618f7405a88"
+      ],
+      "attachment_links": [],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4586": {
+      "number": 4586,
+      "title": "Windows 11 RDP Wrapper 10.0.26100.10068 Not working-2.",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4586",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-09T09:12:41Z",
+      "updated_at": "2026-12-09T11:31:06Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26100.10068"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.26100.10068"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10068",
+          "roles": [
+            "ini_section_target",
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "610ed31fc1c1da9e08156c7aee8907ea1a6ced651e1b9929190ddc67369af5d7"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/9e70c601-acca-4124-97a8-770b3ac7e89b"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4585": {
+      "number": 4585,
+      "title": "Windows Server 2022 (10.0.20348.6016) - Not Supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4585",
+      "state": "open",
+      "labels": [
+        "add build"
+      ],
+      "created_at": "2026-12-09T08:28:18Z",
+      "updated_at": "2026-12-09T17:01:16Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "compatibility_request",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.20348.6016"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.20348.6016",
+          "roles": [
+            "ini_section_target"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "7fbb2974a3e739ee3f7c6be7bf815f867931f384a5c16eee0df4eff1189a2998"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/6e81f787-b02a-4dea-9f26-449e91757d34",
+        "https://github.com/user-attachments/files/36095950/termsrv.zip",
+        "https://github.com/sebaxakerhtc/rdpwrap.ini/blob/master/rdpwrap.ini"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4584": {
+      "number": 4584,
+      "title": "Windows 10 iot ent ltsc 21h2 ( 10.0.19041.7940 ) - Not Supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4584",
+      "state": "open",
+      "labels": [
+        "add build"
+      ],
+      "created_at": "2026-12-09T05:59:30Z",
+      "updated_at": "2026-12-09T11:29:28Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "compatibility_request",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 10"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.19041.7940"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.19041.7940"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.19041.7940",
+          "roles": [
+            "ini_section_target",
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "670fa7c8ac14e45762db4c6da390b9c153346e8da0d0f97c61179102902b4971"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/87ed00e5-e8a1-4894-a8fc-d470b0779a88",
+        "https://github.com/user-attachments/files/36078782/termsrv.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4583": {
+      "number": 4583,
+      "title": "Windows 11 26H2 26300.10248",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4583",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-09T05:38:46Z",
+      "updated_at": "2026-12-09T11:28:24Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 26H2"
+        ],
+        "os_build_hints": [
+          "26300.10248"
+        ],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.26100.10248"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "other_version_identifier"
+          ]
+        },
+        {
+          "version": "26300.10248",
+          "roles": [
+            "os_build_hint"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/a85b52cc-0a48-43bd-bc65-a44081aae6d4"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4582": {
+      "number": 4582,
+      "title": "WIndows 11 26H2 26300.10075 - Not supported V2",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4582",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2026-12-08T22:54:05Z",
+      "updated_at": "2026-12-09T11:16:32Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 26H2"
+        ],
+        "os_build_hints": [
+          "26300.10075"
+        ],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "26300.10075",
+          "roles": [
+            "os_build_hint"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/files/36067376/termsrv_20261209_0153.zip",
+        "https://github.com/user-attachments/assets/55063a21-643b-49a7-9da4-9a3c42980419",
+        "https://github.com/user-attachments/assets/8d1defec-6e48-42c1-acb9-46ca148ae74a"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4581": {
+      "number": 4581,
+      "title": "Windows 11 25H2 (10.0.26100.10248) - Not Supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4581",
+      "state": "open",
+      "labels": [
+        "add build"
+      ],
+      "created_at": "2026-12-08T19:57:26Z",
+      "updated_at": "2026-12-09T11:13:18Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 11 25H2"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.26100.10248"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.26100.10248"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.26100.10248",
+          "roles": [
+            "ini_section_target",
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "f9af5f8bb6dc5f37f517161d8913e19c1d713683615227ae95a39618f7405a88"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/2894cf72-95f5-48b7-83fa-aa5f816ec4c3",
+        "https://github.com/user-attachments/files/36061198/termsrv.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "4580": {
+      "number": 4580,
+      "title": "10.0.17763.9623 not supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4580",
+      "state": "open",
+      "labels": [
+        "add build"
+      ],
+      "created_at": "2026-12-08T18:53:36Z",
+      "updated_at": "2026-12-09T11:02:23Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "compatibility_request",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.17763.9623"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.17763.9623",
+          "roles": [
+            "ini_section_target"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "fe31f9fd434510a2bdcad09c2ac6b0208b8b7c076e27005bfc103dbb7d0c58f5"
+      ],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/a537792a-e4d2-456c-93ea-a4050c273803",
+        "https://github.com/user-attachments/files/36056207/termsrv.zip"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
     "4579": {
       "number": 4579,
       "title": "Windows 11 26H1 (10.0.28000.3711) -  Not Supported",
@@ -1612,8 +5317,8 @@
         "add build"
       ],
       "created_at": "2026-12-08T02:33:47Z",
-      "updated_at": "2026-12-08T07:47:14Z",
-      "monitor_seen_at": "2026-12-08T18:24:01Z",
+      "updated_at": "2026-12-09T11:26:49Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
       "issue_classification": "compatibility_request",
       "failure_signals": [],
       "triage_notes": [],
@@ -1628,22 +5333,27 @@
         ]
       },
       "termsrv_versions_explicit": [],
-      "ini_target_versions": [],
+      "ini_target_versions": [
+        "10.0.28000.3711"
+      ],
       "other_version_identifiers": [],
       "version_relationships": [
         {
           "version": "10.0.28000.3711",
           "roles": [
+            "ini_section_target",
             "os_version_hint_from_title"
           ]
         }
       ],
-      "candidate_sha256s": [],
+      "candidate_sha256s": [
+        "d1a6d396e006ac49bbc76b886d2090630340a44c9fcc06610babf66bc2932355"
+      ],
       "attachment_links": [
         "https://github.com/user-attachments/files/36013551/termsrv.zip"
       ],
       "first_seen": "2026-12-08T02:34:17Z",
-      "last_seen": "2026-12-08T18:24:01Z"
+      "last_seen": "2026-12-21T05:31:32Z"
     },
     "4578": {
       "number": 4578,
@@ -4301,6 +8011,122 @@
       ],
       "first_seen": "2026-11-24T02:18:30Z",
       "last_seen": "2026-11-24T02:18:30Z"
+    },
+    "3281": {
+      "number": 3281,
+      "title": "not supported. win 11 23H2 build 22631",
+      "url": "https://github.com/stascorp/rdpwrap/issues/3281",
+      "state": "closed",
+      "labels": [
+        "duplicate"
+      ],
+      "created_at": "2024-09-27T09:14:47Z",
+      "updated_at": "2026-12-20T18:05:18Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [],
+      "duplicate_issue_refs": [
+        3280
+      ],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/a7827b25-c4b8-486f-8ece-9acbd5e316ba"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "1415": {
+      "number": 1415,
+      "title": "Win 10 10.0.17763.1971 not supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/1415",
+      "state": "open",
+      "labels": [
+        "add build"
+      ],
+      "created_at": "2021-05-29T00:44:20Z",
+      "updated_at": "2026-12-15T11:28:15Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "compatibility_request",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.17763.1971"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.17763.1971",
+          "roles": [
+            "ini_section_target"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "04967032114f0293b3ed5c1c19727c2b18a3c12535331aeec9faabe48d3a836a"
+      ],
+      "attachment_links": [
+        "https://github.com/stascorp/rdpwrap/files/6563808/termsrv64.zip",
+        "https://raw.githubusercontent.com/sebaxakerhtc/rdpwrap.ini/master/rdpwrap.ini"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
+    },
+    "1404": {
+      "number": 1404,
+      "title": "10.0.17763.1971 not supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/1404",
+      "state": "closed",
+      "labels": [],
+      "created_at": "2021-05-22T21:19:11Z",
+      "updated_at": "2026-12-15T11:25:17Z",
+      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "issue_classification": "compatibility_request",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.17763.1971"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.17763.1971",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/930c2068-1384-4850-b13a-39a366df882e"
+      ],
+      "first_seen": "2026-12-21T05:31:32Z",
+      "last_seen": "2026-12-21T05:31:32Z"
     }
   }
 }

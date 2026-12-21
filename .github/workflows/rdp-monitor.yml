@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Test RDP monitoring and Windows Update parser (v1.3.2)
+      - name: Test RDP monitoring and Windows Update parser (v1.3.3)
         run: python -m unittest discover -s tests -v
 
       - name: Monitor upstream RDP Wrapper Issues and compare INI Candidates with Production

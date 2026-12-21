@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "upstream": "stascorp/rdpwrap",
-  "updated_at": "2026-12-21T05:56:54Z",
+  "updated_at": "2026-12-21T15:17:34Z",
   "candidates": {
     "012b22f3850c8e7e01be731dddcafd056730118c99114bc00fb350674424d39c": {
       "candidate_id": "012b22f3850c8e7e",
@@ -2654,11 +2654,11 @@
       "number": 4640,
       "title": "OS build mismatch",
       "url": "https://github.com/stascorp/rdpwrap/issues/4640",
-      "state": "open",
+      "state": "closed",
       "labels": [],
       "created_at": "2026-12-21T05:18:32Z",
-      "updated_at": "2026-12-21T05:18:32Z",
-      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "updated_at": "2026-12-21T13:35:53Z",
+      "monitor_seen_at": "2026-12-21T15:17:33Z",
       "issue_classification": "general_activity",
       "failure_signals": [],
       "triage_notes": [],
@@ -2677,7 +2677,7 @@
         "https://github.com/user-attachments/assets/d0fd6058-b1a0-485d-bd81-ae1b3ca75bb7"
       ],
       "first_seen": "2026-12-21T05:31:32Z",
-      "last_seen": "2026-12-21T05:31:32Z"
+      "last_seen": "2026-12-21T15:17:33Z"
     },
     "4639": {
       "number": 4639,

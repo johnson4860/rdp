@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RDP Wrapper upstream monitor v1.2.4.
+"""RDP Wrapper upstream monitor v1.3.3.
 
 Collects public issue/comment activity, extracts INI candidates, and classifies
 reported compatibility context. It never downloads, installs, or publishes INI.
@@ -249,7 +249,68 @@ def canonical_candidate(text: str) -> str:
 
 
 def candidate_hash(text: str) -> str:
+    """Return the original canonical-content hash used as the database key.
+
+    This historical hash is intentionally retained unchanged for backward
+    compatibility and provenance. Whitespace-only variants can have different
+    original hashes; use normalized_candidate_hash for review grouping.
+    """
     return hashlib.sha256(canonical_candidate(text).encode("utf-8")).hexdigest()
+
+
+NORMALIZATION_VERSION = 1
+
+def canonical_ini_for_normalized_hash(text: str) -> str:
+    """Normalize formatting that parse_ini_document treats as insignificant.
+
+    The normalization removes BOM/line-ending/blank-line differences, trims
+    surrounding whitespace, compares section and key names case-insensitively,
+    and removes spacing around the first '=' delimiter. Values remain exact
+    after surrounding whitespace is trimmed. Entry order, duplicate entries,
+    comments, malformed lines, and section order are preserved.
+
+    This is deliberately conservative: it does not sort keys or rewrite values,
+    and it never changes the Candidate's stored source content.
+    """
+    normalized_lines = []
+    source = (text or "").replace("\ufeff", "").replace("\r\n", "\n").replace("\r", "\n")
+    for raw_line in source.split("\n"):
+        line = raw_line.strip()
+        if not line:
+            continue
+        if line.startswith((";", "#")):
+            normalized_lines.append(line)
+            continue
+        section_match = SECTION_RE.fullmatch(line)
+        if section_match:
+            section_name = section_match.group(1).strip().casefold()
+            normalized_lines.append(f"[{section_name}]")
+            continue
+        if "=" in line:
+            raw_key, raw_value = line.split("=", 1)
+            key = raw_key.strip()
+            if key:
+                normalized_lines.append(f"{key.casefold()}={raw_value.strip()}")
+            else:
+                # Keep malformed key/value text distinct instead of erasing it.
+                normalized_lines.append(line)
+            continue
+        # Preserve malformed/non-entry lines so partial candidates cannot
+        # collide with otherwise valid candidates after normalization.
+        normalized_lines.append(line)
+    return "\n".join(normalized_lines)
+
+def normalized_candidate_hash(text: str) -> str:
+    canonical = canonical_ini_for_normalized_hash(text)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+def candidate_normalization_metadata(content: str) -> dict:
+    digest = normalized_candidate_hash(content)
+    return {
+        "normalized_sha256": digest,
+        "normalized_candidate_id": digest[:16],
+        "normalization_version": NORMALIZATION_VERSION,
+    }
 
 
 def extract_unfenced_candidate(text: str) -> list[str]:
@@ -586,6 +647,10 @@ def add_candidate_to_database(database: dict, candidate: dict, source: dict, now
         existing.setdefault("sources", [])
         existing.setdefault("completeness", "incomplete" if not details["is_complete"] else "complete")
 
+    # Keep the original SHA-256/database key untouched; normalized identity is
+    # additional metadata used only to highlight formatting-equivalent variants.
+    existing.update(candidate_normalization_metadata(candidate["content"]))
+
     known_source_keys = {source_key(item): index for index, item in enumerate(existing.get("sources", []))}
     key = source_key(source)
     added_source = key not in known_source_keys
@@ -889,9 +954,13 @@ def compare_candidate_to_production(candidate: dict, production_text: str) -> di
     else:
         status = "exact_match"
 
+    normalized_metadata = candidate_normalization_metadata(candidate_text)
     return {
         "candidate_id": candidate.get("candidate_id") or candidate.get("sha256", "")[:16],
         "sha256": candidate.get("sha256"),
+        **normalized_metadata,
+        "normalized_duplicate_group_size": 1,
+        "normalized_duplicate_candidate_ids": [],
         "ini_target_versions": details.get("ini_target_versions", []),
         "architecture": architecture,
         "architecture_key_counts": details["architecture_key_counts"],
@@ -1063,11 +1132,61 @@ def _version_group_label(group: dict) -> str:
     return label
 
 
+def build_normalized_duplicate_groups(comparisons: list[dict]) -> list[dict]:
+    """Report formatting-equivalent Candidates without merging their records."""
+    grouped: dict[str, list[dict]] = {}
+    for item in comparisons:
+        digest = item.get("normalized_sha256") or normalized_candidate_hash(item.get("content", ""))
+        grouped.setdefault(digest, []).append(item)
+
+    duplicate_groups = []
+    for digest, variants in grouped.items():
+        if len(variants) < 2:
+            continue
+        candidate_ids = sorted({item.get("candidate_id", "") for item in variants})
+        source_issue_numbers = sorted({
+            source.get("issue_number")
+            for item in variants
+            for source in item.get("sources", [])
+            if source.get("issue_number") is not None
+        })
+        status_counts: dict[str, int] = {}
+        review_counts: dict[str, int] = {}
+        for item in variants:
+            status = item.get("comparison_status", "unknown")
+            status_counts[status] = status_counts.get(status, 0) + 1
+            review = item.get("candidate_review_classification", "unverified")
+            review_counts[review] = review_counts.get(review, 0) + 1
+            item["normalized_duplicate_group_size"] = len(variants)
+            item["normalized_duplicate_candidate_ids"] = candidate_ids
+
+        duplicate_groups.append({
+            "normalized_sha256": digest,
+            "normalized_candidate_id": digest[:16],
+            "normalization_version": NORMALIZATION_VERSION,
+            "variant_count": len(variants),
+            "candidate_ids": candidate_ids,
+            "original_sha256s": sorted({item.get("sha256", "") for item in variants}),
+            "target_versions": sorted({
+                version for item in variants for version in item.get("ini_target_versions", [])
+            }, key=_version_sort_key),
+            "architectures": sorted({item.get("architecture", "unknown") for item in variants}),
+            "comparison_status_counts": dict(sorted(status_counts.items())),
+            "review_classification_counts": dict(sorted(review_counts.items())),
+            "source_issue_numbers": source_issue_numbers,
+            "merge_performed": False,
+        })
+    return sorted(duplicate_groups, key=lambda group: (group["target_versions"], group["normalized_candidate_id"]))
+
+
 def build_production_comparison(database: dict, production_text: str, baseline_commit: str | None = None) -> dict:
     production_parsed = parse_ini_document(production_text)
     comparisons = []
     for candidate in database.get("candidates", {}).values():
         comparisons.append(compare_candidate_to_production(candidate, production_text))
+    normalized_duplicate_groups = build_normalized_duplicate_groups(comparisons)
+    normalized_unique_candidate_count = len({item["normalized_sha256"] for item in comparisons})
+    normalized_duplicate_candidate_count = sum(group["variant_count"] for group in normalized_duplicate_groups)
     priority = {
         "value_difference": 0,
         "mixed_difference": 1,
@@ -1120,6 +1239,10 @@ def build_production_comparison(database: dict, production_text: str, baseline_c
             "architecture_key_counts": production_architecture_counts,
         },
         "candidate_count": len(comparisons),
+        "normalized_unique_candidate_count": normalized_unique_candidate_count,
+        "normalized_duplicate_group_count": len(normalized_duplicate_groups),
+        "normalized_duplicate_candidate_count": normalized_duplicate_candidate_count,
+        "normalized_duplicate_groups": normalized_duplicate_groups,
         "target_version_count": len(unique_versions),
         "version_group_count": len(unique_versions),
         "architecture_group_count": len(version_groups),
@@ -1168,6 +1291,32 @@ def build_comparison_report(comparison: dict) -> str:
         lines.append(f"| `{status}` | {count} |")
     lines.extend([
         "",
+        "### Normalized INI fingerprints",
+        "",
+        f"- Normalized unique Candidate contents: `{comparison.get('normalized_unique_candidate_count', comparison['candidate_count'])}`",
+        f"- Formatting-equivalent duplicate groups: `{comparison.get('normalized_duplicate_group_count', 0)}`",
+        f"- Candidate records in those groups: `{comparison.get('normalized_duplicate_candidate_count', 0)}`",
+        "- Normalized fingerprints ignore line-ending/blank-line differences and whitespace around section names, key names, and the first `=` delimiter; key/section case is ignored, while values remain exact after trimming surrounding whitespace.",
+        "- Original Candidate SHA-256 records and source histories are retained separately. No Candidate records are merged or removed.",
+        "",
+    ])
+    normalized_groups = comparison.get("normalized_duplicate_groups", [])
+    if normalized_groups:
+        lines.extend([
+            "| Normalized ID | Target version(s) | Architecture(s) | Original variants | Source issues | Comparison results |",
+            "|---|---|---|---:|---|---|",
+        ])
+        for group in normalized_groups:
+            versions = ", ".join(f"`{value}`" for value in group.get("target_versions", [])) or "—"
+            architectures = ", ".join(group.get("architectures", [])) or "unknown"
+            issues = ", ".join(f"[#{number}](https://github.com/{UPSTREAM_OWNER}/{UPSTREAM_REPO}/issues/{number})" for number in group.get("source_issue_numbers", [])) or "—"
+            results = ", ".join(f"{key}: {value}" for key, value in group.get("comparison_status_counts", {}).items()) or "—"
+            lines.append(f"| `{group['normalized_candidate_id']}` | {versions} | {architectures} | {group['variant_count']} | {issues} | {results} |")
+        lines.append("")
+    else:
+        lines.append("No formatting-equivalent Candidate variants were detected.\n")
+
+    lines.extend([
         "### Grouped by INI target version + architecture",
         "",
         "| INI target version | Architecture | Candidate variants | Production comparison | Review signals | Upstream Issues |",
@@ -1232,9 +1381,14 @@ def build_comparison_report(comparison: dict) -> str:
             f"- INI target version(s): `{versions}`",
             f"- Architecture: `{item.get('architecture', 'unknown')}` (x86 keys: {item.get('architecture_key_counts', {}).get('x86', 0)}; x64 keys: {item.get('architecture_key_counts', {}).get('x64', 0)})",
             f"- Candidate review status: `{item.get('candidate_review_classification', 'unverified')}`",
-            f"- SHA-256: `{item['sha256']}`",
+            f"- Original SHA-256: `{item['sha256']}`",
+            f"- Normalized SHA-256: `{item['normalized_sha256']}`",
+            f"- Normalized duplicate group size: `{item.get('normalized_duplicate_group_size', 1)}`",
             f"- Sources: `{item['source_count']}`",
         ])
+        if item.get("normalized_duplicate_candidate_ids"):
+            peers = ", ".join(f"`{candidate_id}`" for candidate_id in item["normalized_duplicate_candidate_ids"])
+            lines.append(f"- Formatting-equivalent Candidate record(s) retained separately: {peers}")
         source_links = []
         for source in item.get("sources", []):
             url = source.get("source_url") or ""
@@ -1293,6 +1447,7 @@ def build_comparison_report(comparison: dict) -> str:
         "- `[PatchCodes]` remains shared and is compared without architecture filtering.",
         "- If a Production section exists but contains only the opposite architecture, the Candidate section is marked `new_architecture`.",
         "- Section names and key names are compared case-insensitively; values are compared exactly after trimming surrounding whitespace.",
+        "- Normalized INI fingerprints are advisory duplicate hints only; different original SHA-256 records and source histories remain separate.",
         "- A missing main section or unsectioned key/value lines make the Candidate `incomplete`; valid sections may still show their individual comparison result.",
         "- A comparison match is not a compatibility test. No Candidate is automatically promoted to Verified or Published.",
     ])
@@ -1302,7 +1457,7 @@ def build_comparison_report(comparison: dict) -> str:
 def build_report(issues: list[dict], since: datetime, scan_type: str, database: dict, event_counts: dict) -> str:
     checked_at = utc_now()
     lines = [
-        "# RDP Wrapper upstream monitor v1.2.4",
+        "# RDP Wrapper upstream monitor v1.3.3",
         "",
         f"- Checked at (UTC): `{iso_utc(checked_at)}`",
         f"- Upstream: [`{UPSTREAM_OWNER}/{UPSTREAM_REPO}`](https://github.com/{UPSTREAM_OWNER}/{UPSTREAM_REPO})",
@@ -1503,7 +1658,8 @@ def build_report(issues: list[dict], since: datetime, scan_type: str, database: 
                 candidate_details = inspect_candidate(candidate["content"])
                 lines.extend([
                     f"#### Candidate `{digest[:16]}` ({candidate['database_outcome']})",
-                    f"- SHA-256: `{digest}`",
+                    f"- Original SHA-256: `{digest}`",
+                    f"- Normalized Candidate ID: `{stored.get('normalized_candidate_id', candidate_normalization_metadata(candidate['content'])['normalized_candidate_id'])}`",
                     f"- Review classification: `{stored.get('review_classification', 'unverified')}`",
                     f"- INI completeness: `{stored.get('completeness', 'unknown')}`",
                     f"- INI section(s): `{', '.join(candidate_details['sections']) if candidate_details['sections'] else 'none detected'}`",
@@ -1548,7 +1704,8 @@ def build_report(issues: list[dict], since: datetime, scan_type: str, database: 
     lines.extend([
         "",
         "## Database and safety",
-        "- Unique INI candidates are stored once by canonical-content SHA-256; additional source links are attached to the same record.",
+        "- Original INI candidates remain stored by canonical-content SHA-256; additional source links are attached to the same original record.",
+        "- Normalized SHA-256 is a separate formatting-equivalence hint. It does not replace the original hash or automatically merge Candidate records.",
         "- Candidate `review_classification` is triage metadata. `reported_failure` means an issue contains a failure signal; it does not prove the INI caused it.",
         "- Issue labels such as `duplicate` or `invalid` are recorded separately; they do not prove an INI is valid or invalid.",
         "- `termsrv.dll` is only assigned when the text explicitly associates a version with termsrv; a title-only 10.0.x.x value remains a Windows title version hint.",
@@ -1559,12 +1716,14 @@ def build_report(issues: list[dict], since: datetime, scan_type: str, database: 
 
 
 def enrich_architecture_metadata(database: dict) -> None:
-    """Backfill architecture evidence for old Candidate database entries."""
+    """Backfill architecture and normalized-hash metadata for old Candidates."""
     for candidate in database.get("candidates", {}).values():
-        details = inspect_candidate(candidate.get("content", ""))
+        content = candidate.get("content", "")
+        details = inspect_candidate(content)
         candidate["architecture"] = details["architecture"]
         candidate["architecture_key_counts"] = details["architecture_key_counts"]
         candidate["architecture_detection"] = details["architecture_detection"]
+        candidate.update(candidate_normalization_metadata(content))
 
 
 def main() -> int:

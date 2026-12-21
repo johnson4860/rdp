@@ -45,19 +45,31 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Commit the three core RDP outputs together only when all were produced.
-          if [ -f monitor-state.json ] && [ -f compatibility-candidates.json ] && [ -f production-comparison.json ]; then
-            git add monitor-state.json compatibility-candidates.json production-comparison.json
-          else
-            echo "Skipping incomplete RDP monitoring outputs."
-          fi
-          # Windows update database/report are handled independently because a
-          # failed Microsoft scrape must still be able to commit its diagnostic report.
-          for file in windows-updates.json windows-update-report.json; do
+          # Keep the three core RDP outputs as one consistent snapshot.
+          rdp_outputs_ready=true
+          for file in monitor-state.json compatibility-candidates.json production-comparison.json; do
+            if [ ! -f "$file" ]; then
+              rdp_outputs_ready=false
+            fi
+          done
+          # Add each available file. Windows diagnostics remain independent so a
+          # failed Microsoft scrape can still save windows-update-report.json.
+          for file in monitor-state.json compatibility-candidates.json production-comparison.json windows-updates.json windows-update-report.json; do
             if [ -f "$file" ]; then
-              git add -- "$file"
+              case "$file" in
+                monitor-state.json|compatibility-candidates.json|production-comparison.json)
+                  if [ "$rdp_outputs_ready" = true ]; then
+                    git add -- "$file"
+                  else
+                    echo "Skipping incomplete RDP monitoring snapshot: $file"
+                  fi
+                  ;;
+                *)
+                  git add -- "$file"
+                  ;;
+              esac
             else
-              echo "Skipping missing Windows Update output: $file"
+              echo "Skipping missing monitoring output: $file"
             fi
           done
           if git diff --cached --quiet; then

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "upstream": "stascorp/rdpwrap",
-  "updated_at": "2026-12-22T00:34:39Z",
+  "updated_at": "2026-12-22T13:59:31Z",
   "candidates": {
     "012b22f3850c8e7e01be731dddcafd056730118c99114bc00fb350674424d39c": {
       "candidate_id": "012b22f3850c8e7e",
@@ -2650,6 +2650,51 @@
     }
   },
   "issues": {
+    "4642": {
+      "number": 4642,
+      "title": "ver.10.0.28000.3779 dont start",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4642",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-22T11:09:33Z",
+      "updated_at": "2026-12-22T11:12:28Z",
+      "monitor_seen_at": "2026-12-22T13:59:30Z",
+      "issue_classification": "duplicate_issue",
+      "failure_signals": [],
+      "triage_notes": [
+        {
+          "signals": [
+            "not_rdp_wrapper_bug",
+            "direct_to_support"
+          ],
+          "author": "binarymaster",
+          "created_at": "2026-12-22T11:12:14Z",
+          "updated_at": "2026-12-22T11:12:14Z",
+          "url": "https://github.com/stascorp/rdpwrap/issues/4642#issuecomment-7948486100",
+          "excerpt": "Not RDP Wrapper bug. Please contact Telegram support chat for help (badge in readme)."
+        }
+      ],
+      "duplicate_issue_refs": [
+        4590
+      ],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/assets/f09719c4-698f-47c0-af23-b018fe4a318a"
+      ],
+      "first_seen": "2026-12-22T13:59:30Z",
+      "last_seen": "2026-12-22T13:59:30Z"
+    },
     "4641": {
       "number": 4641,
       "title": "Windows 11 23H2 (10.0.22631.6199) - Not Supported",

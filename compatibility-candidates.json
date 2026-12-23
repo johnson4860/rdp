@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "upstream": "stascorp/rdpwrap",
-  "updated_at": "2026-12-23T05:59:26Z",
+  "updated_at": "2026-12-23T13:47:46Z",
   "candidates": {
     "012b22f3850c8e7e01be731dddcafd056730118c99114bc00fb350674424d39c": {
       "candidate_id": "012b22f3850c8e7e",
@@ -2650,6 +2650,89 @@
     }
   },
   "issues": {
+    "4644": {
+      "number": 4644,
+      "title": "TS 10.0.19041.7940 not listening/not supported",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4644",
+      "state": "open",
+      "labels": [],
+      "created_at": "2026-12-23T13:36:42Z",
+      "updated_at": "2026-12-23T13:36:42Z",
+      "monitor_seen_at": "2026-12-23T13:47:46Z",
+      "issue_classification": "compatibility_request",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [],
+      "other_version_identifiers": [
+        "10.0.19041.7940",
+        "10.0.19045.7943"
+      ],
+      "version_relationships": [
+        {
+          "version": "10.0.19041.7940",
+          "roles": [
+            "other_version_identifier"
+          ]
+        },
+        {
+          "version": "10.0.19045.7943",
+          "roles": [
+            "other_version_identifier"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [
+        "https://github.com/user-attachments/files/36764569/termsrv.zip"
+      ],
+      "first_seen": "2026-12-23T13:47:46Z",
+      "last_seen": "2026-12-23T13:47:46Z"
+    },
+    "4643": {
+      "number": 4643,
+      "title": "Windows 2022 Server 21h2  10.0.20348.5139  support missing",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4643",
+      "state": "closed",
+      "labels": [
+        "invalid"
+      ],
+      "created_at": "2026-12-23T09:47:40Z",
+      "updated_at": "2026-12-23T12:19:04Z",
+      "monitor_seen_at": "2026-12-23T13:47:46Z",
+      "issue_classification": "maintainer_labeled_invalid",
+      "failure_signals": [],
+      "triage_notes": [],
+      "duplicate_issue_refs": [],
+      "os_metadata": {
+        "os_releases": [],
+        "os_build_hints": [],
+        "os_version_hints": []
+      },
+      "termsrv_versions_explicit": [
+        "10.0.20348.5139"
+      ],
+      "ini_target_versions": [],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.20348.5139",
+          "roles": [
+            "termsrv_dll_explicit"
+          ]
+        }
+      ],
+      "candidate_sha256s": [],
+      "attachment_links": [],
+      "first_seen": "2026-12-23T13:47:46Z",
+      "last_seen": "2026-12-23T13:47:46Z"
+    },
     "4642": {
       "number": 4642,
       "title": "ver.10.0.28000.3779 dont start",

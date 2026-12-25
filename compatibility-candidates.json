@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "upstream": "stascorp/rdpwrap",
-  "updated_at": "2026-12-24T22:53:28Z",
+  "updated_at": "2026-12-25T05:58:42Z",
   "candidates": {
     "012b22f3850c8e7e01be731dddcafd056730118c99114bc00fb350674424d39c": {
       "candidate_id": "012b22f3850c8e7e",

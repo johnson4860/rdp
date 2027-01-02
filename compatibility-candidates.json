@@ -1,8 +1,77 @@
 {
   "schema_version": 2,
   "upstream": "stascorp/rdpwrap",
-  "updated_at": "2027-01-01T19:51:16Z",
+  "updated_at": "2027-01-02T06:10:55Z",
   "candidates": {
+    "a25d66ce340f28c37a1c2a0d678a040d21fb5382eaaee18938470d9e01d719c6": {
+      "candidate_id": "a25d66ce340f28c3",
+      "sha256": "a25d66ce340f28c37a1c2a0d678a040d21fb5382eaaee18938470d9e01d719c6",
+      "content": "[10.0.19041.7940]\nLocalOnlyPatch.x64=1\nLocalOnlyOffset.x64=93051\nLocalOnlyCode.x64=jmpshort\nSingleUserPatch.x64=1\nSingleUserOffset.x64=1846B\nSingleUserCode.x64=mov_eax_1_nop_2\nDefPolicyPatch.x64=1\nDefPolicyOffset.x64=1F455\nDefPolicyCode.x64=CDefPolicy_Query_eax_rcx\nSLInitHook.x64=1\nSLInitOffset.x64=2A18C\nSLInitFunc.x64=New_CSLQuery_Initialize\n[10.0.19041.7940-SLInit]\nbServerSku.x64=1260A8\nbRemoteConnAllowed.x64=1260BC\nbFUSEnabled.x64=1260C8\nbAppServerAllowed.x64=1260B4\nbMultimonAllowed.x64=1260C0\nlMaxUserSessions.x64=1260AC\nulMaxDebugSessions.x64=1260C4\nbInitialized.x64=1260A4",
+      "status": "unverified",
+      "review_classification": "reported_failure",
+      "completeness": "complete",
+      "first_seen": "2027-01-02T06:10:54Z",
+      "last_seen": "2027-01-02T06:10:54Z",
+      "ini_target_versions": [
+        "10.0.19041.7940"
+      ],
+      "main_section_versions": [
+        "10.0.19041.7940"
+      ],
+      "slinit_section_versions": [
+        "10.0.19041.7940"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "sections": [
+        "10.0.19041.7940",
+        "10.0.19041.7940-SLInit"
+      ],
+      "warnings": [],
+      "review_flags": [
+        "reported_failure_context"
+      ],
+      "sources": [
+        {
+          "issue_classification": "reported_failure",
+          "failure_signals": [
+            "not_working_report"
+          ],
+          "triage_notes": [],
+          "duplicate_issue_refs": [
+            4584
+          ],
+          "os_releases": [
+            "Windows 10"
+          ],
+          "os_build_hints": [],
+          "os_version_hints": [
+            "10.0.19041.7940"
+          ],
+          "termsrv_versions_explicit": [],
+          "labels": [],
+          "issue_state": "open",
+          "issue_number": 4649,
+          "issue_title": "Windows 10 iot ent ltsc 21h2 ( 10.0.19041.7940 ) - Not Listening",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4649",
+          "source_type": "issue_body",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4649",
+          "author": "c-gunther",
+          "created_at": "2027-01-02T06:01:00Z",
+          "updated_at": "2027-01-02T06:01:00Z"
+        }
+      ],
+      "normalized_sha256": "159fe4c228508278a34b0c08eacfffe9a83866ff303a801345d2ba34d1b56601",
+      "normalized_candidate_id": "159fe4c228508278",
+      "normalization_version": 1,
+      "reported_failure_signals": [
+        "not_working_report"
+      ]
+    },
     "012b22f3850c8e7e01be731dddcafd056730118c99114bc00fb350674424d39c": {
       "candidate_id": "012b22f3850c8e7e",
       "sha256": "012b22f3850c8e7e01be731dddcafd056730118c99114bc00fb350674424d39c",
@@ -2650,6 +2719,53 @@
     }
   },
   "issues": {
+    "4649": {
+      "number": 4649,
+      "title": "Windows 10 iot ent ltsc 21h2 ( 10.0.19041.7940 ) - Not Listening",
+      "url": "https://github.com/stascorp/rdpwrap/issues/4649",
+      "state": "open",
+      "labels": [],
+      "created_at": "2027-01-02T06:01:00Z",
+      "updated_at": "2027-01-02T06:01:00Z",
+      "monitor_seen_at": "2027-01-02T06:10:54Z",
+      "issue_classification": "reported_failure",
+      "failure_signals": [
+        "not_working_report"
+      ],
+      "triage_notes": [],
+      "duplicate_issue_refs": [
+        4584
+      ],
+      "os_metadata": {
+        "os_releases": [
+          "Windows 10"
+        ],
+        "os_build_hints": [],
+        "os_version_hints": [
+          "10.0.19041.7940"
+        ]
+      },
+      "termsrv_versions_explicit": [],
+      "ini_target_versions": [
+        "10.0.19041.7940"
+      ],
+      "other_version_identifiers": [],
+      "version_relationships": [
+        {
+          "version": "10.0.19041.7940",
+          "roles": [
+            "ini_section_target",
+            "os_version_hint_from_title"
+          ]
+        }
+      ],
+      "candidate_sha256s": [
+        "a25d66ce340f28c37a1c2a0d678a040d21fb5382eaaee18938470d9e01d719c6"
+      ],
+      "attachment_links": [],
+      "first_seen": "2027-01-02T06:10:54Z",
+      "last_seen": "2027-01-02T06:10:54Z"
+    },
     "4648": {
       "number": 4648,
       "title": "Windows 11 26H2(26300.10253) is not supported",

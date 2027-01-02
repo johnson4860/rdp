@@ -1,19 +1,19 @@
 {
   "schema_version": 2,
-  "generated_at": "2027-01-02T06:10:55Z",
+  "generated_at": "2027-01-02T13:43:03Z",
   "baseline": {
     "path": "rdpwrap.ini",
     "sha256": "c57e7500c8a6b59b0c7eae9e01737cf2ae537933efcf072a8de04901e1cb19c8",
     "main_updated": "2026-12-10",
-    "git_commit": "cb73dd98b5b13d264f0c2100a92083cd55f148aa",
+    "git_commit": "5dc10829526b9f033b7f442f8f7661abbd5069dc",
     "section_count": 1430,
     "architecture_key_counts": {
       "x86": 3936,
       "x64": 14038
     }
   },
-  "candidate_count": 35,
-  "normalized_unique_candidate_count": 33,
+  "candidate_count": 37,
+  "normalized_unique_candidate_count": 35,
   "normalized_duplicate_group_count": 2,
   "normalized_duplicate_candidate_count": 4,
   "normalized_duplicate_groups": [
@@ -81,30 +81,29 @@
       "merge_performed": false
     }
   ],
-  "target_version_count": 26,
-  "version_group_count": 26,
-  "architecture_group_count": 28,
-  "version_architecture_group_count": 28,
+  "target_version_count": 27,
+  "version_group_count": 27,
+  "architecture_group_count": 29,
+  "version_architecture_group_count": 29,
   "architecture_counts": {
     "mixed": 2,
-    "x64": 32,
+    "x64": 34,
     "x86": 1
   },
   "version_group_status_counts": {
     "exact_match": 3,
     "incomplete": 1,
     "mixed_difference": 1,
-    "mixed_variants": 2,
-    "new_section": 20,
-    "value_difference": 1
+    "mixed_variants": 3,
+    "new_section": 21
   },
   "status_counts": {
     "value_difference": 3,
     "mixed_difference": 1,
-    "new_section": 21,
+    "new_section": 22,
     "new_keys": 1,
     "incomplete": 2,
-    "exact_match": 7
+    "exact_match": 8
   },
   "version_groups": [
     {
@@ -975,6 +974,70 @@
       ]
     },
     {
+      "target_version": "10.0.26100.10147",
+      "architecture": "x64",
+      "architecture_detection": "explicit_ini_key_suffix",
+      "candidate_count": 1,
+      "group_status": "new_section",
+      "comparison_status_counts": {
+        "new_section": 1
+      },
+      "review_classification_counts": {
+        "unverified": 1
+      },
+      "has_reported_failure": false,
+      "has_unverified_candidate": true,
+      "source_count": 1,
+      "source_issue_numbers": [
+        4598
+      ],
+      "candidate_ids": [
+        "f94fa9056b1cbc6f"
+      ],
+      "variants": [
+        {
+          "candidate_id": "f94fa9056b1cbc6f",
+          "sha256": "f94fa9056b1cbc6f429de804a2d545fdc9663549ff85c76dfa6f55b61721c7cf",
+          "architecture": "x64",
+          "comparison_status": "new_section",
+          "review_classification": "unverified",
+          "section_results": [
+            {
+              "section": "10.0.26100.10147",
+              "status": "new_section",
+              "candidate_key_count": 12,
+              "production_key_count": 0,
+              "candidate_architecture_key_count": 12,
+              "production_architecture_key_count": 0,
+              "ignored_opposite_architecture_key_count": 0
+            },
+            {
+              "section": "10.0.26100.10147-SLInit",
+              "status": "new_section",
+              "candidate_key_count": 8,
+              "production_key_count": 0,
+              "candidate_architecture_key_count": 8,
+              "production_architecture_key_count": 0,
+              "ignored_opposite_architecture_key_count": 0
+            }
+          ],
+          "issue_numbers": [
+            4598
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "issue_number": 4598,
+          "author": "binarymaster",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4598#issuecomment-8305957408",
+          "created_at": "2027-01-02T11:38:08Z",
+          "updated_at": "2027-01-02T11:38:08Z"
+        }
+      ]
+    },
+    {
       "target_version": "10.0.26100.10137",
       "architecture": "x64",
       "architecture_detection": "explicit_ini_key_suffix",
@@ -1758,13 +1821,14 @@
       "target_version": "10.0.19041.7940",
       "architecture": "x64",
       "architecture_detection": "explicit_ini_key_suffix",
-      "candidate_count": 3,
-      "group_status": "value_difference",
+      "candidate_count": 4,
+      "group_status": "mixed_variants",
       "comparison_status_counts": {
+        "exact_match": 1,
         "value_difference": 3
       },
       "review_classification_counts": {
-        "reported_failure": 1,
+        "reported_failure": 2,
         "unverified": 2
       },
       "has_reported_failure": true,
@@ -1777,11 +1841,43 @@
         4649
       ],
       "candidate_ids": [
+        "2a4c144957fde8e5",
         "5e1bd696966feb6e",
         "670fa7c8ac14e457",
         "a25d66ce340f28c3"
       ],
       "variants": [
+        {
+          "candidate_id": "2a4c144957fde8e5",
+          "sha256": "2a4c144957fde8e538631f94999ee26566711f9833ec26e8378a2c4fcf353e80",
+          "architecture": "x64",
+          "comparison_status": "exact_match",
+          "review_classification": "reported_failure",
+          "section_results": [
+            {
+              "section": "10.0.19041.7940",
+              "status": "exact_match",
+              "candidate_key_count": 12,
+              "production_key_count": 12,
+              "candidate_architecture_key_count": 12,
+              "production_architecture_key_count": 12,
+              "ignored_opposite_architecture_key_count": 0
+            },
+            {
+              "section": "10.0.19041.7940-SLInit",
+              "status": "exact_match",
+              "candidate_key_count": 8,
+              "production_key_count": 8,
+              "candidate_architecture_key_count": 8,
+              "production_architecture_key_count": 8,
+              "ignored_opposite_architecture_key_count": 0
+            }
+          ],
+          "issue_numbers": [
+            4584,
+            4649
+          ]
+        },
         {
           "candidate_id": "5e1bd696966feb6e",
           "sha256": "5e1bd696966feb6ebae5a7f071ba802582be8fe44cd03e32f80dc376fd9bddc5",
@@ -1881,7 +1977,7 @@
           "source_type": "comment",
           "source_url": "https://github.com/stascorp/rdpwrap/issues/4584#issuecomment-7544242892",
           "created_at": "2026-12-09T07:49:57Z",
-          "updated_at": "2026-12-09T07:51:59Z"
+          "updated_at": "2027-01-02T11:33:09Z"
         },
         {
           "issue_number": 4596,
@@ -1905,7 +2001,7 @@
           "source_type": "issue_body",
           "source_url": "https://github.com/stascorp/rdpwrap/issues/4649",
           "created_at": "2027-01-02T06:01:00Z",
-          "updated_at": "2027-01-02T06:01:00Z"
+          "updated_at": "2027-01-02T11:34:13Z"
         }
       ]
     },
@@ -4686,6 +4782,187 @@
       ]
     },
     {
+      "candidate_id": "f94fa9056b1cbc6f",
+      "sha256": "f94fa9056b1cbc6f429de804a2d545fdc9663549ff85c76dfa6f55b61721c7cf",
+      "normalized_sha256": "35b06b80db2901bd656c7809a8bc107c782820cf1f8f74384d6f4890caaad9ab",
+      "normalized_candidate_id": "35b06b80db2901bd",
+      "normalization_version": 1,
+      "normalized_duplicate_group_size": 1,
+      "normalized_duplicate_candidate_ids": [],
+      "ini_target_versions": [
+        "10.0.26100.10147"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "candidate_review_classification": "unverified",
+      "comparison_status": "new_section",
+      "comparison_flags": [
+        "new_section"
+      ],
+      "section_results": [
+        {
+          "section": "10.0.26100.10147",
+          "status": "new_section",
+          "architecture": "x64",
+          "candidate_key_count": 12,
+          "production_key_count": 0,
+          "candidate_architecture_key_count": 12,
+          "production_architecture_key_count": 0,
+          "ignored_opposite_architecture_key_count": 0,
+          "production_opposite_architectures": [],
+          "value_differences": [],
+          "candidate_only_keys": [
+            "defpolicycode.x64",
+            "defpolicyoffset.x64",
+            "defpolicypatch.x64",
+            "localonlycode.x64",
+            "localonlyoffset.x64",
+            "localonlypatch.x64",
+            "singleusercode.x64",
+            "singleuseroffset.x64",
+            "singleuserpatch.x64",
+            "slinitfunc.x64",
+            "slinithook.x64",
+            "slinitoffset.x64"
+          ],
+          "candidate_entries": [
+            {
+              "key": "defpolicycode.x64",
+              "value": "CDefPolicy_Query_r9d_rdi_jmp"
+            },
+            {
+              "key": "defpolicyoffset.x64",
+              "value": "AA82D"
+            },
+            {
+              "key": "defpolicypatch.x64",
+              "value": "1"
+            },
+            {
+              "key": "localonlycode.x64",
+              "value": "jmpshort"
+            },
+            {
+              "key": "localonlyoffset.x64",
+              "value": "A0B11"
+            },
+            {
+              "key": "localonlypatch.x64",
+              "value": "1"
+            },
+            {
+              "key": "singleusercode.x64",
+              "value": "mov_eax_1_nop_2"
+            },
+            {
+              "key": "singleuseroffset.x64",
+              "value": "AD68B"
+            },
+            {
+              "key": "singleuserpatch.x64",
+              "value": "1"
+            },
+            {
+              "key": "slinitfunc.x64",
+              "value": "New_CSLQuery_Initialize"
+            },
+            {
+              "key": "slinithook.x64",
+              "value": "1"
+            },
+            {
+              "key": "slinitoffset.x64",
+              "value": "C1910"
+            }
+          ],
+          "production_only_keys": []
+        },
+        {
+          "section": "10.0.26100.10147-SLInit",
+          "status": "new_section",
+          "architecture": "x64",
+          "candidate_key_count": 8,
+          "production_key_count": 0,
+          "candidate_architecture_key_count": 8,
+          "production_architecture_key_count": 0,
+          "ignored_opposite_architecture_key_count": 0,
+          "production_opposite_architectures": [],
+          "value_differences": [],
+          "candidate_only_keys": [
+            "bappserverallowed.x64",
+            "bfusenabled.x64",
+            "binitialized.x64",
+            "bmultimonallowed.x64",
+            "bremoteconnallowed.x64",
+            "bserversku.x64",
+            "lmaxusersessions.x64",
+            "ulmaxdebugsessions.x64"
+          ],
+          "candidate_entries": [
+            {
+              "key": "bappserverallowed.x64",
+              "value": "1363E0"
+            },
+            {
+              "key": "bfusenabled.x64",
+              "value": "1363FC"
+            },
+            {
+              "key": "binitialized.x64",
+              "value": "1363D0"
+            },
+            {
+              "key": "bmultimonallowed.x64",
+              "value": "1363F0"
+            },
+            {
+              "key": "bremoteconnallowed.x64",
+              "value": "1363EC"
+            },
+            {
+              "key": "bserversku.x64",
+              "value": "1363D4"
+            },
+            {
+              "key": "lmaxusersessions.x64",
+              "value": "1363D8"
+            },
+            {
+              "key": "ulmaxdebugsessions.x64",
+              "value": "1363F8"
+            }
+          ],
+          "production_only_keys": []
+        }
+      ],
+      "new_sections": [
+        "10.0.26100.10147",
+        "10.0.26100.10147-SLInit"
+      ],
+      "new_architecture_sections": [],
+      "value_differences": [],
+      "candidate_only_keys": [],
+      "production_only_keys": [],
+      "unsectioned_entries": [],
+      "duplicate_keys": [],
+      "parser_warnings": [],
+      "source_count": 1,
+      "sources": [
+        {
+          "source_type": "comment",
+          "issue_number": 4598,
+          "author": "binarymaster",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4598#issuecomment-8305957408",
+          "created_at": "2027-01-02T11:38:08Z",
+          "updated_at": "2027-01-02T11:38:08Z"
+        }
+      ]
+    },
+    {
       "candidate_id": "012b22f3850c8e7e",
       "sha256": "012b22f3850c8e7e01be731dddcafd056730118c99114bc00fb350674424d39c",
       "normalized_sha256": "ac39b18bc2b5f42a2f578d87b9400f454be1335391fbf248b821a6192d8b3a40",
@@ -7155,6 +7432,84 @@
           "source_url": "https://github.com/stascorp/rdpwrap/issues/1415#issuecomment-850869544",
           "created_at": "2021-05-29T17:31:08Z",
           "updated_at": "2026-12-15T11:27:35Z"
+        }
+      ]
+    },
+    {
+      "candidate_id": "2a4c144957fde8e5",
+      "sha256": "2a4c144957fde8e538631f94999ee26566711f9833ec26e8378a2c4fcf353e80",
+      "normalized_sha256": "63e7f5ed15568b48e17d9c441f5d5a5563ab93dee2c5798c7d948806ec53e420",
+      "normalized_candidate_id": "63e7f5ed15568b48",
+      "normalization_version": 1,
+      "normalized_duplicate_group_size": 1,
+      "normalized_duplicate_candidate_ids": [],
+      "ini_target_versions": [
+        "10.0.19041.7940"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "candidate_review_classification": "reported_failure",
+      "comparison_status": "exact_match",
+      "comparison_flags": [],
+      "section_results": [
+        {
+          "section": "10.0.19041.7940",
+          "status": "exact_match",
+          "architecture": "x64",
+          "candidate_key_count": 12,
+          "production_key_count": 12,
+          "candidate_architecture_key_count": 12,
+          "production_architecture_key_count": 12,
+          "ignored_opposite_architecture_key_count": 0,
+          "production_opposite_architectures": [],
+          "value_differences": [],
+          "candidate_only_keys": [],
+          "production_only_keys": []
+        },
+        {
+          "section": "10.0.19041.7940-SLInit",
+          "status": "exact_match",
+          "architecture": "x64",
+          "candidate_key_count": 8,
+          "production_key_count": 8,
+          "candidate_architecture_key_count": 8,
+          "production_architecture_key_count": 8,
+          "ignored_opposite_architecture_key_count": 0,
+          "production_opposite_architectures": [],
+          "value_differences": [],
+          "candidate_only_keys": [],
+          "production_only_keys": []
+        }
+      ],
+      "new_sections": [],
+      "new_architecture_sections": [],
+      "value_differences": [],
+      "candidate_only_keys": [],
+      "production_only_keys": [],
+      "unsectioned_entries": [],
+      "duplicate_keys": [],
+      "parser_warnings": [],
+      "source_count": 2,
+      "sources": [
+        {
+          "source_type": "comment",
+          "issue_number": 4584,
+          "author": "jacobwiesyk",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4584#issuecomment-7544242892",
+          "created_at": "2026-12-09T07:49:57Z",
+          "updated_at": "2027-01-02T11:33:09Z"
+        },
+        {
+          "source_type": "issue_body",
+          "issue_number": 4649,
+          "author": "c-gunther",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4649",
+          "created_at": "2027-01-02T06:01:00Z",
+          "updated_at": "2027-01-02T11:34:13Z"
         }
       ]
     },

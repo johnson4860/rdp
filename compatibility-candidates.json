@@ -1,8 +1,167 @@
 {
   "schema_version": 2,
   "upstream": "stascorp/rdpwrap",
-  "updated_at": "2027-01-02T06:10:55Z",
+  "updated_at": "2027-01-02T13:43:03Z",
   "candidates": {
+    "f94fa9056b1cbc6f429de804a2d545fdc9663549ff85c76dfa6f55b61721c7cf": {
+      "candidate_id": "f94fa9056b1cbc6f",
+      "sha256": "f94fa9056b1cbc6f429de804a2d545fdc9663549ff85c76dfa6f55b61721c7cf",
+      "content": "[10.0.26100.10147]\nSingleUserPatch.x64=1\nSingleUserOffset.x64=AD68B\nSingleUserCode.x64=mov_eax_1_nop_2\nDefPolicyPatch.x64=1\nDefPolicyOffset.x64=AA82D\nDefPolicyCode.x64=CDefPolicy_Query_r9d_rdi_jmp\nLocalOnlyPatch.x64=1\nLocalOnlyOffset.x64=A0B11\nLocalOnlyCode.x64=jmpshort\nSLInitHook.x64=1\nSLInitOffset.x64=C1910\nSLInitFunc.x64=New_CSLQuery_Initialize\n[10.0.26100.10147-SLInit]\nbServerSku.x64=1363D4\nbRemoteConnAllowed.x64=1363EC\nbFUSEnabled.x64=1363FC\nbAppServerAllowed.x64=1363E0\nbMultimonAllowed.x64=1363F0\nlMaxUserSessions.x64=1363D8\nulMaxDebugSessions.x64=1363F8\nbInitialized.x64=1363D0",
+      "status": "unverified",
+      "review_classification": "unverified",
+      "completeness": "complete",
+      "first_seen": "2027-01-02T13:43:02Z",
+      "last_seen": "2027-01-02T13:43:02Z",
+      "ini_target_versions": [
+        "10.0.26100.10147"
+      ],
+      "main_section_versions": [
+        "10.0.26100.10147"
+      ],
+      "slinit_section_versions": [
+        "10.0.26100.10147"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "sections": [
+        "10.0.26100.10147",
+        "10.0.26100.10147-SLInit"
+      ],
+      "warnings": [],
+      "review_flags": [],
+      "sources": [
+        {
+          "issue_classification": "compatibility_request",
+          "failure_signals": [],
+          "triage_notes": [],
+          "duplicate_issue_refs": [],
+          "os_releases": [],
+          "os_build_hints": [],
+          "os_version_hints": [],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "add build"
+          ],
+          "issue_state": "open",
+          "issue_number": 4598,
+          "issue_title": "10.0.26100.10147 not supported",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4598",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4598#issuecomment-8305957408",
+          "author": "binarymaster",
+          "created_at": "2027-01-02T11:38:08Z",
+          "updated_at": "2027-01-02T11:38:08Z"
+        }
+      ],
+      "normalized_sha256": "35b06b80db2901bd656c7809a8bc107c782820cf1f8f74384d6f4890caaad9ab",
+      "normalized_candidate_id": "35b06b80db2901bd",
+      "normalization_version": 1,
+      "reported_failure_signals": []
+    },
+    "2a4c144957fde8e538631f94999ee26566711f9833ec26e8378a2c4fcf353e80": {
+      "candidate_id": "2a4c144957fde8e5",
+      "sha256": "2a4c144957fde8e538631f94999ee26566711f9833ec26e8378a2c4fcf353e80",
+      "content": "[10.0.19041.7940]\nLocalOnlyPatch.x64=1\nLocalOnlyOffset.x64=93311\nLocalOnlyCode.x64=jmpshort\nSingleUserPatch.x64=1\nSingleUserOffset.x64=1846B\nSingleUserCode.x64=mov_eax_1_nop_2\nDefPolicyPatch.x64=1\nDefPolicyOffset.x64=1F455\nDefPolicyCode.x64=CDefPolicy_Query_eax_rcx\nSLInitHook.x64=1\nSLInitOffset.x64=2A18C\nSLInitFunc.x64=New_CSLQuery_Initialize\n[10.0.19041.7940-SLInit]\nbServerSku.x64=1260A8\nbRemoteConnAllowed.x64=1260BC\nbFUSEnabled.x64=1260C8\nbAppServerAllowed.x64=1260B4\nbMultimonAllowed.x64=1260C0\nlMaxUserSessions.x64=1260AC\nulMaxDebugSessions.x64=1260C4\nbInitialized.x64=1260A4",
+      "status": "unverified",
+      "review_classification": "reported_failure",
+      "completeness": "complete",
+      "first_seen": "2027-01-02T13:43:02Z",
+      "last_seen": "2027-01-02T13:43:02Z",
+      "ini_target_versions": [
+        "10.0.19041.7940"
+      ],
+      "main_section_versions": [
+        "10.0.19041.7940"
+      ],
+      "slinit_section_versions": [
+        "10.0.19041.7940"
+      ],
+      "architecture": "x64",
+      "architecture_key_counts": {
+        "x86": 0,
+        "x64": 20
+      },
+      "architecture_detection": "explicit_ini_key_suffix",
+      "sections": [
+        "10.0.19041.7940",
+        "10.0.19041.7940-SLInit"
+      ],
+      "warnings": [],
+      "review_flags": [
+        "reported_failure_context",
+        "source_issue_marked_duplicate"
+      ],
+      "sources": [
+        {
+          "issue_classification": "duplicate_issue",
+          "failure_signals": [],
+          "triage_notes": [],
+          "duplicate_issue_refs": [
+            4649
+          ],
+          "os_releases": [
+            "Windows 10"
+          ],
+          "os_build_hints": [],
+          "os_version_hints": [
+            "10.0.19041.7940"
+          ],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "add build"
+          ],
+          "issue_state": "open",
+          "issue_number": 4584,
+          "issue_title": "Windows 10 iot ent ltsc 21h2 ( 10.0.19041.7940 ) - Not Supported",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4584",
+          "source_type": "comment",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4584#issuecomment-7544242892",
+          "author": "jacobwiesyk",
+          "created_at": "2026-12-09T07:49:57Z",
+          "updated_at": "2027-01-02T11:33:09Z"
+        },
+        {
+          "issue_classification": "reported_failure",
+          "failure_signals": [
+            "not_working_report"
+          ],
+          "triage_notes": [],
+          "duplicate_issue_refs": [
+            4584
+          ],
+          "os_releases": [
+            "Windows 10"
+          ],
+          "os_build_hints": [],
+          "os_version_hints": [
+            "10.0.19041.7940"
+          ],
+          "termsrv_versions_explicit": [],
+          "labels": [
+            "bug"
+          ],
+          "issue_state": "closed",
+          "issue_number": 4649,
+          "issue_title": "Windows 10 iot ent ltsc 21h2 ( 10.0.19041.7940 ) - Not Listening",
+          "issue_url": "https://github.com/stascorp/rdpwrap/issues/4649",
+          "source_type": "issue_body",
+          "source_url": "https://github.com/stascorp/rdpwrap/issues/4649",
+          "author": "c-gunther",
+          "created_at": "2027-01-02T06:01:00Z",
+          "updated_at": "2027-01-02T11:34:13Z"
+        }
+      ],
+      "normalized_sha256": "63e7f5ed15568b48e17d9c441f5d5a5563ab93dee2c5798c7d948806ec53e420",
+      "normalized_candidate_id": "63e7f5ed15568b48",
+      "normalization_version": 1,
+      "reported_failure_signals": [
+        "not_working_report"
+      ]
+    },
     "a25d66ce340f28c37a1c2a0d678a040d21fb5382eaaee18938470d9e01d719c6": {
       "candidate_id": "a25d66ce340f28c3",
       "sha256": "a25d66ce340f28c37a1c2a0d678a040d21fb5382eaaee18938470d9e01d719c6",
@@ -2723,11 +2882,13 @@
       "number": 4649,
       "title": "Windows 10 iot ent ltsc 21h2 ( 10.0.19041.7940 ) - Not Listening",
       "url": "https://github.com/stascorp/rdpwrap/issues/4649",
-      "state": "open",
-      "labels": [],
+      "state": "closed",
+      "labels": [
+        "bug"
+      ],
       "created_at": "2027-01-02T06:01:00Z",
-      "updated_at": "2027-01-02T06:01:00Z",
-      "monitor_seen_at": "2027-01-02T06:10:54Z",
+      "updated_at": "2027-01-02T11:34:13Z",
+      "monitor_seen_at": "2027-01-02T13:43:02Z",
       "issue_classification": "reported_failure",
       "failure_signals": [
         "not_working_report"
@@ -2760,11 +2921,11 @@
         }
       ],
       "candidate_sha256s": [
-        "a25d66ce340f28c37a1c2a0d678a040d21fb5382eaaee18938470d9e01d719c6"
+        "2a4c144957fde8e538631f94999ee26566711f9833ec26e8378a2c4fcf353e80"
       ],
       "attachment_links": [],
       "first_seen": "2027-01-02T06:10:54Z",
-      "last_seen": "2027-01-02T06:10:54Z"
+      "last_seen": "2027-01-02T13:43:02Z"
     },
     "4648": {
       "number": 4648,
@@ -5095,8 +5256,8 @@
         "add build"
       ],
       "created_at": "2026-12-10T10:17:28Z",
-      "updated_at": "2026-12-15T22:27:06Z",
-      "monitor_seen_at": "2026-12-21T05:31:32Z",
+      "updated_at": "2027-01-02T11:38:15Z",
+      "monitor_seen_at": "2027-01-02T13:43:02Z",
       "issue_classification": "compatibility_request",
       "failure_signals": [],
       "triage_notes": [],
@@ -5107,25 +5268,27 @@
         "os_version_hints": []
       },
       "termsrv_versions_explicit": [],
-      "ini_target_versions": [],
-      "other_version_identifiers": [
+      "ini_target_versions": [
         "10.0.26100.10147"
       ],
+      "other_version_identifiers": [],
       "version_relationships": [
         {
           "version": "10.0.26100.10147",
           "roles": [
-            "other_version_identifier"
+            "ini_section_target"
           ]
         }
       ],
-      "candidate_sha256s": [],
+      "candidate_sha256s": [
+        "f94fa9056b1cbc6f429de804a2d545fdc9663549ff85c76dfa6f55b61721c7cf"
+      ],
       "attachment_links": [
         "https://github.com/user-attachments/assets/36bb9b1c-5eaf-4f57-a235-28bc71805413",
         "https://github.com/user-attachments/files/36156040/termsrv.zip"
       ],
       "first_seen": "2026-12-21T05:31:32Z",
-      "last_seen": "2026-12-21T05:31:32Z"
+      "last_seen": "2027-01-02T13:43:02Z"
     },
     "4597": {
       "number": 4597,
@@ -5675,12 +5838,14 @@
         "add build"
       ],
       "created_at": "2026-12-09T05:59:30Z",
-      "updated_at": "2026-12-09T11:29:28Z",
-      "monitor_seen_at": "2026-12-21T05:31:32Z",
-      "issue_classification": "compatibility_request",
+      "updated_at": "2027-01-02T11:34:49Z",
+      "monitor_seen_at": "2027-01-02T13:43:02Z",
+      "issue_classification": "duplicate_issue",
       "failure_signals": [],
       "triage_notes": [],
-      "duplicate_issue_refs": [],
+      "duplicate_issue_refs": [
+        4649
+      ],
       "os_metadata": {
         "os_releases": [
           "Windows 10"
@@ -5705,14 +5870,14 @@
         }
       ],
       "candidate_sha256s": [
-        "670fa7c8ac14e45762db4c6da390b9c153346e8da0d0f97c61179102902b4971"
+        "2a4c144957fde8e538631f94999ee26566711f9833ec26e8378a2c4fcf353e80"
       ],
       "attachment_links": [
         "https://github.com/user-attachments/assets/87ed00e5-e8a1-4894-a8fc-d470b0779a88",
         "https://github.com/user-attachments/files/36078782/termsrv.zip"
       ],
       "first_seen": "2026-12-21T05:31:32Z",
-      "last_seen": "2026-12-21T05:31:32Z"
+      "last_seen": "2027-01-02T13:43:02Z"
     },
     "4583": {
       "number": 4583,
